@@ -36,6 +36,12 @@ class AccountTests(TestCase):
         self.assertContains(response, "Sign up with Google")
         self.assertContains(response, reverse('accounts:login'))
         self.assertContains(response, "Sign in to your workspace")
+        self.assertNotContains(response, 'name="username"')
+        form = response.context['form']
+        self.assertEqual(
+            form.fields['password1'].widget.attrs.get('class'),
+            form.fields['password2'].widget.attrs.get('class'),
+        )
 
     def test_google_oauth_service_provisioning(self):
         from .oauth import GoogleOAuthService
@@ -213,19 +219,19 @@ class AccountTests(TestCase):
 
         mail.outbox.clear()
 
-        # 1. Register a new user
+        # 1. Register a new user (username is automatically derived from email)
         reg_response = self.client.post(reverse('accounts:register'), {
-            'username': 'confirmeduser',
             'first_name': 'Chinedu',
             'last_name': 'Okafor',
-            'email': 'chinedu@example.com',
+            'email': '  Chinedu@Example.com ',
             'password1': 'SecurePassword123!',
             'password2': 'SecurePassword123!',
         })
         self.assertRedirects(reg_response, reverse('accounts:onboarding'))
 
-        # User is created but unverified initially
+        # User is created with email normalized & set as username, unverified initially
         user = User.objects.get(email='chinedu@example.com')
+        self.assertEqual(user.username, 'chinedu@example.com')
         self.assertFalse(user.is_email_verified)
 
         # 2. Check outbox for verification email

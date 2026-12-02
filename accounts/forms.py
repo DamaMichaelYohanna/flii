@@ -5,23 +5,66 @@ from applicants.models import ApplicantProfile, Education, StudyGoal
 
 User = get_user_model()
 
+INPUT_CLASS = 'w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#1261a0] focus:border-[#1261a0] focus:outline-none text-sm'
+
+
 class CustomUserCreationForm(UserCreationForm):
-    first_name = forms.CharField(max_length=50, required=True, widget=forms.TextInput(attrs={'class': 'w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:outline-none text-sm'}))
-    last_name = forms.CharField(max_length=50, required=True, widget=forms.TextInput(attrs={'class': 'w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:outline-none text-sm'}))
-    email = forms.EmailField(required=True, widget=forms.EmailInput(attrs={'class': 'w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:outline-none text-sm'}))
+    first_name = forms.CharField(
+        max_length=50,
+        required=True,
+        widget=forms.TextInput(attrs={
+            'class': INPUT_CLASS,
+            'placeholder': 'First name',
+            'autocomplete': 'given-name',
+        })
+    )
+    last_name = forms.CharField(
+        max_length=50,
+        required=True,
+        widget=forms.TextInput(attrs={
+            'class': INPUT_CLASS,
+            'placeholder': 'Last name',
+            'autocomplete': 'family-name',
+        })
+    )
+    email = forms.EmailField(
+        max_length=150,
+        required=True,
+        widget=forms.EmailInput(attrs={
+            'class': INPUT_CLASS,
+            'placeholder': 'name@example.com',
+            'autocomplete': 'email',
+        })
+    )
 
     class Meta:
         model = User
-        fields = ('first_name', 'last_name', 'email', 'username')
+        fields = ('first_name', 'last_name', 'email')
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        if 'username' in self.fields:
-            self.fields['username'].widget.attrs.update({'class': 'w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:outline-none text-sm'})
-        if 'password' in self.fields:
-            self.fields['password'].widget.attrs.update({'class': 'w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:outline-none text-sm'})
-        if 'password2' in self.fields:
-            self.fields['password2'].widget.attrs.update({'class': 'w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:outline-none text-sm'})
+        for field_name in ('password1', 'password2'):
+            if field_name in self.fields:
+                self.fields[field_name].widget.attrs.update({
+                    'class': INPUT_CLASS,
+                    'placeholder': '••••••••',
+                    'autocomplete': 'new-password',
+                })
+
+    def clean_email(self):
+        email = self.cleaned_data.get('email', '').strip().lower()
+        if User.objects.filter(email__iexact=email).exists() or User.objects.filter(username__iexact=email).exists():
+            raise forms.ValidationError("An account with this email address already exists.")
+        return email
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        email = self.cleaned_data['email'].strip().lower()
+        user.email = email
+        user.username = email
+        if commit:
+            user.save()
+        return user
 
 
 class CustomAuthenticationForm(AuthenticationForm):

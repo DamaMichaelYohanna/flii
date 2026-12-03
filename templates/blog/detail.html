@@ -5,16 +5,9 @@
 {% block og_type %}article{% endblock %}
 {% block og_title %}{{ post.title }} | LeapAtlas Resources{% endblock %}
 {% block og_description %}{{ post.summary|striptags|truncatechars:180 }}{% endblock %}
-{% if post.cover_image_url %}
-{% block og_image %}{% if '://' in post.cover_image_url %}{{ post.cover_image_url }}{% elif request %}{{ request.scheme
-}}://{{ request.get_host }}{{ post.cover_image_url }}{% else %}{{ post.cover_image_url }}{% endif %}{% endblock %}
-{% block og_image_secure %}{% if '://' in post.cover_image_url %}{{ post.cover_image_url }}{% elif request %}{{
-request.scheme }}://{{ request.get_host }}{{ post.cover_image_url }}{% else %}{{ post.cover_image_url }}{% endif %}{%
-endblock %}
-{% block twitter_image %}{% if '://' in post.cover_image_url %}{{ post.cover_image_url }}{% elif request %}{{
-request.scheme }}://{{ request.get_host }}{{ post.cover_image_url }}{% else %}{{ post.cover_image_url }}{% endif %}{%
-endblock %}
-{% endif %}
+{% block og_image %}{% if post.cover_image_url %}{% if '://' in post.cover_image_url %}{{ post.cover_image_url }}{% elif request %}{{ request.scheme }}://{{ request.get_host }}{{ post.cover_image_url }}{% else %}{{ post.cover_image_url }}{% endif %}{% endif %}{% endblock %}
+{% block og_image_secure %}{% if post.cover_image_url %}{% if '://' in post.cover_image_url %}{{ post.cover_image_url }}{% elif request %}{{ request.scheme }}://{{ request.get_host }}{{ post.cover_image_url }}{% else %}{{ post.cover_image_url }}{% endif %}{% endif %}{% endblock %}
+{% block twitter_image %}{% if post.cover_image_url %}{% if '://' in post.cover_image_url %}{{ post.cover_image_url }}{% elif request %}{{ request.scheme }}://{{ request.get_host }}{{ post.cover_image_url }}{% else %}{{ post.cover_image_url }}{% endif %}{% endif %}{% endblock %}
 {% block twitter_title %}{{ post.title }} | LeapAtlas Resources{% endblock %}
 {% block twitter_description %}{{ post.summary|striptags|truncatechars:180 }}{% endblock %}
 

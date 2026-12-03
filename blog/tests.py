@@ -98,6 +98,18 @@ class BlogTests(TestCase):
         self.published_post.refresh_from_db()
         self.assertEqual(self.published_post.views_count, initial_views + 1)
 
+    def test_detail_page_renders_cover_image_metadata(self):
+        image_url = 'https://images.example.com/cover.jpg'
+        self.published_post.featured_image_url = image_url
+        self.published_post.save(update_fields=['featured_image_url'])
+
+        response = self.client.get(reverse('blog:detail', kwargs={'slug': self.published_post.slug}))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, f'<meta property="og:image" content="{image_url}">', html=True)
+        self.assertContains(response, f'<meta property="og:image:secure_url" content="{image_url}">', html=True)
+        self.assertContains(response, f'<meta name="twitter:image" content="{image_url}">', html=True)
+
     def test_draft_post_returns_404_for_anonymous_user(self):
         draft_url = reverse('blog:detail', kwargs={'slug': self.draft_post.slug})
         response = self.client.get(draft_url)

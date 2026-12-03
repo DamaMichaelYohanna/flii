@@ -188,7 +188,11 @@ if 'test' in sys.argv:
             'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
         },
     }
-elif os.environ.get('CLOUDINARY_CLOUD_NAME') or os.environ.get('CLOUDINARY_URL'):
+elif (
+    os.environ.get('VERCEL') == '1'
+    or os.environ.get('CLOUDINARY_CLOUD_NAME')
+    or os.environ.get('CLOUDINARY_URL')
+):
     STORAGES = {
         'default': {
             'BACKEND': 'cloudinary_storage.storage.MediaCloudinaryStorage',

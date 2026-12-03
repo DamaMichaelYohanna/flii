@@ -1,10 +1,47 @@
+import os
 from django import forms
 from blog.models import Post, PostCategory
 from opportunities.models import Opportunity
 from assistance.models import AssistanceBooking
 
 
+ALLOWED_IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.webp', '.gif'}
+MAX_BLOG_IMAGE_BYTES = 5 * 1024 * 1024  # 5 MB
+
+
+def validate_uploaded_image(uploaded_file):
+    """Validate extension, file size (<= 5 MB), and image integrity via Pillow."""
+    from PIL import Image, UnidentifiedImageError
+
+    if not uploaded_file:
+        raise forms.ValidationError("No image file was provided.")
+
+    ext = os.path.splitext(uploaded_file.name)[1].lower()
+    if ext not in ALLOWED_IMAGE_EXTENSIONS:
+        raise forms.ValidationError("Unsupported image format. Please upload JPG, PNG, WebP, or GIF.")
+
+    if uploaded_file.size > MAX_BLOG_IMAGE_BYTES:
+        raise forms.ValidationError("Image file size must be 5 MB or smaller.")
+
+    try:
+        img = Image.open(uploaded_file)
+        img.verify()
+    except (UnidentifiedImageError, Exception):
+        raise forms.ValidationError("Invalid or corrupted image file.")
+    finally:
+        uploaded_file.seek(0)
+
+    return ext
+
+
 class BlogPostForm(forms.ModelForm):
+    clear_featured_image = forms.BooleanField(
+        required=False,
+        widget=forms.CheckboxInput(attrs={
+            'id': 'id_clear_featured_image',
+            'class': 'w-4 h-4 text-rose-500 rounded border-slate-600 bg-slate-900 focus:ring-rose-500'
+        })
+    )
     category = forms.ModelChoiceField(
         queryset=PostCategory.objects.all(),
         required=False,
@@ -35,7 +72,7 @@ class BlogPostForm(forms.ModelForm):
         model = Post
         fields = [
             'title', 'slug', 'category', 'summary', 'content',
-            'featured_image_url', 'is_breaking_news', 'is_pinned',
+            'featured_image', 'featured_image_url', 'is_breaking_news', 'is_pinned',
             'status', 'tags'
         ]
         widgets = {
@@ -52,7 +89,13 @@ class BlogPostForm(forms.ModelForm):
                 'class': 'w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800 placeholder-slate-400',
                 'placeholder': 'A captivating 2-3 sentence overview for previews, SEO description, and card listings...'
             }),
+            'featured_image': forms.FileInput(attrs={
+                'id': 'id_featured_image',
+                'accept': 'image/jpeg,image/png,image/webp,image/gif',
+                'class': 'hidden',
+            }),
             'featured_image_url': forms.URLInput(attrs={
+                'id': 'id_featured_image_url',
                 'class': 'w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800 placeholder-slate-400',
                 'placeholder': 'https://images.unsplash.com/photo-...'
             }),
@@ -90,6 +133,20 @@ class BlogPostForm(forms.ModelForm):
         if not content or (not clean_text and '<img' not in content and '<iframe' not in content):
             raise forms.ValidationError("Article body content cannot be empty.")
         return content
+
+    def clean_featured_image(self):
+        uploaded_file = self.cleaned_data.get('featured_image')
+        if uploaded_file and 'featured_image' in self.files:
+            validate_uploaded_image(uploaded_file)
+        return uploaded_file
+
+    def save(self, commit=True):
+        post = super().save(commit=False)
+        if self.cleaned_data.get('clear_featured_image') and 'featured_image' not in self.files:
+            post.featured_image = None
+        if commit:
+            post.save()
+        return post
 
 
 class PostCategoryForm(forms.ModelForm):

@@ -362,3 +362,85 @@ class PlatformAdminTests(TestCase):
         self.assertRedirects(res_delete, reverse('platform_admin:user_list'))
         self.assertFalse(User.objects.filter(id=regular_id).exists())
         self.assertFalse(AssistanceBooking.objects.filter(id=booking_id).exists())
+
+    def test_blog_featured_image_upload_and_inline_upload(self):
+        import io
+        import tempfile
+        from PIL import Image
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from django.test import override_settings
+
+        def make_test_png(name="cover.png"):
+            buf = io.BytesIO()
+            Image.new("RGB", (64, 64), color=(18, 97, 160)).save(buf, format="PNG")
+            buf.seek(0)
+            return SimpleUploadedFile(name, buf.read(), content_type="image/png")
+
+        with tempfile.TemporaryDirectory() as tmp_media:
+            with override_settings(MEDIA_ROOT=tmp_media):
+                self.client.force_login(self.staff_user)
+
+                # 1. Create blog post with uploaded cover image
+                create_url = reverse('platform_admin:blog_create')
+                res_create = self.client.post(create_url, {
+                    'title': 'Uploaded Cover Scholarship Guide',
+                    'slug': 'uploaded-cover-scholarship-guide',
+                    'summary': 'Testing uploaded featured image.',
+                    'content': '<p>Full scholarship guide body.</p>',
+                    'status': 'published',
+                    'featured_image': make_test_png("hero_cover.png"),
+                })
+                self.assertEqual(res_create.status_code, 302)
+
+                post = Post.objects.get(slug='uploaded-cover-scholarship-guide')
+                self.assertTrue(bool(post.featured_image))
+                self.assertIn('hero_cover', post.cover_image_url)
+
+                # Detail page renders uploaded cover image URL
+                res_detail = self.client.get(reverse('blog:detail', kwargs={'slug': post.slug}))
+                self.assertEqual(res_detail.status_code, 200)
+                self.assertContains(res_detail, post.cover_image_url)
+
+                # 2. Reject invalid non-image cover upload
+                bad_file = SimpleUploadedFile("bad.txt", b"not an image", content_type="text/plain")
+                res_bad = self.client.post(create_url, {
+                    'title': 'Invalid Image Post',
+                    'slug': 'invalid-image-post',
+                    'content': '<p>Body</p>',
+                    'status': 'published',
+                    'featured_image': bad_file,
+                })
+                self.assertEqual(res_bad.status_code, 200)
+                self.assertFalse(Post.objects.filter(slug='invalid-image-post').exists())
+
+                # 3. Edit post to clear uploaded featured image
+                edit_url = reverse('platform_admin:blog_edit', kwargs={'pk': post.id})
+                res_clear = self.client.post(edit_url, {
+                    'title': post.title,
+                    'slug': post.slug,
+                    'summary': post.summary,
+                    'content': post.content,
+                    'status': post.status,
+                    'clear_featured_image': 'on',
+                })
+                self.assertEqual(res_clear.status_code, 302)
+                post.refresh_from_db()
+                self.assertFalse(bool(post.featured_image))
+                self.assertEqual(post.cover_image_url, '')
+
+                # 4. Inline Quill image upload endpoint
+                upload_url = reverse('platform_admin:blog_upload_image')
+                res_get = self.client.get(upload_url)
+                self.assertEqual(res_get.status_code, 405)
+
+                res_inline_ok = self.client.post(upload_url, {'image': make_test_png("inline.png")})
+                self.assertEqual(res_inline_ok.status_code, 200)
+                inline_data = res_inline_ok.json()
+                self.assertTrue(inline_data['success'])
+                self.assertIn('blog/inline/', inline_data['url'])
+
+                res_inline_bad = self.client.post(upload_url, {
+                    'image': SimpleUploadedFile("virus.exe", b"MZ...", content_type="application/octet-stream")
+                })
+                self.assertEqual(res_inline_bad.status_code, 400)
+                self.assertFalse(res_inline_bad.json()['success'])

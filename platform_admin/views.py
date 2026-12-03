@@ -19,7 +19,7 @@ from stories.models import Story
 from agent_hub.models import AgentAction, AIAuditLog
 from notifications.models import Notification
 
-from .forms import BlogPostForm, OpportunityForm, PostCategoryForm
+from .forms import BlogPostForm, OpportunityForm, PostCategoryForm, validate_uploaded_image
 
 
 def staff_required(view_func):
@@ -151,7 +151,7 @@ def blog_list(request):
 def blog_create(request):
     """Create a new blog article with title, categories, markdown/body content, and cover image."""
     if request.method == 'POST':
-        form = BlogPostForm(request.POST)
+        form = BlogPostForm(request.POST, request.FILES)
         if form.is_valid():
             post = form.save(commit=False)
             post.author = request.user
@@ -174,7 +174,7 @@ def blog_edit(request, pk):
     """Edit an existing blog article."""
     post = get_object_or_404(Post, pk=pk)
     if request.method == 'POST':
-        form = BlogPostForm(request.POST, instance=post)
+        form = BlogPostForm(request.POST, request.FILES, instance=post)
         if form.is_valid():
             form.save()
             messages.success(request, f"✅ Blog post '{post.title}' updated successfully!")
@@ -261,6 +261,30 @@ def blog_category_delete(request, pk):
         messages.success(request, f"🗑️ Category '{name}' deleted. Associated articles are now uncategorized.")
         return redirect('platform_admin:blog_category_list')
     return redirect('platform_admin:blog_category_list')
+
+
+@staff_required
+def blog_upload_image(request):
+    """Upload an inline blog body image via AJAX to configured media storage (Cloudinary in production)."""
+    import uuid
+    from django import forms
+    from django.core.files.storage import default_storage
+
+    if request.method != 'POST':
+        return JsonResponse({'success': False, 'error': 'Invalid request method'}, status=405)
+
+    image_file = request.FILES.get('image')
+    try:
+        ext = validate_uploaded_image(image_file)
+    except forms.ValidationError as exc:
+        return JsonResponse({'success': False, 'error': exc.messages[0]}, status=400)
+
+    upload_path = f"blog/inline/{timezone.now().strftime('%Y/%m')}/{uuid.uuid4().hex}{ext}"
+    saved_path = default_storage.save(upload_path, image_file)
+    return JsonResponse({
+        'success': True,
+        'url': default_storage.url(saved_path),
+    })
 
 
 # ==============================================================================

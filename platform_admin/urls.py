@@ -16,6 +16,7 @@ urlpatterns = [
     path('blogs/categories/', views.blog_category_list, name='blog_category_list'),
     path('blogs/categories/quick-create/', views.blog_category_quick_create, name='blog_category_quick_create'),
     path('blogs/categories/<int:pk>/delete/', views.blog_category_delete, name='blog_category_delete'),
+    path('blogs/upload-image/', views.blog_upload_image, name='blog_upload_image'),
 
     # Scholarship Opportunities ("UPLOAD SCHOLARSHIP OPPORTUNITIES")
     path('opportunities/', views.opportunity_list, name='opportunity_list'),

@@ -1,6 +1,7 @@
 {% extends "platform_admin/base_admin.html" %}
 
-{% block title %}{% if is_edit %}Edit Blog Post: {{ post.title }}{% else %}Post New Blog Article{% endif %} | LeapAtlas Admin{% endblock %}
+{% block title %}{% if is_edit %}Edit Blog Post: {{ post.title }}{% else %}Post New Blog Article{% endif %} | LeapAtlas
+Admin{% endblock %}
 {% block topbar_title %}{% if is_edit %}Edit Blog Article{% else %}Create Blog Article{% endif %}{% endblock %}
 
 {% block extra_head %}
@@ -15,6 +16,7 @@
         border-top-right-radius: 1rem;
         padding: 10px 14px;
     }
+
     .ql-container.ql-snow {
         border-color: #334155 !important;
         border-bottom-left-radius: 1rem;
@@ -22,6 +24,7 @@
         background: #ffffff;
         font-family: 'Plus Jakarta Sans', sans-serif;
     }
+
     .ql-editor {
         min-height: 380px;
         max-height: 650px;
@@ -31,21 +34,39 @@
         color: #1e293b;
         padding: 18px 22px;
     }
+
     .ql-editor.ql-blank::before {
         color: #94a3b8;
         font-style: normal;
         left: 22px;
     }
-    .ql-editor h1, .ql-editor h2, .ql-editor h3, .ql-editor h4 {
+
+    .ql-editor h1,
+    .ql-editor h2,
+    .ql-editor h3,
+    .ql-editor h4 {
         color: #0f172a;
         font-weight: 800;
         margin-top: 1.25rem;
         margin-bottom: 0.5rem;
     }
-    .ql-editor h1 { font-size: 1.75rem; }
-    .ql-editor h2 { font-size: 1.45rem; }
-    .ql-editor h3 { font-size: 1.2rem; }
-    .ql-editor p { margin-bottom: 0.75rem; }
+
+    .ql-editor h1 {
+        font-size: 1.75rem;
+    }
+
+    .ql-editor h2 {
+        font-size: 1.45rem;
+    }
+
+    .ql-editor h3 {
+        font-size: 1.2rem;
+    }
+
+    .ql-editor p {
+        margin-bottom: 0.75rem;
+    }
+
     .ql-editor blockquote {
         border-left: 4px solid #10b981;
         padding-left: 1rem;
@@ -55,22 +76,27 @@
         padding: 8px 14px;
         border-radius: 0 8px 8px 0;
     }
+
     .ql-editor pre.ql-syntax {
         background-color: #0f172a;
         color: #38bdf8;
         border-radius: 8px;
         padding: 12px;
     }
+
     .ql-snow .ql-picker {
         color: #475569;
         font-weight: 600;
     }
+
     .ql-snow .ql-stroke {
         stroke: #475569;
     }
+
     .ql-snow .ql-fill {
         fill: #475569;
     }
+
     .ql-snow .ql-picker-options {
         background-color: #ffffff;
         border-color: #e2e8f0;
@@ -82,22 +108,24 @@
 
 {% block content %}
 <div class="max-w-5xl mx-auto space-y-6 pb-16">
-    
+
     <!-- Top Breadcrumb & Actions -->
     <div class="flex items-center justify-between">
         <div class="flex items-center gap-2 text-xs font-semibold text-slate-400">
             <a href="{% url 'platform_admin:blog_list' %}" class="hover:text-emerald-400">Blog Manager</a>
             <span>/</span>
-            <span class="text-sky-400 font-bold">{% if is_edit %}Edit Post #{{ post.id }}{% else %}New Article{% endif %}</span>
+            <span class="text-sky-400 font-bold">{% if is_edit %}Edit Post #{{ post.id }}{% else %}New Article{% endif
+                %}</span>
         </div>
-        <a href="{% url 'platform_admin:blog_list' %}" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors flex items-center gap-1.5">
+        <a href="{% url 'platform_admin:blog_list' %}"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors flex items-center gap-1.5">
             <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
             <span>Back to Articles</span>
         </a>
     </div>
 
     <!-- Form Container -->
-    <form method="POST" class="space-y-6">
+    <form method="POST" enctype="multipart/form-data" class="space-y-6">
         {% csrf_token %}
 
         {% if form.errors %}
@@ -108,21 +136,22 @@
             </div>
             <ul class="list-disc list-inside pl-4 space-y-0.5">
                 {% for field in form %}
-                    {% for error in field.errors %}
-                        <li><strong>{{ field.label }}:</strong> {{ error }}</li>
-                    {% endfor %}
+                {% for error in field.errors %}
+                <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                {% endfor %}
                 {% endfor %}
             </ul>
         </div>
         {% endif %}
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            
+
             <!-- Main Content Area (2 Cols) -->
             <div class="lg:col-span-2 space-y-6">
-                
+
                 <div class="bg-[#0d1322] border border-slate-800 rounded-3xl p-6 shadow-xl space-y-5">
-                    <h2 class="text-sm font-bold text-white uppercase tracking-wider text-slate-400">Article Content</h2>
+                    <h2 class="text-sm font-bold text-white uppercase tracking-wider text-slate-400">Article Content
+                    </h2>
 
                     <!-- Title -->
                     <div class="space-y-1.5">
@@ -149,10 +178,12 @@
                     <div class="space-y-1.5">
                         <label class="text-xs font-bold text-slate-200 flex items-center justify-between">
                             <span>Teaser & SEO Summary</span>
-                            <span class="text-[11px] font-normal text-slate-400">Optional (for SEO & social links)</span>
+                            <span class="text-[11px] font-normal text-slate-400">Optional (for SEO & social
+                                links)</span>
                         </label>
                         {{ form.summary }}
-                        <p class="text-[11px] text-slate-500">Short teaser for Google search results and link previews. Will not interrupt article body.</p>
+                        <p class="text-[11px] text-slate-500">Short teaser for Google search results and link previews.
+                            Will not interrupt article body.</p>
                     </div>
 
                     <!-- Article Body WYSIWYG Editor -->
@@ -164,11 +195,13 @@
                                 <span class="text-rose-400">*</span>
                             </label>
                             <div class="flex items-center gap-2">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                <span
+                                    class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                                     <i data-lucide="sparkles" class="w-3 h-3"></i>
                                     WYSIWYG Active
                                 </span>
-                                <button type="button" id="toggle-source-btn" class="px-3 py-1 text-xs font-semibold text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl transition-all flex items-center gap-1.5 shadow-sm">
+                                <button type="button" id="toggle-source-btn"
+                                    class="px-3 py-1 text-xs font-semibold text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl transition-all flex items-center gap-1.5 shadow-sm">
                                     <i data-lucide="code" class="w-3.5 h-3.5 text-sky-400"></i>
                                     <span id="source-btn-text">View HTML Source</span>
                                 </button>
@@ -176,21 +209,26 @@
                         </div>
 
                         <!-- WYSIWYG & HTML Editor Container -->
-                        <div id="editor-wrapper" class="rounded-2xl overflow-hidden border border-slate-700/80 shadow-xl transition-all focus-within:border-emerald-500/80">
+                        <div id="editor-wrapper"
+                            class="rounded-2xl overflow-hidden border border-slate-700/80 shadow-xl transition-all focus-within:border-emerald-500/80">
                             <!-- Visual Quill Editor -->
                             <div id="quill-editor" class="bg-white text-slate-900"></div>
 
                             <!-- Raw HTML Source Textarea (Hidden by default, toggled via button) -->
-                            <textarea id="raw-html-source" class="w-full p-4 bg-slate-950 font-mono text-xs text-emerald-300 border-0 focus:outline-none hidden leading-relaxed" rows="18" placeholder="Paste or edit raw HTML source code here..."></textarea>
+                            <textarea id="raw-html-source"
+                                class="w-full p-4 bg-slate-950 font-mono text-xs text-emerald-300 border-0 focus:outline-none hidden leading-relaxed"
+                                rows="18" placeholder="Paste or edit raw HTML source code here..."></textarea>
                         </div>
 
                         <!-- Live Metrics & Help Sub-bar -->
-                        <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 px-1 flex-wrap gap-2">
+                        <div
+                            class="flex items-center justify-between text-[11px] text-slate-400 pt-1 px-1 flex-wrap gap-2">
                             <span id="word-count-badge" class="font-medium text-emerald-400 flex items-center gap-1">
                                 <i data-lucide="clock" class="w-3.5 h-3.5"></i>
                                 <span>0 words • ~0 min read</span>
                             </span>
-                            <span class="text-slate-500">Supports Headings (H1–H4), Lists, Blockquotes, Links, and Media</span>
+                            <span class="text-slate-500">Supports Headings (H1–H4), Lists, Blockquotes, Links, and
+                                Media</span>
                         </div>
 
                         <!-- Hidden Form Textarea for Django POST data -->
@@ -209,29 +247,83 @@
 
                 <!-- Featured Image -->
                 <div class="bg-[#0d1322] border border-slate-800 rounded-3xl p-6 shadow-xl space-y-4">
-                    <h2 class="text-sm font-bold text-white uppercase tracking-wider text-slate-400">Cover & Imagery</h2>
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm font-bold text-white uppercase tracking-wider text-slate-400">Cover &amp;
+                            Imagery</h2>
+                        <span class="text-[11px] text-emerald-400 font-semibold">Cloudinary CDN</span>
+                    </div>
 
-                    <div class="space-y-1.5">
-                        <label class="text-xs font-bold text-slate-200">Featured Image URL</label>
+                    <!-- Direct Cover Image Upload -->
+                    <div class="space-y-2">
+                        <label for="id_featured_image" class="text-xs font-bold text-slate-200 block">
+                            Upload Cover Image
+                        </label>
+                        {{ form.featured_image }}
+                        <label for="id_featured_image" id="coverDropzone"
+                            class="flex flex-col items-center justify-center gap-2 p-5 rounded-2xl border-2 border-dashed border-slate-700 hover:border-emerald-500/70 bg-slate-900/50 hover:bg-slate-900 cursor-pointer transition-all text-center">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center">
+                                <i data-lucide="image-plus" class="w-5 h-5"></i>
+                            </div>
+                            <div class="space-y-0.5">
+                                <p class="text-xs font-bold text-white" id="coverFileNameLabel">
+                                    Click to choose a cover image from your computer
+                                </p>
+                                <p class="text-[11px] text-slate-400">
+                                    JPG, PNG, WebP or GIF • Max 5 MB
+                                </p>
+                            </div>
+                        </label>
+                        {% if form.featured_image.errors %}
+                        <p class="text-[11px] text-rose-400 font-semibold">{{ form.featured_image.errors.0 }}</p>
+                        {% endif %}
+
+                        {% if is_edit and post.featured_image %}
+                        <label
+                            class="inline-flex items-center gap-2 pt-1 text-xs text-rose-300 cursor-pointer select-none">
+                            {{ form.clear_featured_image }}
+                            <span>Remove currently uploaded cover image</span>
+                        </label>
+                        {% endif %}
+                    </div>
+
+                    <!-- Live Preview Box -->
+                    <div id="coverPreviewWrapper" class="{% if not post.cover_image_url %}hidden{% endif %} space-y-2">
+                        <div class="flex items-center justify-between text-[11px] text-slate-400">
+                            <span>Cover Preview</span>
+                            <button type="button" id="clearSelectedCoverBtn"
+                                class="hidden text-rose-400 hover:text-rose-300 font-semibold">
+                                Cancel selected file
+                            </button>
+                        </div>
+                        <div
+                            class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 max-h-56 flex items-center justify-center">
+                            <img id="coverPreviewImg" src="{{ post.cover_image_url|default:'' }}" alt="Cover Preview"
+                                class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <!-- Optional External URL Fallback -->
+                    <div class="space-y-1.5 pt-2 border-t border-slate-800/80">
+                        <label for="id_featured_image_url"
+                            class="text-xs font-bold text-slate-200 flex items-center justify-between">
+                            <span>Or External Cover Image URL</span>
+                            <span class="text-[11px] font-normal text-slate-400">Optional fallback</span>
+                        </label>
                         {{ form.featured_image_url }}
-                        <p class="text-[11px] text-slate-500">Paste direct URL to an image (Unsplash, Cloudinary, etc.)</p>
+                        <p class="text-[11px] text-slate-500">Used if no image file is uploaded (e.g. Unsplash URL).</p>
                     </div>
-
-                    {% if post.featured_image_url %}
-                    <div class="mt-3 rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 max-h-48 flex items-center justify-center">
-                        <img src="{{ post.featured_image_url }}" alt="Cover Preview" class="w-full h-full object-cover">
-                    </div>
-                    {% endif %}
                 </div>
 
             </div>
 
             <!-- Right Sidebar Controls (1 Col) -->
             <div class="space-y-6">
-                
+
                 <!-- Publishing Status Card -->
                 <div class="bg-[#0d1322] border border-slate-800 rounded-3xl p-6 shadow-xl space-y-5">
-                    <h2 class="text-sm font-bold text-white uppercase tracking-wider text-slate-400">Publishing Details</h2>
+                    <h2 class="text-sm font-bold text-white uppercase tracking-wider text-slate-400">Publishing Details
+                    </h2>
 
                     <!-- Status Selector -->
                     <div class="space-y-1.5">
@@ -246,7 +338,8 @@
                                 <span>Category</span>
                                 <span class="text-[11px] font-normal text-slate-400">(Optional)</span>
                             </label>
-                            <button type="button" onclick="openQuickCategoryModal()" class="text-[11px] text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1 transition-colors">
+                            <button type="button" onclick="openQuickCategoryModal()"
+                                class="text-[11px] text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1 transition-colors">
                                 <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
                                 <span>+ Add Category</span>
                             </button>
@@ -265,26 +358,31 @@
                     </div>
 
                     <div class="pt-2 border-t border-slate-800/80 space-y-3">
-                        <label class="flex items-center gap-3 p-3 rounded-2xl bg-slate-900/60 border border-slate-800 cursor-pointer hover:bg-slate-900 transition-colors">
+                        <label
+                            class="flex items-center gap-3 p-3 rounded-2xl bg-slate-900/60 border border-slate-800 cursor-pointer hover:bg-slate-900 transition-colors">
                             {{ form.is_breaking_news }}
                             <div>
                                 <span class="text-xs font-bold text-rose-300 block">Breaking News Badge</span>
-                                <span class="text-[10px] text-slate-400 block">Shows prominent red banner across blog</span>
+                                <span class="text-[10px] text-slate-400 block">Shows prominent red banner across
+                                    blog</span>
                             </div>
                         </label>
 
-                        <label class="flex items-center gap-3 p-3 rounded-2xl bg-slate-900/60 border border-slate-800 cursor-pointer hover:bg-slate-900 transition-colors">
+                        <label
+                            class="flex items-center gap-3 p-3 rounded-2xl bg-slate-900/60 border border-slate-800 cursor-pointer hover:bg-slate-900 transition-colors">
                             {{ form.is_pinned }}
                             <div>
                                 <span class="text-xs font-bold text-amber-300 block">Pin to Top</span>
-                                <span class="text-[10px] text-slate-400 block">Keeps article at the top of homepage</span>
+                                <span class="text-[10px] text-slate-400 block">Keeps article at the top of
+                                    homepage</span>
                             </div>
                         </label>
                     </div>
 
                     <!-- Submit Button -->
                     <div class="pt-4 border-t border-slate-800">
-                        <button type="submit" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs rounded-2xl shadow-lg shadow-emerald-600/30 transition-all flex items-center justify-center gap-2">
+                        <button type="submit"
+                            class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs rounded-2xl shadow-lg shadow-emerald-600/30 transition-all flex items-center justify-center gap-2">
                             <i data-lucide="check" class="w-4 h-4"></i>
                             <span>{% if is_edit %}Save Changes{% else %}Publish Article Now{% endif %}</span>
                         </button>
@@ -293,7 +391,8 @@
                 </div>
 
                 <!-- WYSIWYG Editor Quick Guide -->
-                <div class="p-5 rounded-3xl bg-slate-900/40 border border-slate-800/80 text-xs text-slate-400 space-y-3">
+                <div
+                    class="p-5 rounded-3xl bg-slate-900/40 border border-slate-800/80 text-xs text-slate-400 space-y-3">
                     <p class="font-bold text-slate-200 flex items-center gap-1.5">
                         <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
                         <span>WYSIWYG Quick Guide</span>
@@ -305,15 +404,18 @@
                         </li>
                         <li class="flex items-start gap-2">
                             <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-1.5 shrink-0"></span>
-                            <span><strong>Hyperlinks:</strong> Highlight text and click the link icon to link scholarship sources.</span>
+                            <span><strong>Hyperlinks:</strong> Highlight text and click the link icon to link
+                                scholarship sources.</span>
                         </li>
                         <li class="flex items-start gap-2">
                             <span class="w-1.5 h-1.5 rounded-full bg-purple-400 mt-1.5 shrink-0"></span>
-                            <span><strong>Images:</strong> Click the image icon to embed direct image URLs into your article body.</span>
+                            <span><strong>Images:</strong> Click the image icon to upload an image file or paste an
+                                image URL.</span>
                         </li>
                         <li class="flex items-start gap-2">
                             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
-                            <span><strong>HTML Source:</strong> Toggle "View HTML Source" anytime to inspect or edit raw code.</span>
+                            <span><strong>HTML Source:</strong> Toggle "View HTML Source" anytime to inspect or edit raw
+                                code.</span>
                         </li>
                     </ul>
                 </div>
@@ -323,12 +425,72 @@
         </div>
     </form>
 
-    <!-- Quick Add Category Modal -->
-    <div id="quickCategoryModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <!-- Inline Image Upload Modal for Quill -->
+    <div id="quillImageModal"
+        class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
         <div class="bg-[#0d1322] border border-slate-700/80 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div class="flex items-center gap-2">
-                    <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center">
+                    <div
+                        class="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20 flex items-center justify-center">
+                        <i data-lucide="image" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white">Insert Article Image</h3>
+                        <p class="text-[11px] text-slate-400">Upload a file or paste an image URL</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeQuillImageModal()"
+                    class="text-slate-400 hover:text-white p-1 rounded-lg">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-200 block">Upload from Computer</label>
+                    <input type="file" id="quillImageFileInput" accept="image/jpeg,image/png,image/webp,image/gif"
+                        class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-white hover:file:bg-emerald-500 bg-slate-900 border border-slate-700 rounded-xl p-1.5">
+                    <p class="text-[10px] text-slate-500">JPG, PNG, WebP or GIF • Max 5 MB</p>
+                </div>
+
+                <div class="relative flex items-center justify-center">
+                    <div class="border-t border-slate-800 w-full"></div>
+                    <span
+                        class="bg-[#0d1322] px-2.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">or</span>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-200 block">Direct Image URL</label>
+                    <input type="url" id="quillImageUrlInput" placeholder="https://..."
+                        class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+
+                <div id="quillImageError" class="text-xs text-rose-400 font-semibold hidden"></div>
+
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+                    <button type="button" onclick="closeQuillImageModal()"
+                        class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-800">
+                        Cancel
+                    </button>
+                    <button type="button" id="quillImageInsertBtn"
+                        class="px-4 py-1.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition-all flex items-center gap-1.5 shadow-md shadow-emerald-600/30">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                        <span>Insert Image</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Add Category Modal -->
+    <div id="quickCategoryModal"
+        class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-[#0d1322] border border-slate-700/80 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2">
+                    <div
+                        class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center">
                         <i data-lucide="plus-circle" class="w-4 h-4"></i>
                     </div>
                     <div>
@@ -336,7 +498,8 @@
                         <p class="text-[11px] text-slate-400">Available instantly in this dropdown</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeQuickCategoryModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+                <button type="button" onclick="closeQuickCategoryModal()"
+                    class="text-slate-400 hover:text-white p-1 rounded-lg">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -347,16 +510,20 @@
                         <span>Category Name</span>
                         <span class="text-rose-400">*</span>
                     </label>
-                    <input type="text" id="quickCatName" name="name" required placeholder="e.g. Visa & Migration Alerts" class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-semibold">
+                    <input type="text" id="quickCatName" name="name" required placeholder="e.g. Visa & Migration Alerts"
+                        class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-semibold">
                 </div>
 
                 <div class="space-y-1">
                     <label class="text-xs font-bold text-slate-200">Badge Color Style</label>
-                    <select id="quickCatBadgeColor" name="badge_color" class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <select id="quickCatBadgeColor" name="badge_color"
+                        class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                         <option value="bg-blue-50 text-blue-700 border-blue-200">Blue (Classic / Strategy)</option>
-                        <option value="bg-emerald-50 text-emerald-700 border-emerald-200">Emerald (Scholarships / Funding)</option>
+                        <option value="bg-emerald-50 text-emerald-700 border-emerald-200">Emerald (Scholarships /
+                            Funding)</option>
                         <option value="bg-rose-50 text-rose-700 border-rose-200">Rose (Visa / Migration Alerts)</option>
-                        <option value="bg-purple-50 text-purple-700 border-purple-200">Purple (Admissions / Guides)</option>
+                        <option value="bg-purple-50 text-purple-700 border-purple-200">Purple (Admissions / Guides)
+                        </option>
                         <option value="bg-amber-50 text-amber-700 border-amber-200">Amber (Deadlines / Urgency)</option>
                         <option value="bg-sky-50 text-sky-700 border-sky-200">Sky (Resources / Updates)</option>
                     </select>
@@ -367,21 +534,26 @@
                         <span>Lucide Icon Name</span>
                         <span class="text-[10px] text-slate-500">e.g. flag, book-open, graduation-cap</span>
                     </label>
-                    <input type="text" id="quickCatIcon" name="icon" value="file-text" placeholder="file-text" class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input type="text" id="quickCatIcon" name="icon" value="file-text" placeholder="file-text"
+                        class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
 
                 <div class="space-y-1">
                     <label class="text-xs font-bold text-slate-200">Description (Optional)</label>
-                    <textarea id="quickCatDescription" name="description" rows="2" placeholder="Brief summary of what this category covers..." class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    <textarea id="quickCatDescription" name="description" rows="2"
+                        placeholder="Brief summary of what this category covers..."
+                        class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
 
                 <div id="quickCatError" class="text-xs text-rose-400 font-semibold hidden"></div>
 
                 <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
-                    <button type="button" onclick="closeQuickCategoryModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-800">
+                    <button type="button" onclick="closeQuickCategoryModal()"
+                        class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-800">
                         Cancel
                     </button>
-                    <button type="submit" id="quickCatSubmitBtn" class="px-4 py-1.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition-all flex items-center gap-1.5 shadow-md shadow-emerald-600/30">
+                    <button type="submit" id="quickCatSubmitBtn"
+                        class="px-4 py-1.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition-all flex items-center gap-1.5 shadow-md shadow-emerald-600/30">
                         <i data-lucide="check" class="w-3.5 h-3.5"></i>
                         <span>Add &amp; Select</span>
                     </button>
@@ -397,7 +569,7 @@
 <!-- Quill Rich Text Editor Script -->
 <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         const contentInput = document.getElementById('id_content');
         const quillEditorEl = document.getElementById('quill-editor');
         const rawSourceTextarea = document.getElementById('raw-html-source');
@@ -415,7 +587,7 @@
             [{ 'header': [1, 2, 3, 4, false] }],
             ['bold', 'italic', 'underline', 'strike'],
             [{ 'color': [] }, { 'background': [] }],
-            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+            [{ 'list': 'ordered' }, { 'list': 'bullet' }],
             [{ 'align': [] }],
             ['blockquote', 'code-block'],
             ['link', 'image'],
@@ -431,15 +603,133 @@
             }
         });
 
-        // Enhanced Image Prompt: prompts for direct image URL
+        // Enhanced Image Handler: upload file or paste image URL
         const toolbar = quill.getModule('toolbar');
+        const quillImageModal = document.getElementById('quillImageModal');
+        const quillImageFileInput = document.getElementById('quillImageFileInput');
+        const quillImageUrlInput = document.getElementById('quillImageUrlInput');
+        const quillImageError = document.getElementById('quillImageError');
+        const quillImageInsertBtn = document.getElementById('quillImageInsertBtn');
+        let savedQuillRange = null;
+
+        window.closeQuillImageModal = function () {
+            if (quillImageModal) quillImageModal.classList.add('hidden');
+            if (quillImageError) quillImageError.classList.add('hidden');
+            if (quillImageFileInput) quillImageFileInput.value = '';
+            if (quillImageUrlInput) quillImageUrlInput.value = '';
+        };
+
         if (toolbar) {
-            toolbar.addHandler('image', function() {
-                const url = prompt('Enter direct image URL (e.g. Unsplash, Cloudinary, S3):');
-                if (url && url.trim()) {
-                    const range = quill.getSelection(true);
-                    quill.insertEmbed(range.index, 'image', url.trim());
-                    quill.setSelection(range.index + 1);
+            toolbar.addHandler('image', function () {
+                savedQuillRange = quill.getSelection(true);
+                if (quillImageModal) {
+                    quillImageError.classList.add('hidden');
+                    quillImageModal.classList.remove('hidden');
+                }
+            });
+        }
+
+        if (quillImageInsertBtn) {
+            quillImageInsertBtn.addEventListener('click', async function () {
+                quillImageError.classList.add('hidden');
+                const file = quillImageFileInput && quillImageFileInput.files ? quillImageFileInput.files[0] : null;
+                const manualUrl = quillImageUrlInput ? quillImageUrlInput.value.trim() : '';
+
+                if (!file && !manualUrl) {
+                    quillImageError.textContent = 'Please select an image file or enter an image URL.';
+                    quillImageError.classList.remove('hidden');
+                    return;
+                }
+
+                let finalUrl = manualUrl;
+                if (file) {
+                    quillImageInsertBtn.disabled = true;
+                    quillImageInsertBtn.innerHTML = '<span>Uploading...</span>';
+                    try {
+                        const formData = new FormData();
+                        formData.append('image', file);
+                        const csrfInput = document.querySelector('[name=csrfmiddlewaretoken]');
+                        const csrfToken = csrfInput ? csrfInput.value : '';
+
+                        const resp = await fetch("{% url 'platform_admin:blog_upload_image' %}", {
+                            method: 'POST',
+                            headers: { 'X-CSRFToken': csrfToken },
+                            body: formData
+                        });
+                        const data = await resp.json();
+                        if (!resp.ok || !data.success) {
+                            throw new Error(data.error || 'Image upload failed.');
+                        }
+                        finalUrl = data.url;
+                    } catch (err) {
+                        quillImageError.textContent = err.message || 'Image upload failed.';
+                        quillImageError.classList.remove('hidden');
+                        quillImageInsertBtn.disabled = false;
+                        quillImageInsertBtn.innerHTML = '<i data-lucide="upload" class="w-3.5 h-3.5"></i><span>Insert Image</span>';
+                        if (window.lucide) lucide.createIcons();
+                        return;
+                    }
+                    quillImageInsertBtn.disabled = false;
+                    quillImageInsertBtn.innerHTML = '<i data-lucide="upload" class="w-3.5 h-3.5"></i><span>Insert Image</span>';
+                    if (window.lucide) lucide.createIcons();
+                }
+
+                if (finalUrl) {
+                    const index = savedQuillRange ? savedQuillRange.index : quill.getLength();
+                    quill.insertEmbed(index, 'image', finalUrl);
+                    quill.setSelection(index + 1);
+                    closeQuillImageModal();
+                }
+            });
+        }
+
+        // Cover Image Live Preview (File upload + URL fallback)
+        const coverFileInput = document.getElementById('id_featured_image');
+        const coverUrlInput = document.getElementById('id_featured_image_url');
+        const coverPreviewWrapper = document.getElementById('coverPreviewWrapper');
+        const coverPreviewImg = document.getElementById('coverPreviewImg');
+        const coverFileNameLabel = document.getElementById('coverFileNameLabel');
+        const clearSelectedCoverBtn = document.getElementById('clearSelectedCoverBtn');
+        const existingCoverUrl = "{{ post.cover_image_url|default:''|escapejs }}";
+
+        if (coverFileInput) {
+            coverFileInput.addEventListener('change', function () {
+                const file = coverFileInput.files && coverFileInput.files[0];
+                if (file) {
+                    if (coverFileNameLabel) coverFileNameLabel.textContent = file.name;
+                    if (coverPreviewImg && coverPreviewWrapper) {
+                        coverPreviewImg.src = URL.createObjectURL(file);
+                        coverPreviewWrapper.classList.remove('hidden');
+                    }
+                    if (clearSelectedCoverBtn) clearSelectedCoverBtn.classList.remove('hidden');
+                }
+            });
+        }
+
+        if (clearSelectedCoverBtn && coverFileInput) {
+            clearSelectedCoverBtn.addEventListener('click', function () {
+                coverFileInput.value = '';
+                if (coverFileNameLabel) coverFileNameLabel.textContent = 'Click to choose a cover image from your computer';
+                clearSelectedCoverBtn.classList.add('hidden');
+                const fallbackUrl = (coverUrlInput && coverUrlInput.value.trim()) || existingCoverUrl;
+                if (fallbackUrl && coverPreviewImg && coverPreviewWrapper) {
+                    coverPreviewImg.src = fallbackUrl;
+                    coverPreviewWrapper.classList.remove('hidden');
+                } else if (coverPreviewWrapper) {
+                    coverPreviewWrapper.classList.add('hidden');
+                }
+            });
+        }
+
+        if (coverUrlInput) {
+            coverUrlInput.addEventListener('input', function () {
+                if (coverFileInput && coverFileInput.files && coverFileInput.files.length > 0) return;
+                const val = coverUrlInput.value.trim();
+                if (val && coverPreviewImg && coverPreviewWrapper) {
+                    coverPreviewImg.src = val;
+                    coverPreviewWrapper.classList.remove('hidden');
+                } else if (!existingCoverUrl && coverPreviewWrapper) {
+                    coverPreviewWrapper.classList.add('hidden');
                 }
             });
         }
@@ -475,7 +765,7 @@
 
         // Smart Paste Listener: If an author pastes raw HTML code into the visual canvas,
         // automatically parse it as rich elements instead of letting Quill escape it as plain text!
-        quill.root.addEventListener('paste', function(e) {
+        quill.root.addEventListener('paste', function (e) {
             const clipboardData = e.clipboardData || window.clipboardData;
             if (!clipboardData) return;
             const text = clipboardData.getData('text/plain');
@@ -502,14 +792,14 @@
             }
         }
 
-        quill.on('text-change', function() {
+        quill.on('text-change', function () {
             updateMetrics();
         });
         updateMetrics();
 
         // Toggle HTML Source / Visual WYSIWYG
         if (toggleSourceBtn && rawSourceTextarea) {
-            toggleSourceBtn.addEventListener('click', function() {
+            toggleSourceBtn.addEventListener('click', function () {
                 const quillToolbar = document.querySelector('.ql-toolbar');
                 const quillContainer = document.querySelector('.ql-container');
 
@@ -550,7 +840,7 @@
 
         // Form Submit Hook: sync HTML to hidden form input
         if (form) {
-            form.addEventListener('submit', function(e) {
+            form.addEventListener('submit', function (e) {
                 let htmlToSave = '';
                 if (isSourceMode && rawSourceTextarea) {
                     htmlToSave = rawSourceTextarea.value.trim();
@@ -575,20 +865,20 @@
         const quickCatName = document.getElementById('quickCatName');
         const categorySelect = document.getElementById('id_category');
 
-        window.openQuickCategoryModal = function() {
+        window.openQuickCategoryModal = function () {
             if (quickCatModal) {
                 quickCatModal.classList.remove('hidden');
                 if (quickCatName) quickCatName.focus();
             }
         };
 
-        window.closeQuickCategoryModal = function() {
+        window.closeQuickCategoryModal = function () {
             if (quickCatModal) quickCatModal.classList.add('hidden');
             if (quickCatError) quickCatError.classList.add('hidden');
         };
 
         if (quickCatForm) {
-            quickCatForm.addEventListener('submit', async function(e) {
+            quickCatForm.addEventListener('submit', async function (e) {
                 e.preventDefault();
                 quickCatSubmitBtn.disabled = true;
                 quickCatSubmitBtn.innerHTML = `<span>Saving...</span>`;

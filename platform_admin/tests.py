@@ -88,6 +88,8 @@ class PlatformAdminTests(TestCase):
 
         # 1. Post new blog article
         create_url = reverse('platform_admin:blog_create')
+        self.assertEqual(self.client.get(create_url).status_code, 200)
+
         post_data = {
             'title': 'How to Win the Erasmus Mundus Joint Masters Scholarship',
             'slug': 'how-to-win-erasmus-mundus',

@@ -114,8 +114,7 @@ Admin{% endblock %}
         <div class="flex items-center gap-2 text-xs font-semibold text-slate-400">
             <a href="{% url 'platform_admin:blog_list' %}" class="hover:text-emerald-400">Blog Manager</a>
             <span>/</span>
-            <span class="text-sky-400 font-bold">{% if is_edit %}Edit Post #{{ post.id }}{% else %}New Article{% endif
-                %}</span>
+            <span class="text-sky-400 font-bold">{% if is_edit %}Edit Post #{{ post.id }}{% else %}New Article{% endif %}</span>
         </div>
         <a href="{% url 'platform_admin:blog_list' %}"
             class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors flex items-center gap-1.5">

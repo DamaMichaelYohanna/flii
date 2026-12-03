@@ -47,7 +47,13 @@ class Post(models.Model):
     category = models.ForeignKey(PostCategory, on_delete=models.SET_NULL, null=True, blank=True, related_name='posts')
     summary = models.TextField(help_text="Key summary / teaser for previews and cards")
     content = models.TextField(help_text="Full article body. Supports structured text, bullet points, and headers.")
-    featured_image_url = models.URLField(max_length=500, blank=True, help_text="Optional cover image URL")
+    featured_image = models.ImageField(
+        upload_to='blog/covers/%Y/%m/',
+        blank=True,
+        null=True,
+        help_text="Optional uploaded cover image (stored in Cloudinary in production)"
+    )
+    featured_image_url = models.URLField(max_length=500, blank=True, help_text="Optional external cover image URL")
     is_breaking_news = models.BooleanField(default=False, help_text="Display prominent Breaking News badge and hero banner")
     is_pinned = models.BooleanField(default=False, help_text="Pin to top of blog homepage")
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='published')
@@ -78,6 +84,16 @@ class Post(models.Model):
 
     def get_absolute_url(self):
         return reverse('blog:detail', kwargs={'slug': self.slug})
+
+    @property
+    def cover_image_url(self):
+        """Return the uploaded cover image URL if present, otherwise the external URL."""
+        if self.featured_image:
+            try:
+                return self.featured_image.url
+            except Exception:
+                pass
+        return self.featured_image_url or ''
 
     @property
     def reading_time(self):

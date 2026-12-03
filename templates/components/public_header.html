@@ -35,10 +35,10 @@
         <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-bold">
             {% if user.is_authenticated %}
             {% if user.is_staff %}
-            <a href="{% url 'dashboard:admin_system_dashboard' %}"
+            <a href="{% url 'platform_admin:dashboard' %}"
                 class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors">
                 <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
-                <span>Admin Hub</span>
+                <span>Admin Portal</span>
             </a>
             {% endif %}
             <a href="{% url 'dashboard:index' %}"

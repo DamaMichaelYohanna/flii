@@ -321,3 +321,44 @@ class PlatformAdminTests(TestCase):
         self.assertFalse(PostCategory.objects.filter(id=new_cat.id).exists())
         post.refresh_from_db()
         self.assertIsNone(post.category)
+
+    def test_user_hard_delete_flow_and_protections(self):
+        superuser = User.objects.create_superuser(
+            username='super_admin',
+            email='super@leapatlas.io',
+            password='Password123!'
+        )
+
+        # 1. Non-staff cannot delete
+        self.client.force_login(self.regular_user)
+        del_url = reverse('platform_admin:user_delete', kwargs={'user_id': self.regular_user.id})
+        res_forbidden = self.client.post(del_url)
+        self.assertEqual(res_forbidden.status_code, 302)
+        self.assertTrue(User.objects.filter(id=self.regular_user.id).exists())
+
+        # 2. Staff cannot delete own account
+        self.client.force_login(self.staff_user)
+        self_del_url = reverse('platform_admin:user_delete', kwargs={'user_id': self.staff_user.id})
+        res_self = self.client.post(self_del_url)
+        self.assertEqual(res_self.status_code, 302)
+        self.assertTrue(User.objects.filter(id=self.staff_user.id).exists())
+
+        # 3. Non-superuser staff cannot delete superuser
+        super_del_url = reverse('platform_admin:user_delete', kwargs={'user_id': superuser.id})
+        res_super = self.client.post(super_del_url)
+        self.assertEqual(res_super.status_code, 302)
+        self.assertTrue(User.objects.filter(id=superuser.id).exists())
+
+        # 4. GET renders confirmation page
+        res_confirm = self.client.get(del_url)
+        self.assertEqual(res_confirm.status_code, 200)
+        self.assertContains(res_confirm, "Permanently Delete User Account?")
+        self.assertContains(res_confirm, self.regular_user.email)
+
+        # 5. POST permanently deletes user and cascading booking
+        booking_id = self.booking.id
+        regular_id = self.regular_user.id
+        res_delete = self.client.post(del_url)
+        self.assertRedirects(res_delete, reverse('platform_admin:user_list'))
+        self.assertFalse(User.objects.filter(id=regular_id).exists())
+        self.assertFalse(AssistanceBooking.objects.filter(id=booking_id).exists())

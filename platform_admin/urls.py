@@ -32,6 +32,7 @@ urlpatterns = [
     path('users/<int:user_id>/toggle-active/', views.user_toggle_active, name='user_toggle_active'),
     path('users/<int:user_id>/toggle-verified/', views.user_toggle_verified, name='user_toggle_verified'),
     path('users/<int:user_id>/notify/', views.user_send_notification, name='user_send_notification'),
+    path('users/<int:user_id>/delete/', views.user_delete, name='user_delete'),
 
     # Paid Requests & Financials ("SEE PAID REQUEST")
     path('paid-requests/', views.paid_requests_hub, name='paid_requests'),

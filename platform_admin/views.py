@@ -556,6 +556,30 @@ def user_send_notification(request, user_id):
 
 
 @staff_required
+def user_delete(request, user_id):
+    """Permanently delete a user account and all associated records."""
+    from accounts.services import delete_user_account
+
+    target_user = get_object_or_404(User, id=user_id)
+    if target_user == request.user:
+        messages.error(request, "Security protection: You cannot delete your own account.")
+        return redirect('platform_admin:user_detail', user_id=user_id)
+    if target_user.is_superuser and not request.user.is_superuser:
+        messages.error(request, "Security protection: Only a superuser can delete another superuser account.")
+        return redirect('platform_admin:user_detail', user_id=user_id)
+
+    if request.method == 'POST':
+        deleted, msg = delete_user_account(request.user, target_user)
+        if deleted:
+            messages.success(request, f"🗑️ {msg}")
+            return redirect('platform_admin:user_list')
+        messages.error(request, msg)
+        return redirect('platform_admin:user_detail', user_id=user_id)
+
+    return render(request, 'platform_admin/users/confirm_delete.html', {'target_user': target_user})
+
+
+@staff_required
 def user_export_csv(request):
     """Export all registered users with key profile fields to CSV."""
     response = HttpResponse(content_type='text/csv')

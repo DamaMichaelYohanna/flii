@@ -292,6 +292,27 @@ class AccountTests(TestCase):
         self.assertEqual(len(mail.outbox), 1)
         self.assertEqual(mail.outbox[0].to, ['resend@example.com'])
 
+    def test_custom_404_page_renders(self):
+        from django.test import override_settings
+
+        with override_settings(DEBUG=False, SECURE_SSL_REDIRECT=False):
+            # Anonymous visitor
+            resp = self.client.get('/nonexistent-route-xyz/')
+            self.assertEqual(resp.status_code, 404)
+            self.assertContains(resp, "This page isn’t on our scholarship map.", status_code=404)
+            self.assertContains(resp, "Return to Home", status_code=404)
+
+            # Authenticated visitor sees workspace link
+            user = User.objects.create_user(
+                username='404user@example.com',
+                email='404user@example.com',
+                password='Password123!'
+            )
+            self.client.force_login(user)
+            auth_resp = self.client.get('/nonexistent-route-xyz/')
+            self.assertEqual(auth_resp.status_code, 404)
+            self.assertContains(auth_resp, "Back to Workspace", status_code=404)
+
 
 
 

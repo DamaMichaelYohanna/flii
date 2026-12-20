@@ -46,8 +46,11 @@
                 <a href="{% url 'opportunities:list' %}" class="hidden sm:inline text-slate-600 hover:text-[#1261a0] transition-colors">
                     Scholarships
                 </a>
-                <a href="{% url 'blog:list' %}" class="hidden sm:inline text-slate-600 hover:text-[#1261a0] transition-colors">
-                    Insights & News
+                <a href="{% url 'opportunities_hub:list' %}" class="hidden sm:inline text-slate-600 hover:text-[#1261a0] transition-colors">
+                    Opportunities
+                </a>
+                <a href="{% url 'guides:list' %}" class="hidden sm:inline text-slate-600 hover:text-[#1261a0] transition-colors">
+                    Resources &amp; Guides
                 </a>
                 {% if user.is_authenticated %}
                 <a href="{% url 'dashboard:index' %}" class="inline-flex items-center gap-1.5 rounded-full bg-[#0b3558] hover:bg-[#1261a0] px-4 py-2 text-white text-xs transition-colors">
@@ -116,7 +119,8 @@
                 <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
                     <span>Popular destinations:</span>
                     <div class="flex flex-wrap items-center gap-4 font-semibold text-[#1261a0]">
-                        <a href="{% url 'blog:list' %}" class="hover:text-[#0b3558] hover:underline">Insights & News</a>
+                        <a href="{% url 'opportunities_hub:list' %}" class="hover:text-[#0b3558] hover:underline">Opportunities</a>
+                        <a href="{% url 'guides:list' %}" class="hover:text-[#0b3558] hover:underline">Resources &amp; Guides</a>
                         <a href="{% url 'assistance:home' %}" class="hover:text-[#0b3558] hover:underline">Expert Assistance</a>
                         {% if not user.is_authenticated %}
                         <a href="{% url 'accounts:login' %}" class="hover:text-[#0b3558] hover:underline">Sign In</a>

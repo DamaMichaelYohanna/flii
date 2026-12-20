@@ -195,11 +195,16 @@
                     </a>
 
                     <div class="pt-3 pb-1 px-3.5 text-[10px] font-semibold uppercase tracking-[.14em] text-blue-200">
-                        Opportunities</div>
+                        Explore</div>
                     <a href="{% url 'opportunities:list' %}"
                         class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'opportunities' %}bg-[#ef7d37] text-white font-semibold shadow-sm{% else %}text-blue-100 hover:bg-white/10 hover:text-white{% endif %}">
+                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                        Scholarships
+                    </a>
+                    <a href="{% url 'opportunities_hub:list' %}"
+                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'opportunities_hub' %}bg-[#ef7d37] text-white font-semibold shadow-sm{% else %}text-blue-100 hover:bg-white/10 hover:text-white{% endif %}">
                         <i data-lucide="compass" class="w-4 h-4"></i>
-                        Discover
+                        Opportunities
                     </a>
 
                     <div class="pt-3 pb-1 px-3.5 text-[10px] font-semibold uppercase tracking-[.14em] text-blue-200">
@@ -262,10 +267,10 @@
 
                     <div class="pt-3 pb-1 px-3.5 text-[10px] font-semibold uppercase tracking-[.14em] text-blue-200">
                         Resources</div>
-                    <a href="{% url 'blog:list' %}"
-                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'blog' %}bg-[#ef7d37] text-white font-semibold shadow-sm{% else %}text-blue-100 hover:bg-white/10 hover:text-white{% endif %}">
-                        <i data-lucide="newspaper" class="w-4 h-4 text-orange-200"></i>
-                        Insights & News
+                    <a href="{% url 'guides:list' %}"
+                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'guides' or request.resolver_match.app_name == 'blog' %}bg-[#ef7d37] text-white font-semibold shadow-sm{% else %}text-blue-100 hover:bg-white/10 hover:text-white{% endif %}">
+                        <i data-lucide="book-open" class="w-4 h-4 text-orange-200"></i>
+                        Resources &amp; Guides
                     </a>
                 </nav>
 

@@ -34,6 +34,7 @@ class Opportunity(models.Model):
         ('phd', 'Doctorate (PhD / DPhil)'),
         ('fellowship', 'Fellowship / Research Stay'),
         ('bachelors', "Bachelor's Degree"),
+        ('exchange', 'Exchange Scholarship / Mobility Programme'),
         ('postdoc', 'Postdoctoral Fellowship'),
     ]
 

@@ -42,10 +42,18 @@ class BlogPostForm(forms.ModelForm):
             'class': 'w-4 h-4 text-rose-500 rounded border-slate-600 bg-slate-900 focus:ring-rose-500'
         })
     )
+    section = forms.ChoiceField(
+        choices=Post.SECTION_CHOICES,
+        initial='guides',
+        widget=forms.Select(attrs={
+            'id': 'id_section',
+            'class': 'w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800'
+        })
+    )
     category = forms.ModelChoiceField(
-        queryset=PostCategory.objects.all(),
+        queryset=PostCategory.objects.all().order_by('section', 'name'),
         required=False,
-        empty_label="— No Category (Optional) —",
+        empty_label="— No Subcategory (Optional) —",
         widget=forms.Select(attrs={
             'id': 'id_category',
             'class': 'w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800'
@@ -71,9 +79,11 @@ class BlogPostForm(forms.ModelForm):
     class Meta:
         model = Post
         fields = [
-            'title', 'slug', 'category', 'summary', 'content',
-            'featured_image', 'featured_image_url', 'is_breaking_news', 'is_pinned',
-            'status', 'tags'
+            'title', 'slug', 'section', 'category', 'summary', 'content',
+            'featured_image', 'featured_image_url',
+            'opportunity_organizer', 'opportunity_location',
+            'opportunity_funding', 'opportunity_deadline', 'opportunity_apply_url',
+            'is_breaking_news', 'is_pinned', 'status', 'tags'
         ]
         widgets = {
             'title': forms.TextInput(attrs={
@@ -98,6 +108,26 @@ class BlogPostForm(forms.ModelForm):
                 'id': 'id_featured_image_url',
                 'class': 'w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800 placeholder-slate-400',
                 'placeholder': 'https://images.unsplash.com/photo-...'
+            }),
+            'opportunity_organizer': forms.TextInput(attrs={
+                'class': 'w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800 placeholder-slate-400',
+                'placeholder': 'e.g. African Union, Google, Mastercard Foundation'
+            }),
+            'opportunity_location': forms.TextInput(attrs={
+                'class': 'w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800 placeholder-slate-400',
+                'placeholder': 'e.g. Remote, Kigali, Berlin, Hybrid'
+            }),
+            'opportunity_funding': forms.TextInput(attrs={
+                'class': 'w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800 placeholder-slate-400',
+                'placeholder': 'e.g. Fully Funded, Paid Stipend, Free Entry'
+            }),
+            'opportunity_deadline': forms.DateInput(attrs={
+                'type': 'date',
+                'class': 'w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800'
+            }),
+            'opportunity_apply_url': forms.URLInput(attrs={
+                'class': 'w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800 placeholder-slate-400',
+                'placeholder': 'https://apply.organization.org/...'
             }),
             'tags': forms.TextInput(attrs={
                 'class': 'w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800 placeholder-slate-400',
@@ -140,6 +170,17 @@ class BlogPostForm(forms.ModelForm):
             validate_uploaded_image(uploaded_file)
         return uploaded_file
 
+    def clean(self):
+        cleaned = super().clean()
+        category = cleaned.get('category')
+        section = cleaned.get('section')
+        if category and section and category.section != section:
+            raise forms.ValidationError(
+                f"Subcategory '{category.name}' belongs to '{category.get_section_display()}', "
+                f"which does not match the selected section."
+            )
+        return cleaned
+
     def save(self, commit=True):
         post = super().save(commit=False)
         if self.cleaned_data.get('clear_featured_image') and 'featured_image' not in self.files:
@@ -159,6 +200,13 @@ class PostCategoryForm(forms.ModelForm):
         ('bg-sky-50 text-sky-700 border-sky-200', 'Sky (Resources / Updates)'),
     ]
 
+    section = forms.ChoiceField(
+        choices=PostCategory._meta.get_field('section').choices,
+        initial='guides',
+        widget=forms.Select(attrs={
+            'class': 'w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800'
+        })
+    )
     badge_color = forms.ChoiceField(
         choices=COLOR_CHOICES,
         initial='bg-blue-50 text-blue-700 border-blue-200',
@@ -169,7 +217,7 @@ class PostCategoryForm(forms.ModelForm):
 
     class Meta:
         model = PostCategory
-        fields = ['name', 'slug', 'description', 'badge_color', 'icon']
+        fields = ['section', 'name', 'slug', 'description', 'badge_color', 'icon']
         widgets = {
             'name': forms.TextInput(attrs={
                 'class': 'w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 font-semibold text-slate-800 placeholder-slate-400',

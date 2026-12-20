@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 
-{% block title %}Browse Our Resources | Insights & News | LeapAtlas{% endblock %}
-{% block meta_description %}Browse expert scholarship guides, immigration policy updates, and winning application strategies curated for international postgraduate applicants.{% endblock %}
-{% block og_title %}LeapAtlas Insights & News | Scholarship Guides & Strategies{% endblock %}
-{% block og_description %}Browse expert scholarship guides, immigration policy updates, and winning application strategies curated for international postgraduate applicants.{% endblock %}
-{% block twitter_title %}LeapAtlas Insights & News | Scholarship Guides & Strategies{% endblock %}
-{% block twitter_description %}Browse expert scholarship guides, immigration policy updates, and winning application strategies curated for international postgraduate applicants.{% endblock %}
+{% block title %}{{ section_meta.meta_title|default:"Browse Our Resources | Insights & News | LeapAtlas" }}{% endblock %}
+{% block meta_description %}{{ section_meta.meta_description|default:"Browse expert scholarship guides, immigration policy updates, and winning application strategies curated for international postgraduate applicants." }}{% endblock %}
+{% block og_title %}{{ section_meta.meta_title|default:"LeapAtlas Insights & News | Scholarship Guides & Strategies" }}{% endblock %}
+{% block og_description %}{{ section_meta.meta_description|default:"Browse expert scholarship guides, immigration policy updates, and winning application strategies curated for international postgraduate applicants." }}{% endblock %}
+{% block twitter_title %}{{ section_meta.meta_title|default:"LeapAtlas Insights & News | Scholarship Guides & Strategies" }}{% endblock %}
+{% block twitter_description %}{{ section_meta.meta_description|default:"Browse expert scholarship guides, immigration policy updates, and winning application strategies curated for international postgraduate applicants." }}{% endblock %}
 
 
 {% block extra_head %}
@@ -44,6 +44,8 @@
             <div class="flex gap-6 font-semibold">
                 <a href="{% url 'accounts:landing' %}" class="hover:text-slate-900 transition-colors">Home</a>
                 <a href="{% url 'opportunities:list' %}" class="hover:text-slate-900 transition-colors">Scholarships</a>
+                <a href="{% url 'opportunities_hub:list' %}" class="hover:text-slate-900 transition-colors">Opportunities</a>
+                <a href="{% url 'guides:list' %}" class="hover:text-slate-900 transition-colors">Resources &amp; Guides</a>
                 <a href="{% url 'accounts:login' %}" class="hover:text-slate-900 transition-colors">Sign in</a>
             </div>
         </div>

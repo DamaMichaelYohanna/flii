@@ -31,6 +31,7 @@ class Command(BaseCommand):
             slug="visa-migration",
             defaults={
                 "name": "Visa & Migration Alerts",
+                "section": "guides",
                 "description": "Critical immigration policy shifts, student visa requirements, and country residency news.",
                 "badge_color": "bg-rose-50 text-rose-700 border-rose-200",
                 "icon": "flag"
@@ -41,6 +42,7 @@ class Command(BaseCommand):
             slug="scholarship-updates",
             defaults={
                 "name": "Scholarship Calls & Funding",
+                "section": "guides",
                 "description": "New scholarship announcements, intake openings, and fellowship funding breakdowns.",
                 "badge_color": "bg-emerald-50 text-emerald-700 border-emerald-200",
                 "icon": "graduation-cap"
@@ -51,6 +53,7 @@ class Command(BaseCommand):
             slug="application-guides",
             defaults={
                 "name": "Application Strategy & Guides",
+                "section": "guides",
                 "description": "Step-by-step guidance on motivation essays, recommendation letters, and university portals.",
                 "badge_color": "bg-blue-50 text-blue-700 border-blue-200",
                 "icon": "book-open"
@@ -61,6 +64,7 @@ class Command(BaseCommand):
             slug="career-academic-branding",
             defaults={
                 "name": "Career & Academic Branding",
+                "section": "guides",
                 "description": "Practical guidance for building a strong professional identity, career profile, CV, and academic application.",
                 "badge_color": "bg-violet-50 text-violet-700 border-violet-200",
                 "icon": "briefcase-business"

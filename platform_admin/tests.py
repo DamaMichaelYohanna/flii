@@ -93,6 +93,7 @@ class PlatformAdminTests(TestCase):
         post_data = {
             'title': 'How to Win the Erasmus Mundus Joint Masters Scholarship',
             'slug': 'how-to-win-erasmus-mundus',
+            'section': 'guides',
             'category': self.category.id,
             'summary': 'A strategic step-by-step masterclass on winning EMJM full funding.',
             'content': '## Overview\nErasmus Mundus awards up to €1,400 monthly stipend.',
@@ -131,6 +132,7 @@ class PlatformAdminTests(TestCase):
         wysiwyg_data = {
             'title': 'Mastering Chevening Interviews 2026',
             'slug': 'mastering-chevening-interviews-2026',
+            'section': 'guides',
             'category': self.category.id,
             'summary': 'In-depth breakdown of leadership and networking interview questions.',
             'content': '<h2>Top Strategy</h2><p>Structure your answers using the <strong>STAR method</strong>.</p><ul><li>Situation</li><li>Task</li></ul>',
@@ -271,6 +273,7 @@ class PlatformAdminTests(TestCase):
         post_data = {
             'title': 'General Study Abroad Announcement 2026',
             'slug': 'general-study-abroad-announcement-2026',
+            'section': 'guides',
             'category': '',  # Empty category
             'summary': 'General information not tied to a specific category.',
             'content': '<p>This is general content without category requirement.</p>',
@@ -284,6 +287,7 @@ class PlatformAdminTests(TestCase):
         # 2. Quick-create category via AJAX endpoint
         quick_create_url = reverse('platform_admin:blog_category_quick_create')
         res_quick = self.client.post(quick_create_url, {
+            'section': 'guides',
             'name': 'Work Visas & Permits',
             'badge_color': 'bg-rose-50 text-rose-700 border-rose-200',
             'icon': 'briefcase',
@@ -292,6 +296,7 @@ class PlatformAdminTests(TestCase):
         self.assertEqual(res_quick.status_code, 200)
         data = res_quick.json()
         self.assertTrue(data['success'])
+        self.assertEqual(data['category']['section'], 'guides')
         new_cat_id = data['category']['id']
         self.assertTrue(PostCategory.objects.filter(id=new_cat_id).exists())
         new_cat = PostCategory.objects.get(id=new_cat_id)
@@ -306,6 +311,7 @@ class PlatformAdminTests(TestCase):
 
         # 4. Create category via standard form in category list
         res_cat_create = self.client.post(cat_list_url, {
+            'section': 'guides',
             'name': 'Language Tests',
             'badge_color': 'bg-purple-50 text-purple-700 border-purple-200',
             'icon': 'book-open',
@@ -387,6 +393,7 @@ class PlatformAdminTests(TestCase):
                 res_create = self.client.post(create_url, {
                     'title': 'Uploaded Cover Scholarship Guide',
                     'slug': 'uploaded-cover-scholarship-guide',
+                    'section': 'guides',
                     'summary': 'Testing uploaded featured image.',
                     'content': '<p>Full scholarship guide body.</p>',
                     'status': 'published',
@@ -408,6 +415,7 @@ class PlatformAdminTests(TestCase):
                 res_bad = self.client.post(create_url, {
                     'title': 'Invalid Image Post',
                     'slug': 'invalid-image-post',
+                    'section': 'guides',
                     'content': '<p>Body</p>',
                     'status': 'published',
                     'featured_image': bad_file,
@@ -420,6 +428,7 @@ class PlatformAdminTests(TestCase):
                 res_clear = self.client.post(edit_url, {
                     'title': post.title,
                     'slug': post.slug,
+                    'section': post.section,
                     'summary': post.summary,
                     'content': post.content,
                     'status': post.status,
@@ -446,3 +455,44 @@ class PlatformAdminTests(TestCase):
                 })
                 self.assertEqual(res_inline_bad.status_code, 400)
                 self.assertFalse(res_inline_bad.json()['success'])
+
+    def test_admin_create_opportunity_post_and_section_validation(self):
+        self.client.force_login(self.staff_user)
+        fellowship_cat = PostCategory.objects.get(slug='fellowships')
+
+        # 1. Create Opportunity post via platform_admin
+        create_url = reverse('platform_admin:blog_create') + '?section=opportunities'
+        res_get = self.client.get(create_url)
+        self.assertEqual(res_get.status_code, 200)
+        self.assertEqual(res_get.context['initial_section'], 'opportunities')
+
+        res_post = self.client.post(create_url, {
+            'title': 'Google PhD Fellowship 2027',
+            'slug': 'google-phd-fellowship-2027',
+            'section': 'opportunities',
+            'category': fellowship_cat.id,
+            'summary': 'Global fellowship supporting doctoral computer science research.',
+            'content': '<p>Full research grant and mentorship.</p>',
+            'opportunity_organizer': 'Google Research',
+            'opportunity_location': 'Global / Remote',
+            'opportunity_funding': 'Full Tuition + Stipend',
+            'opportunity_deadline': '2027-04-15',
+            'opportunity_apply_url': 'https://research.google/fellowships/',
+            'status': 'published',
+        })
+        self.assertEqual(res_post.status_code, 302)
+        post = Post.objects.get(slug='google-phd-fellowship-2027')
+        self.assertEqual(post.section, 'opportunities')
+        self.assertEqual(post.get_absolute_url(), '/opportunities/google-phd-fellowship-2027/')
+
+        # 2. Reject mismatched section & subcategory
+        res_mismatch = self.client.post(create_url, {
+            'title': 'Mismatched Section Post',
+            'slug': 'mismatched-section-post',
+            'section': 'opportunities',
+            'category': self.category.id,  # guides category
+            'content': '<p>Body</p>',
+            'status': 'published',
+        })
+        self.assertEqual(res_mismatch.status_code, 200)
+        self.assertFalse(Post.objects.filter(slug='mismatched-section-post').exists())

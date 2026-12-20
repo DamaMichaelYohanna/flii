@@ -106,15 +106,26 @@ def dashboard_view(request):
 # 2. BLOG MANAGEMENT MODULE ("POST BLOGS")
 # ==============================================================================
 
+def _categories_json():
+    import json
+    data = list(
+        PostCategory.objects.order_by('section', 'name').values('id', 'name', 'section')
+    )
+    return json.dumps(data)
+
+
 @staff_required
 def blog_list(request):
-    """Lists all blog articles with filtering, search, view metrics, and quick status toggles."""
+    """Lists all editorial posts (Opportunities + Resources & Guides) with filtering and metrics."""
     status_filter = request.GET.get('status', 'all')
+    section_filter = request.GET.get('section', 'all')
     category_filter = request.GET.get('category', 'all')
     search_q = request.GET.get('q', '').strip()
 
     posts = Post.objects.select_related('author', 'category').order_by('-created_at')
 
+    if section_filter in ('opportunities', 'guides'):
+        posts = posts.filter(section=section_filter)
     if status_filter != 'all':
         posts = posts.filter(status=status_filter)
     if category_filter != 'all':
@@ -123,11 +134,18 @@ def blog_list(request):
         posts = posts.filter(
             Q(title__icontains=search_q) |
             Q(summary__icontains=search_q) |
-            Q(tags__icontains=search_q)
+            Q(tags__icontains=search_q) |
+            Q(opportunity_organizer__icontains=search_q)
         )
 
-    categories = PostCategory.objects.all().order_by('name')
+    categories = PostCategory.objects.all().order_by('section', 'name')
+    if section_filter in ('opportunities', 'guides'):
+        categories = categories.filter(section=section_filter)
+
     total_count = posts.count()
+    all_posts_count = Post.objects.count()
+    opportunities_count = Post.objects.filter(section='opportunities').count()
+    guides_count = Post.objects.filter(section='guides').count()
     published_count = Post.objects.filter(status='published').count()
     draft_count = Post.objects.filter(status='draft').count()
 
@@ -138,9 +156,13 @@ def blog_list(request):
         'page_obj': page,
         'categories': categories,
         'current_status': status_filter,
+        'current_section': section_filter,
         'current_category': category_filter,
         'search_q': search_q,
         'total_count': total_count,
+        'all_posts_count': all_posts_count,
+        'opportunities_count': opportunities_count,
+        'guides_count': guides_count,
         'published_count': published_count,
         'draft_count': draft_count,
     }
@@ -149,36 +171,42 @@ def blog_list(request):
 
 @staff_required
 def blog_create(request):
-    """Create a new blog article with title, categories, markdown/body content, and cover image."""
+    """Create a new Opportunity or Resource & Guide post."""
+    requested_section = request.GET.get('section', 'guides')
+    if requested_section not in ('opportunities', 'guides'):
+        requested_section = 'guides'
+
     if request.method == 'POST':
         form = BlogPostForm(request.POST, request.FILES)
         if form.is_valid():
             post = form.save(commit=False)
             post.author = request.user
             post.save()
-            messages.success(request, f"✨ Blog post '{post.title}' created successfully!")
-            return redirect('platform_admin:blog_list')
+            messages.success(request, f"✨ {post.get_section_display()} post '{post.title}' created successfully!")
+            return redirect(f"{redirect('platform_admin:blog_list').url}?section={post.section}")
     else:
-        form = BlogPostForm(initial={'status': 'published'})
+        form = BlogPostForm(initial={'status': 'published', 'section': requested_section})
 
-    categories = PostCategory.objects.all()
+    categories = PostCategory.objects.all().order_by('section', 'name')
     return render(request, 'platform_admin/blogs/form.html', {
         'form': form,
         'is_edit': False,
         'categories': categories,
+        'categories_json': _categories_json(),
+        'initial_section': requested_section,
     })
 
 
 @staff_required
 def blog_edit(request, pk):
-    """Edit an existing blog article."""
+    """Edit an existing Opportunity or Resource & Guide post."""
     post = get_object_or_404(Post, pk=pk)
     if request.method == 'POST':
         form = BlogPostForm(request.POST, request.FILES, instance=post)
         if form.is_valid():
-            form.save()
-            messages.success(request, f"✅ Blog post '{post.title}' updated successfully!")
-            return redirect('platform_admin:blog_list')
+            updated_post = form.save()
+            messages.success(request, f"✅ Post '{updated_post.title}' updated successfully!")
+            return redirect(f"{redirect('platform_admin:blog_list').url}?section={updated_post.section}")
     else:
         form = BlogPostForm(instance=post)
 
@@ -186,6 +214,8 @@ def blog_edit(request, pk):
         'form': form,
         'post': post,
         'is_edit': True,
+        'categories_json': _categories_json(),
+        'initial_section': post.section,
     })
 
 
@@ -194,10 +224,11 @@ def blog_delete(request, pk):
     """Delete a blog post."""
     post = get_object_or_404(Post, pk=pk)
     title = post.title
+    section = post.section
     if request.method == 'POST':
         post.delete()
-        messages.success(request, f"🗑️ Deleted blog post '{title}'.")
-        return redirect('platform_admin:blog_list')
+        messages.success(request, f"🗑️ Deleted post '{title}'.")
+        return redirect(f"{redirect('platform_admin:blog_list').url}?section={section}")
     return render(request, 'platform_admin/blogs/confirm_delete.html', {'post': post})
 
 
@@ -209,31 +240,40 @@ def blog_toggle_status(request, pk):
         post.status = 'draft' if post.status == 'published' else 'published'
         post.save(update_fields=['status'])
         messages.success(request, f"Updated status of '{post.title}' to {post.get_status_display()}.")
-    return redirect('platform_admin:blog_list')
+    return redirect(request.META.get('HTTP_REFERER') or 'platform_admin:blog_list')
 
 
 @staff_required
 def blog_category_list(request):
-    """View and manage all blog categories with article counts and add new category form."""
+    """View and manage all subcategories grouped by section."""
+    section_filter = request.GET.get('section', 'all')
+
     if request.method == 'POST':
         form = PostCategoryForm(request.POST)
         if form.is_valid():
             cat = form.save()
-            messages.success(request, f"✨ Category '{cat.name}' created successfully!")
+            messages.success(request, f"✨ Subcategory '{cat.name}' ({cat.get_section_display()}) created successfully!")
             return redirect('platform_admin:blog_category_list')
     else:
-        form = PostCategoryForm()
+        initial_sec = section_filter if section_filter in ('opportunities', 'guides') else 'guides'
+        form = PostCategoryForm(initial={'section': initial_sec})
 
-    categories = PostCategory.objects.annotate(posts_count=Count('posts')).order_by('name')
+    categories = PostCategory.objects.annotate(posts_count=Count('posts')).order_by('section', 'name')
+    if section_filter in ('opportunities', 'guides'):
+        categories = categories.filter(section=section_filter)
+
     return render(request, 'platform_admin/blogs/categories.html', {
         'categories': categories,
         'form': form,
+        'current_section': section_filter,
+        'opportunities_cats_count': PostCategory.objects.filter(section='opportunities').count(),
+        'guides_cats_count': PostCategory.objects.filter(section='guides').count(),
     })
 
 
 @staff_required
 def blog_category_quick_create(request):
-    """Quick AJAX endpoint to create a category on the fly while drafting a blog post."""
+    """Quick AJAX endpoint to create a category on the fly while drafting a post."""
     if request.method == 'POST':
         form = PostCategoryForm(request.POST)
         if form.is_valid():
@@ -244,6 +284,7 @@ def blog_category_quick_create(request):
                     'id': category.id,
                     'name': category.name,
                     'slug': category.slug,
+                    'section': category.section,
                 }
             })
         else:

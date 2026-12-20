@@ -16,6 +16,8 @@ class StaticViewSitemap(Sitemap):
             "accounts:register",
             "accounts:password_reset",
             "opportunities:list",
+            "opportunities_hub:list",
+            "guides:list",
             "blog:list",
             "assistance:home",
             "subscriptions:pricing",

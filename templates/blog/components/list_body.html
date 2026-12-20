@@ -5,22 +5,22 @@
             <span
                 class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-[#1261a0] border border-blue-100 tracking-wide uppercase">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#ef7d37]"></i>
-                <span>Read Our Blog</span>
+                <span>{{ section_meta.badge|default:"Read Our Blog" }}</span>
             </span>
             <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight">
-                Browse Our Resources
+                {{ section_meta.title|default:"Browse Our Resources" }}
             </h1>
             <p class="text-slate-500 text-sm sm:text-base max-w-2xl font-normal leading-relaxed">
-                Verified migration reports, official visa policy shifts, and expert postgraduate strategies. For real.
+                {{ section_meta.subtitle|default:"Verified migration reports, official visa policy shifts, and expert postgraduate strategies." }}
             </p>
         </div>
 
         {% if user.is_staff %}
         <div class="shrink-0">
-            <a href="{% url 'admin:blog_post_add' %}" target="_blank"
+            <a href="{% url 'platform_admin:blog_create' %}{% if current_section %}?section={{ current_section }}{% endif %}"
                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0b3558] hover:bg-[#1261a0] text-white text-xs font-bold transition-all shadow-sm">
                 <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                <span>Write New Post (Admin)</span>
+                <span>{% if current_section == 'opportunities' %}Post New Opportunity{% elif current_section == 'guides' %}Post New Guide{% else %}Write New Post (Admin){% endif %}</span>
             </a>
         </div>
         {% endif %}
@@ -119,7 +119,7 @@
         <!-- Horizontal Scrollable Category Tabs -->
         <nav class="flex items-center gap-6 overflow-x-auto no-scrollbar scroll-smooth -mb-[1px]">
             <!-- All Tab -->
-            <a href="{% url 'blog:list' %}"
+            <a href="{{ section_list_url }}"
                 class="pb-3 text-sm font-bold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap {% if not selected_category and not active_tag %}border-[#1261a0] text-[#1261a0]{% else %}border-transparent text-slate-500 hover:text-slate-900{% endif %}">
                 <span>All</span>
                 <span
@@ -130,7 +130,7 @@
 
             <!-- Dynamic Category Tabs -->
             {% for cat in categories %}
-            <a href="{% url 'blog:list' %}?category={{ cat.slug }}"
+            <a href="{{ section_list_url }}?category={{ cat.slug }}"
                 class="pb-3 text-sm font-semibold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap {% if selected_category.slug == cat.slug %}border-[#1261a0] text-[#1261a0] font-bold{% else %}border-transparent text-slate-500 hover:text-slate-900{% endif %}">
                 <span>{{ cat.name }}</span>
                 <span
@@ -142,13 +142,16 @@
         </nav>
 
         <!-- Search Bar -->
-        <form method="GET" action="{% url 'blog:list' %}" class="relative w-full md:w-72 shrink-0 pb-2 md:pb-3">
+        <form method="GET" action="{{ section_list_url }}" class="relative w-full md:w-72 shrink-0 pb-2 md:pb-3">
+            {% if selected_category %}
+            <input type="hidden" name="category" value="{{ selected_category.slug }}">
+            {% endif %}
             <i data-lucide="search"
                 class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input type="text" name="q" value="{{ query }}" placeholder="Search blog..."
+            <input type="text" name="q" value="{{ query }}" placeholder="{{ section_meta.search_placeholder|default:'Search blog...' }}"
                 class="w-full pl-10 pr-9 py-2 text-xs rounded-full border border-slate-200 bg-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1261a0]/20 focus:border-[#1261a0] shadow-sm transition-all">
             {% if query %}
-            <a href="{% url 'blog:list' %}"
+            <a href="{{ section_list_url }}"
                 class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs"
                 title="Clear search">✕</a>
             {% endif %}
@@ -165,7 +168,7 @@
         {% if selected_category %}<strong>Category: {{ selected_category.name }}</strong>{% endif %}
         {% if active_tag %}<strong>Tag: #{{ active_tag }}</strong>{% endif %}
     </div>
-    <a href="{% url 'blog:list' %}" class="text-[#1261a0] hover:underline font-bold">Clear all filters</a>
+    <a href="{{ section_list_url }}" class="text-[#1261a0] hover:underline font-bold">Clear all filters</a>
 </div>
 {% endif %}
 
@@ -200,15 +203,20 @@
             </a>
 
             <!-- Category Eyebrow -->
-            <div class="mb-1">
+            <div class="mb-1 flex items-center justify-between gap-2">
                 {% if post.category %}
-                <a href="{% url 'blog:list' %}?category={{ post.category.slug }}"
+                <a href="{{ section_list_url }}?category={{ post.category.slug }}"
                     class="text-[11px] font-extrabold text-[#1261a0] uppercase tracking-wider hover:underline">
                     {{ post.category.name }}
                 </a>
                 {% else %}
                 <span class="text-[11px] font-extrabold text-[#1261a0] uppercase tracking-wider">
-                    Intelligence
+                    {{ post.get_section_display }}
+                </span>
+                {% endif %}
+                {% if post.section == 'opportunities' and post.opportunity_deadline %}
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                    Due {{ post.opportunity_deadline|date:"M d" }}
                 </span>
                 {% endif %}
             </div>
@@ -220,6 +228,22 @@
                     {{ post.title }}
                 </a>
             </h3>
+
+            {% if post.section == 'opportunities' and post.has_opportunity_meta %}
+            <div class="flex flex-wrap items-center gap-2 mt-2 text-[11px] text-slate-600 font-medium">
+                {% if post.opportunity_location %}
+                <span class="inline-flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded-md">
+                    <i data-lucide="map-pin" class="w-3 h-3 text-slate-500"></i>
+                    {{ post.opportunity_location }}
+                </span>
+                {% endif %}
+                {% if post.opportunity_funding %}
+                <span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-md border border-emerald-100">
+                    {{ post.opportunity_funding }}
+                </span>
+                {% endif %}
+            </div>
+            {% endif %}
 
             <!-- Excerpt -->
             <p class="text-xs sm:text-sm text-slate-500 line-clamp-2 mt-2 leading-relaxed font-normal">
@@ -272,12 +296,12 @@
     <div class="w-12 h-12 rounded-2xl bg-slate-100 mx-auto grid place-items-center text-slate-400">
         <i data-lucide="file-question" class="w-6 h-6"></i>
     </div>
-    <h3 class="text-lg font-bold text-slate-900">No articles found</h3>
-    <p class="text-xs text-slate-500 max-w-sm mx-auto">There are no published articles matching your search or category
+    <h3 class="text-lg font-bold text-slate-900">{{ section_meta.empty_title|default:"No articles found" }}</h3>
+    <p class="text-xs text-slate-500 max-w-sm mx-auto">There are no published entries matching your search or category
         filter.</p>
-    <a href="{% url 'blog:list' %}"
+    <a href="{{ section_list_url }}"
         class="inline-block mt-2 px-5 py-2.5 bg-[#0b3558] hover:bg-[#1261a0] text-white text-xs font-bold rounded-full transition-colors shadow-sm">
-        Reset & Browse All Resources
+        Reset &amp; Browse All {{ section_meta.breadcrumb|default:"Resources" }}
     </a>
 </div>
 {% endif %}

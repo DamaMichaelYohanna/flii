@@ -399,9 +399,17 @@ class OpportunityTests(TestCase):
         self.assertEqual(res_japan.status_code, 200)
         self.assertNotContains(res_japan, "DAAD Master Grant")
 
-    def test_opportunities_path_removed_returns_404(self):
-        resp = self.client.get('/opportunities/')
-        self.assertEqual(resp.status_code, 404)
+    def test_scholarships_and_opportunities_hub_are_distinct(self):
+        # /scholarships/ serves Pillar 1 (structured scholarship directory)
+        scholarships_resp = self.client.get(reverse('opportunities:list'))
+        self.assertEqual(scholarships_resp.status_code, 200)
+        self.assertContains(scholarships_resp, "DAAD Master Grant")
+
+        # /opportunities/ serves Pillar 2 (Opportunities & Programmes editorial hub)
+        opps_resp = self.client.get('/opportunities/')
+        self.assertEqual(opps_resp.status_code, 200)
+        self.assertContains(opps_resp, "Opportunities")
+        self.assertNotContains(opps_resp, "DAAD Master Grant")
 
 
 

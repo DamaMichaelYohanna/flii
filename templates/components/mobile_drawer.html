@@ -34,12 +34,16 @@
                 <div class="space-y-1">
                     <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Discover</div>
                     <a href="{% url 'opportunities:list' %}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0b3558] transition-colors">
-                        <i data-lucide="compass" class="w-4 h-4 text-[#ef7d37]"></i>
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-[#ef7d37]"></i>
                         <span>Scholarships Directory</span>
                     </a>
-                    <a href="{% url 'blog:list' %}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0b3558] transition-colors">
-                        <i data-lucide="newspaper" class="w-4 h-4 text-[#1261a0]"></i>
-                        <span>Insights & News</span>
+                    <a href="{% url 'opportunities_hub:list' %}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0b3558] transition-colors">
+                        <i data-lucide="compass" class="w-4 h-4 text-emerald-600"></i>
+                        <span>Opportunities</span>
+                    </a>
+                    <a href="{% url 'guides:list' %}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0b3558] transition-colors">
+                        <i data-lucide="book-open" class="w-4 h-4 text-[#1261a0]"></i>
+                        <span>Resources &amp; Guides</span>
                     </a>
                 </div>
 
@@ -98,15 +102,22 @@
                     </a>
                     <a href="{% url 'opportunities:list' %}" class="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold text-[#0b3558] bg-teal-50/60 hover:bg-teal-50 transition-colors">
                         <div class="flex items-center gap-2.5">
-                            <i data-lucide="compass" class="w-4 h-4 text-[#ef7d37]"></i>
-                            <span>Scholarships Directory</span>
+                            <i data-lucide="graduation-cap" class="w-4 h-4 text-[#ef7d37]"></i>
+                            <span>Scholarships</span>
                         </div>
                         <i data-lucide="chevron-right" class="w-4 h-4 text-[#0b3558]"></i>
                     </a>
-                    <a href="{% url 'blog:list' %}" class="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0b3558] transition-colors">
+                    <a href="{% url 'opportunities_hub:list' %}" class="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0b3558] transition-colors">
                         <div class="flex items-center gap-2.5">
-                            <i data-lucide="newspaper" class="w-4 h-4 text-[#1261a0]"></i>
-                            <span>Insights & News</span>
+                            <i data-lucide="compass" class="w-4 h-4 text-emerald-600"></i>
+                            <span>Opportunities</span>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                    </a>
+                    <a href="{% url 'guides:list' %}" class="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0b3558] transition-colors">
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="book-open" class="w-4 h-4 text-[#1261a0]"></i>
+                            <span>Resources &amp; Guides</span>
                         </div>
                         <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
                     </a>

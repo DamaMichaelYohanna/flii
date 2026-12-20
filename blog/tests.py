@@ -38,8 +38,10 @@ class BlogTests(TestCase):
         response = self.client.get('/sitemap.xml', HTTP_HOST='leapatlas.org')
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response['Content-Type'], 'application/xml')
+        self.assertContains(response, '/opportunities/')
+        self.assertContains(response, '/guides/')
         self.assertContains(response, '/blog/')
-        self.assertContains(response, f'/blog/{self.published_post.slug}/')
+        self.assertContains(response, f'/guides/{self.published_post.slug}/')
         self.assertContains(response, 'leapatlas.org')
 
     def test_post_creation_and_slug_auto_generation(self):
@@ -153,3 +155,42 @@ class BlogTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "<h2>Overview: Major Reforms in Poland</h2>")
         self.assertNotContains(response, "&lt;h2&gt;")
+
+    def test_opportunities_and_guides_sections_isolation(self):
+        fellowship_cat = PostCategory.objects.get(slug='fellowships')
+        opp_post = Post.objects.create(
+            title="Mandela Washington Fellowship 2027",
+            author=self.user,
+            section='opportunities',
+            category=fellowship_cat,
+            summary="Six-week leadership fellowship in the United States.",
+            content="<p>Full leadership institute experience.</p>",
+            opportunity_organizer="U.S. Department of State",
+            opportunity_location="United States",
+            opportunity_funding="Fully Funded",
+            opportunity_apply_url="https://example.org/apply-mwf",
+            status='published',
+        )
+
+        # Opportunities hub shows only opportunity posts & opportunity subcategories
+        opp_list = self.client.get(reverse('opportunities_hub:list'))
+        self.assertEqual(opp_list.status_code, 200)
+        self.assertContains(opp_list, "Mandela Washington Fellowship 2027")
+        self.assertContains(opp_list, "Fellowships")
+        self.assertNotContains(opp_list, "Portugal Migration Report 2025")
+
+        # Guides hub shows only guides & guide subcategories
+        guides_list = self.client.get(reverse('guides:list'))
+        self.assertEqual(guides_list.status_code, 200)
+        self.assertContains(guides_list, "Portugal Migration Report 2025")
+        self.assertNotContains(guides_list, "Mandela Washington Fellowship 2027")
+
+        # Detail routes resolve properly & show opportunity quick facts
+        opp_detail = self.client.get(reverse('opportunities_hub:detail', kwargs={'slug': opp_post.slug}))
+        self.assertEqual(opp_detail.status_code, 200)
+        self.assertContains(opp_detail, "U.S. Department of State")
+        self.assertContains(opp_detail, "Apply on Official Portal")
+
+        # Cross-section detail link redirects cleanly to canonical URL
+        wrong_section = self.client.get(reverse('guides:detail', kwargs={'slug': opp_post.slug}))
+        self.assertRedirects(wrong_section, opp_post.get_absolute_url())

@@ -3,15 +3,16 @@ from .models import PostCategory, Post
 
 @admin.register(PostCategory)
 class PostCategoryAdmin(admin.ModelAdmin):
-    list_display = ('name', 'slug', 'icon', 'badge_color', 'created_at')
+    list_display = ('name', 'section', 'slug', 'icon', 'badge_color', 'created_at')
+    list_filter = ('section',)
     prepopulated_fields = {'slug': ('name',)}
     search_fields = ('name', 'description')
 
 
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
-    list_display = ('title', 'category', 'status', 'is_breaking_news', 'is_pinned', 'author', 'published_at', 'views_count')
-    list_filter = ('status', 'is_breaking_news', 'is_pinned', 'category', 'published_at')
+    list_display = ('title', 'section', 'category', 'status', 'is_breaking_news', 'is_pinned', 'author', 'published_at', 'views_count')
+    list_filter = ('section', 'status', 'is_breaking_news', 'is_pinned', 'category', 'published_at')
     search_fields = ('title', 'summary', 'content', 'tags')
     prepopulated_fields = {'slug': ('title',)}
     raw_id_fields = ('author',)

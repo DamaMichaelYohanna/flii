@@ -35,6 +35,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('accounts.urls')),
     path('scholarships/', include('opportunities.urls')),
+    path('opportunities/', include('blog.urls_opportunities')),
+    path('guides/', include('blog.urls_guides')),
     path('blog/', include('blog.urls')),
     path('assistance/', include('assistance.urls')),
     path('subscriptions/', include('subscriptions.urls')),

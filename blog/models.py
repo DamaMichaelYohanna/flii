@@ -5,9 +5,22 @@ from django.utils import timezone
 from django.utils.text import slugify
 from django.urls import reverse
 
+CONTENT_SECTIONS = [
+    ('guides', 'Resources & Guides'),
+    ('opportunities', 'Opportunities'),
+]
+
+
 class PostCategory(models.Model):
     name = models.CharField(max_length=100)
     slug = models.SlugField(max_length=120, unique=True, blank=True)
+    section = models.CharField(
+        max_length=20,
+        choices=CONTENT_SECTIONS,
+        default='guides',
+        db_index=True,
+        help_text="Top-level content pillar this subcategory belongs to",
+    )
     description = models.TextField(blank=True)
     badge_color = models.CharField(max_length=100, default='bg-blue-50 text-blue-700 border-blue-200', help_text="Tailwind styling classes")
     icon = models.CharField(max_length=50, default='file-text', help_text="Lucide icon identifier")
@@ -41,9 +54,18 @@ class Post(models.Model):
         ('archived', 'Archived'),
     ]
 
+    SECTION_CHOICES = CONTENT_SECTIONS
+
     title = models.CharField(max_length=255)
     slug = models.SlugField(max_length=280, unique=True, blank=True)
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='blog_posts')
+    section = models.CharField(
+        max_length=20,
+        choices=CONTENT_SECTIONS,
+        default='guides',
+        db_index=True,
+        help_text="Top-level content pillar: Opportunities or Resources & Guides",
+    )
     category = models.ForeignKey(PostCategory, on_delete=models.SET_NULL, null=True, blank=True, related_name='posts')
     summary = models.TextField(help_text="Key summary / teaser for previews and cards")
     content = models.TextField(help_text="Full article body. Supports structured text, bullet points, and headers.")
@@ -54,6 +76,12 @@ class Post(models.Model):
         help_text="Optional uploaded cover image (stored in Cloudinary in production)"
     )
     featured_image_url = models.URLField(max_length=500, blank=True, help_text="Optional external cover image URL")
+    # Optional quick metadata when section == 'opportunities'
+    opportunity_organizer = models.CharField(max_length=200, blank=True, help_text="Hosting organization or provider")
+    opportunity_location = models.CharField(max_length=150, blank=True, help_text="Location or format (e.g. Remote, Berlin, Hybrid)")
+    opportunity_funding = models.CharField(max_length=150, blank=True, help_text="Funding or compensation (e.g. Fully Funded, Paid, Free)")
+    opportunity_deadline = models.DateField(null=True, blank=True, help_text="Optional application deadline")
+    opportunity_apply_url = models.URLField(max_length=500, blank=True, help_text="Optional official application link")
     is_breaking_news = models.BooleanField(default=False, help_text="Display prominent Breaking News badge and hero banner")
     is_pinned = models.BooleanField(default=False, help_text="Pin to top of blog homepage")
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='published')
@@ -70,6 +98,8 @@ class Post(models.Model):
         return self.title
 
     def save(self, *args, **kwargs):
+        if self.category_id and getattr(self.category, 'section', None):
+            self.section = self.category.section
         if not self.slug:
             base_slug = slugify(self.title)[:200]
             if not base_slug:
@@ -83,7 +113,19 @@ class Post(models.Model):
         super().save(*args, **kwargs)
 
     def get_absolute_url(self):
-        return reverse('blog:detail', kwargs={'slug': self.slug})
+        if self.section == 'opportunities':
+            return reverse('opportunities_hub:detail', kwargs={'slug': self.slug})
+        return reverse('guides:detail', kwargs={'slug': self.slug})
+
+    @property
+    def has_opportunity_meta(self):
+        return any([
+            self.opportunity_organizer,
+            self.opportunity_location,
+            self.opportunity_funding,
+            self.opportunity_deadline,
+            self.opportunity_apply_url,
+        ])
 
     @property
     def cover_image_url(self):

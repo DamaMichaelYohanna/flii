@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Scholarships Directory 2026/2027 | Fully Funded International Scholarships | LeapAtlas{% endblock %}
 {% block meta_description %}Browse verified international postgraduate scholarships, Erasmus Mundus programmes, and fully funded Master's and PhD opportunities across the UK, Germany, USA, Canada, and Europe.{% endblock %}
@@ -17,6 +18,7 @@
   "description": "Browse verified international postgraduate scholarships and fully funded opportunities.",
   "url": "{{ request.build_absolute_uri }}",
   "mainEntity": {
+    "@context": "https://schema.org",
     "@type": "ItemList",
     "itemListElement": [
       {% for item in page_obj %}
@@ -31,6 +33,97 @@
   }
 }
 </script>
+<style>
+  .skyline-dir-root {
+    font-family: 'Google Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    background-color: #f9f8f8;
+    color: #171617;
+  }
+  .skyline-dir-root h1,
+  .skyline-dir-root h2 {
+    font-family: 'Clash Display', 'Google Sans', ui-sans-serif, sans-serif;
+    font-weight: 600;
+  }
+  .skyline-dir-sky {
+    background: linear-gradient(180deg, #98bce1 0%, #a8c6e4 32%, #bdd3e6 62%, #d8dce0 84%, #f9f8f8 100%);
+  }
+  .skyline-header {
+    transition: max-width 360ms cubic-bezier(0.16, 1, 0.3, 1),
+                padding 360ms cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 300ms ease,
+                border-color 300ms ease,
+                box-shadow 300ms ease;
+  }
+  .skyline-header.is-scrolled {
+    max-width: 960px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98),
+                0 12px 36px -10px rgba(15, 23, 42, 0.14),
+                0 0 0 1px rgba(0, 0, 0, 0.04);
+    padding: 0.45rem 0.75rem 0.45rem 1.25rem;
+  }
+  .skyline-header img,
+  .skyline-footer-logo img {
+    mix-blend-mode: multiply;
+  }
+  .skyline-primary-btn {
+    background: linear-gradient(180deg, #312d2f 0%, #1d1a1b 52%, #110f10 100%);
+    color: #ffffff;
+    border: 1px solid rgba(58, 54, 56, 0.72);
+    box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+                inset 0 -1px 1px rgba(0, 0, 0, 0.45),
+                0 10px 24px -8px rgba(18, 16, 17, 0.45),
+                0 2px 6px rgba(18, 16, 17, 0.18);
+  }
+  .skyline-primary-btn:hover {
+    background: linear-gradient(180deg, #3a3538 0%, #242022 52%, #161314 100%);
+  }
+  .skyline-secondary-btn {
+    background: rgba(255, 255, 255, 0.65);
+    color: #181617;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                0 6px 20px -8px rgba(15, 23, 42, 0.14);
+  }
+  .skyline-secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.92);
+  }
+  .skyline-bezel {
+    background: rgba(255, 255, 255, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
+                0 18px 46px -18px rgba(15, 23, 42, 0.14),
+                0 0 0 1px rgba(0, 0, 0, 0.04);
+  }
+  .skyline-opp-card {
+    background: #ffffff;
+    border: 1px solid rgba(228, 228, 231, 0.88);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 200ms ease,
+                border-color 200ms ease;
+  }
+  .skyline-opp-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(212, 212, 216, 0.95);
+    box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.12);
+  }
+  .skyline-filter-input {
+    background-color: #fafafa;
+    border: 1px solid rgba(228, 228, 231, 0.95);
+    color: #141314;
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .skyline-filter-input:focus {
+    background-color: #ffffff;
+    border-color: #18181b;
+    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+    outline: none;
+  }
+</style>
 {% endblock %}
 
 {% block content %}
@@ -40,27 +133,179 @@
 {% endblock %}
 
 {% block public_content %}
-<div class="min-h-screen bg-[#f6f8f7] flex flex-col font-sans">
-    {% include "components/public_header.html" %}
+<div class="skyline-dir-root flex min-h-screen w-full flex-col overflow-x-clip antialiased">
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        {% include "opportunities/components/list_content.html" %}
-    </main>
-
-    <footer class="bg-slate-900 text-white text-xs border-t border-slate-800 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-2">
-                <span class="font-extrabold text-white">LeapAtlas</span>
-                <span class="text-slate-500">•</span>
-                <span class="text-slate-400">AI Scholarship & Postgraduate Application Workspace</span>
-            </div>
-            <div class="flex items-center gap-6 text-slate-400">
-                <a href="{% url 'opportunities:list' %}" class="hover:text-white">Scholarships Directory</a>
-                <a href="{% url 'blog:list' %}" class="hover:text-white">Guides & Articles</a>
-                <a href="{% url 'accounts:login' %}" class="hover:text-white">Sign In</a>
-                <a href="{% url 'accounts:register' %}" class="hover:text-white">Register</a>
-            </div>
+  <!-- Sticky Morphing Navigation Bar (Matches Landing Page) -->
+  <div class="sticky top-0 z-40 h-0 w-full overflow-visible">
+    <div class="w-full px-4 pt-3 sm:px-6 sm:pt-4">
+      <header id="skylineDirHeader"
+        class="skyline-header mx-auto flex max-w-[1160px] items-center justify-between gap-4 rounded-full border border-transparent bg-transparent px-2 py-2.5">
+        <div class="flex shrink-0 items-center">
+          {% include "components/logo.html" with size="sm" %}
         </div>
-    </footer>
+
+        <nav aria-label="Primary navigation" class="hidden items-center gap-1 lg:flex">
+          <a href="{% url 'opportunities:list' %}"
+            class="whitespace-nowrap rounded-full bg-white/65 px-3 py-1.5 text-[13.5px] font-semibold text-[#111011] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
+            Scholarships
+          </a>
+          <a href="{% url 'opportunities_hub:list' %}"
+            class="whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#242326]/85 transition-colors hover:bg-white/60 hover:text-[#111011]">
+            Opportunities
+          </a>
+          <a href="{% url 'guides:list' %}"
+            class="whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#242326]/85 transition-colors hover:bg-white/60 hover:text-[#111011]">
+            Guides
+          </a>
+          <a href="/#how-it-works"
+            class="whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#242326]/85 transition-colors hover:bg-white/60 hover:text-[#111011]">
+            How it works
+          </a>
+          <a href="/#faq"
+            class="whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#242326]/85 transition-colors hover:bg-white/60 hover:text-[#111011]">
+            FAQs
+          </a>
+        </nav>
+
+        <div class="flex shrink-0 items-center gap-2">
+          {% if user.is_authenticated %}
+            {% if user.is_staff %}
+            <a href="{% url 'platform_admin:dashboard' %}"
+              class="hidden whitespace-nowrap rounded-full border border-emerald-200/90 bg-emerald-50/90 px-3.5 py-2 text-[12.5px] font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 lg:inline-flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="h-3.5 w-3.5"></i>
+              <span>Admin</span>
+            </a>
+            {% endif %}
+            <a href="{% url 'dashboard:index' %}"
+              class="skyline-primary-btn group relative hidden whitespace-nowrap overflow-hidden rounded-full px-5 py-2 text-[13.5px] font-medium transition-transform duration-200 hover:-translate-y-[1px] lg:inline-flex items-center gap-1.5">
+              <span aria-hidden="true"
+                class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[340%]"></span>
+              <span class="relative z-10">Dashboard</span>
+              <i data-lucide="arrow-right" class="relative z-10 h-3.5 w-3.5"></i>
+            </a>
+          {% else %}
+            <a href="{% url 'accounts:login' %}"
+              class="hidden whitespace-nowrap rounded-full px-3.5 py-2 text-[13.5px] font-medium text-[#242326]/85 transition-colors hover:bg-white/50 hover:text-[#111011] lg:inline-flex">
+              Sign in
+            </a>
+            <a href="{% url 'accounts:register' %}"
+              class="skyline-primary-btn group relative hidden whitespace-nowrap overflow-hidden rounded-full px-5 py-2 text-[13.5px] font-medium transition-transform duration-200 hover:-translate-y-[1px] lg:inline-flex items-center gap-1.5">
+              <span aria-hidden="true"
+                class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[340%]"></span>
+              <span class="relative z-10">Start for free</span>
+            </a>
+          {% endif %}
+
+          <button type="button" id="skylineDirMobileToggle" aria-label="Open menu" aria-expanded="false"
+            class="skyline-secondary-btn inline-flex h-9 w-9 items-center justify-center rounded-full lg:hidden">
+            <i data-lucide="menu" id="skylineDirMenuOpen" class="h-4 w-4"></i>
+            <i data-lucide="x" id="skylineDirMenuClose" class="hidden h-4 w-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="skylineDirMobileDrawer"
+        class="mx-auto mt-2 hidden max-w-[780px] rounded-2xl border border-zinc-200/90 bg-white/95 p-3 shadow-lg backdrop-blur-md lg:hidden">
+        <div class="flex flex-col gap-1">
+          <a href="{% url 'opportunities:list' %}" class="rounded-xl bg-zinc-100 px-3.5 py-2 text-[14px] font-semibold text-[#111011]">Scholarships</a>
+          <a href="{% url 'opportunities_hub:list' %}" class="rounded-xl px-3.5 py-2 text-[14px] font-medium text-[#242326] hover:bg-zinc-100">Opportunities</a>
+          <a href="{% url 'guides:list' %}" class="rounded-xl px-3.5 py-2 text-[14px] font-medium text-[#242326] hover:bg-zinc-100">Resources &amp; Guides</a>
+          <a href="/#how-it-works" class="rounded-xl px-3.5 py-2 text-[14px] font-medium text-[#242326] hover:bg-zinc-100">How it works</a>
+          <a href="/#faq" class="rounded-xl px-3.5 py-2 text-[14px] font-medium text-[#242326] hover:bg-zinc-100">FAQs</a>
+          <div class="mt-2 flex flex-col gap-2 border-t border-zinc-200/80 pt-2.5">
+            {% if user.is_authenticated %}
+              <a href="{% url 'dashboard:index' %}" class="skyline-primary-btn w-full rounded-full px-4 py-2.5 text-center text-[14px] font-medium">Go to Dashboard</a>
+            {% else %}
+              <a href="{% url 'accounts:login' %}" class="w-full rounded-full border border-zinc-200 bg-zinc-50 px-4 py-2 text-center text-[14px] font-medium text-[#171617]">Sign in</a>
+              <a href="{% url 'accounts:register' %}" class="skyline-primary-btn w-full rounded-full px-4 py-2.5 text-center text-[14px] font-medium">Start for free</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Atmospheric Sky Top Backdrop -->
+  <div class="skyline-dir-sky relative w-full overflow-hidden pt-[84px] pb-6 sm:pt-[96px]">
+    <!-- Soft Sky Photo Texture -->
+    <img
+      src="https://cdn.21st.dev/assets/mirror/59/59fd4f635cf48b4a9f4997f5ec73cf14f851954e44f2cdfd673818c98288c9ae.jpg"
+      alt=""
+      aria-hidden="true"
+      style="mask-image: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.45) 65%, rgba(0,0,0,0) 100%); -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.45) 65%, rgba(0,0,0,0) 100%);"
+      class="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center opacity-35 mix-blend-screen"
+    >
+    <!-- Volumetric Clouds -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-6 z-[1] mx-auto max-w-[1600px]">
+      <div class="absolute -left-36 top-4 h-[230px] w-[460px] opacity-80 sm:-left-20">
+        <svg viewBox="0 0 560 320" fill="none" class="h-full w-full select-none">
+          <defs><filter id="dirCloudL" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22" /></filter></defs>
+          <g filter="url(#dirCloudL)" class="fill-white/80"><ellipse cx="95" cy="182" rx="135" ry="56" /><ellipse cx="215" cy="164" rx="145" ry="60" /><ellipse cx="320" cy="196" rx="130" ry="48" /></g>
+        </svg>
+      </div>
+      <div class="absolute -right-36 top-2 h-[230px] w-[460px] opacity-80 sm:-right-20">
+        <svg viewBox="0 0 560 320" fill="none" class="h-full w-full -scale-x-100 select-none">
+          <defs><filter id="dirCloudR" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22" /></filter></defs>
+          <g filter="url(#dirCloudR)" class="fill-white/80"><ellipse cx="95" cy="182" rx="135" ry="56" /><ellipse cx="215" cy="164" rx="145" ry="60" /><ellipse cx="320" cy="196" rx="130" ry="48" /></g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-[1160px] px-4 sm:px-6">
+      {% include "opportunities/components/list_content.html" with skyline_public=True %}
+    </div>
+  </div>
+
+  <!-- Harmonized Skyline Footer -->
+  <footer class="mt-auto border-t border-zinc-200/80 bg-[#f9f8f8]">
+    <div class="mx-auto flex max-w-[1160px] flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-zinc-500 sm:flex-row sm:px-6">
+      <div class="skyline-footer-logo flex items-center gap-3">
+        {% include "components/logo.html" with size="sm" %}
+        <span class="hidden text-zinc-300 sm:inline">|</span>
+        <span class="hidden sm:inline">AI Scholarship &amp; Postgraduate Application Workspace</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-5 font-medium">
+        <a href="{% url 'opportunities:list' %}" class="text-[#141314] font-semibold">Scholarships</a>
+        <a href="{% url 'opportunities_hub:list' %}" class="transition-colors hover:text-zinc-900">Opportunities</a>
+        <a href="{% url 'guides:list' %}" class="transition-colors hover:text-zinc-900">Guides</a>
+        <a href="{% url 'accounts:privacy' %}" class="transition-colors hover:text-zinc-900">Privacy</a>
+        <a href="{% url 'accounts:terms' %}" class="transition-colors hover:text-zinc-900">Terms</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'dashboard:index' %}" class="font-semibold text-[#141314] hover:text-sky-700">Dashboard</a>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="transition-colors hover:text-zinc-900">Sign in</a>
+          <a href="{% url 'accounts:register' %}" class="font-semibold text-[#141314] hover:text-sky-700">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </footer>
 </div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function () {
+  const header = document.getElementById('skylineDirHeader');
+  if (header) {
+    const onScroll = () => header.classList.toggle('is-scrolled', (window.scrollY || 0) > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  const toggle = document.getElementById('skylineDirMobileToggle');
+  const drawer = document.getElementById('skylineDirMobileDrawer');
+  const openIcon = document.getElementById('skylineDirMenuOpen');
+  const closeIcon = document.getElementById('skylineDirMenuClose');
+  if (toggle && drawer) {
+    toggle.addEventListener('click', () => {
+      const open = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (openIcon) openIcon.classList.toggle('hidden', open);
+      if (closeIcon) closeIcon.classList.toggle('hidden', !open);
+    });
+  }
+})();
+</script>
 {% endblock %}

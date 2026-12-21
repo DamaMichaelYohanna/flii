@@ -1,182 +1,197 @@
-<div class="max-w-7xl mx-auto space-y-8 pb-16">
+<div class="mx-auto max-w-[1160px] space-y-7 pb-14">
 
     <!-- Top Breadcrumbs & Heading -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-5">
+    <div class="flex flex-col justify-between gap-4 pt-3 sm:flex-row sm:items-end">
         <div>
-            <div class="flex items-center gap-2 text-xs text-slate-500 font-medium mb-1">
-                <a href="/" class="hover:text-teal-700">Home</a>
-                <span>›</span>
-                <span class="text-slate-800 font-semibold">Scholarships Directory</span>
+            <div class="mb-2.5 inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/55 px-3 py-1 text-[11px] font-medium text-[#1b2430] backdrop-blur-md">
+                <a href="/" class="transition-colors hover:text-sky-700">Home</a>
+                <span class="text-zinc-400">›</span>
+                <span class="font-semibold text-[#141314]">Scholarships Directory</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Public Scholarships Directory</h1>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1">Verified global postgraduate scholarships, university awards, and government funding calls.</p>
+            <h1 class="text-3xl leading-tight tracking-[-0.035em] text-[#141314] sm:text-4xl lg:text-[44px]">
+                Public Scholarships Directory
+            </h1>
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#353940] sm:text-[15.5px]">
+                Verified global postgraduate scholarships, university awards, and government funding calls.
+            </p>
         </div>
-        <div class="flex items-center gap-2.5 flex-wrap">
+
+        <div class="flex flex-wrap items-center gap-2.5">
             {% if user.is_staff %}
-            <a href="{% url 'opportunities:admin_scout_hub' %}" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-teal-300 font-semibold text-xs rounded-xl shadow-sm transition-colors flex items-center gap-1.5 border border-slate-700">
-                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-teal-400"></i>
+            <a href="{% url 'opportunities:admin_scout_hub' %}"
+                class="skyline-primary-btn inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition-transform duration-200 hover:-translate-y-[1px]">
+                <i data-lucide="shield-check" class="h-3.5 w-3.5 text-sky-300"></i>
                 <span>Admin Scout Hub</span>
             </a>
             {% endif %}
             {% if user_is_authenticated %}
-            <a href="{% if only_shortlisted %}{% url 'opportunities:list' %}{% else %}?shortlisted=1{% endif %}" class="px-3.5 py-2 text-xs font-semibold rounded-xl border {% if only_shortlisted %}bg-slate-900 text-white border-slate-900{% else %}bg-white text-slate-700 border-slate-200 hover:bg-slate-50{% endif %} transition-colors flex items-center gap-1.5 shadow-sm">
-                <i data-lucide="bookmark" class="w-3.5 h-3.5 {% if only_shortlisted %}fill-white text-white{% endif %}"></i>
+            <a href="{% if only_shortlisted %}{% url 'opportunities:list' %}{% else %}?shortlisted=1{% endif %}"
+                class="{% if only_shortlisted %}skyline-primary-btn{% else %}skyline-secondary-btn{% endif %} inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium backdrop-blur-md transition-transform duration-200 hover:-translate-y-[1px]">
+                <i data-lucide="bookmark" class="h-3.5 w-3.5 {% if only_shortlisted %}fill-white text-white{% endif %}"></i>
                 <span>{% if only_shortlisted %}Showing Saved{% else %}Saved Only{% endif %}</span>
             </a>
             {% endif %}
         </div>
     </div>
 
-    <!-- MULTI-FACTOR FILTER BAR (Degree, Destination, Funding, Field, Deadline) -->
-    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <form method="GET" action="{% url 'opportunities:list' %}" class="space-y-3">
-            <!-- Keyword Search -->
-            <div class="relative">
-                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
-                <input type="text" name="q" value="{{ query }}" placeholder="Search by scholarship title, university, discipline, or country (e.g. Erasmus, DAAD, Cyber Security)..." class="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-none">
-            </div>
-
-            <!-- Filters Grid -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                <!-- Degree Level -->
-                <div>
-                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Degree</label>
-                    <select name="degree_level" class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-none">
-                        <option value="">All Degrees</option>
-                        {% for deg_val, deg_label in degrees %}
-                        <option value="{{ deg_val }}" {% if selected_degree == deg_val %}selected{% endif %}>{{ deg_label }}</option>
-                        {% endfor %}
-                    </select>
+    <!-- MULTI-FACTOR FILTER BAR (Frosted Skyline Bezel + Crisp White Inner Card) -->
+    <div class="skyline-bezel rounded-[26px] p-2 backdrop-blur-md">
+        <div class="rounded-[19px] border border-zinc-200/85 bg-white p-4 sm:p-5">
+            <form method="GET" action="{% url 'opportunities:list' %}" class="space-y-3.5">
+                <!-- Keyword Search -->
+                <div class="relative">
+                    <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"></i>
+                    <input type="text" name="q" value="{{ query }}"
+                        placeholder="Search by scholarship title, university, discipline, or country (e.g. Erasmus, DAAD, Cyber Security)..."
+                        class="skyline-filter-input w-full rounded-xl py-2.5 pl-10 pr-4 text-xs sm:text-sm">
                 </div>
 
-                <!-- Destination / Country -->
-                <div>
-                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Destination</label>
-                    <select name="country" class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-none">
-                        <option value="">All Countries</option>
-                        {% for c in countries %}
-                        <option value="{{ c }}" {% if selected_country == c %}selected{% endif %}>{{ c }}</option>
-                        {% endfor %}
-                    </select>
+                <!-- Filters Grid -->
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                    <!-- Degree Level -->
+                    <div>
+                        <label class="mb-1 block text-[10.5px] font-semibold uppercase tracking-[0.08em] text-zinc-400">Degree</label>
+                        <select name="degree_level" class="skyline-filter-input w-full rounded-xl px-2.5 py-2 text-xs">
+                            <option value="">All Degrees</option>
+                            {% for deg_val, deg_label in degrees %}
+                            <option value="{{ deg_val }}" {% if selected_degree == deg_val %}selected{% endif %}>{{ deg_label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Destination / Country -->
+                    <div>
+                        <label class="mb-1 block text-[10.5px] font-semibold uppercase tracking-[0.08em] text-zinc-400">Destination</label>
+                        <select name="country" class="skyline-filter-input w-full rounded-xl px-2.5 py-2 text-xs">
+                            <option value="">All Countries</option>
+                            {% for c in countries %}
+                            <option value="{{ c }}" {% if selected_country == c %}selected{% endif %}>{{ c }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Funding Type -->
+                    <div>
+                        <label class="mb-1 block text-[10.5px] font-semibold uppercase tracking-[0.08em] text-zinc-400">Funding</label>
+                        <select name="funding_type" class="skyline-filter-input w-full rounded-xl px-2.5 py-2 text-xs">
+                            <option value="">All Funding</option>
+                            {% for fund_val, fund_label in funding_choices %}
+                            <option value="{{ fund_val }}" {% if selected_funding == fund_val %}selected{% endif %}>{{ fund_label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Field of Study -->
+                    <div>
+                        <label class="mb-1 block text-[10.5px] font-semibold uppercase tracking-[0.08em] text-zinc-400">Field</label>
+                        <input type="text" name="field" value="{{ selected_field }}" placeholder="e.g. Science, Tech"
+                            class="skyline-filter-input w-full rounded-xl px-2.5 py-2 text-xs">
+                    </div>
+
+                    <!-- Deadline Status -->
+                    <div>
+                        <label class="mb-1 block text-[10.5px] font-semibold uppercase tracking-[0.08em] text-zinc-400">Deadline</label>
+                        <select name="deadline" class="skyline-filter-input w-full rounded-xl px-2.5 py-2 text-xs">
+                            <option value="">All Deadlines</option>
+                            <option value="open_now" {% if selected_deadline == 'open_now' %}selected{% endif %}>Open Now</option>
+                            <option value="closing_soon" {% if selected_deadline == 'closing_soon' %}selected{% endif %}>Closing Soon (≤ 14d)</option>
+                            <option value="upcoming" {% if selected_deadline == 'upcoming' %}selected{% endif %}>Upcoming Intakes</option>
+                        </select>
+                    </div>
+
+                    <!-- Filter Button -->
+                    <div class="flex items-end">
+                        <button type="submit"
+                            class="skyline-primary-btn inline-flex h-[36px] w-full items-center justify-center gap-1.5 rounded-xl text-xs font-medium transition-transform duration-150 hover:-translate-y-[1px]">
+                            <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5"></i>
+                            <span>Filter Results</span>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Funding Type -->
-                <div>
-                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Funding</label>
-                    <select name="funding_type" class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-none">
-                        <option value="">All Funding</option>
-                        {% for fund_val, fund_label in funding_choices %}
-                        <option value="{{ fund_val }}" {% if selected_funding == fund_val %}selected{% endif %}>{{ fund_label }}</option>
-                        {% endfor %}
-                    </select>
+                {% if query or selected_country or selected_degree or selected_funding or selected_field or selected_deadline %}
+                <div class="flex items-center gap-2 pt-1 text-xs">
+                    <span class="text-zinc-500">Active filters:</span>
+                    <a href="{% url 'opportunities:list' %}" class="inline-flex items-center gap-1 font-semibold text-sky-700 hover:text-[#141314] hover:underline">
+                        <i data-lucide="x" class="h-3.5 w-3.5"></i> Reset All Filters
+                    </a>
                 </div>
-
-                <!-- Field of Study -->
-                <div>
-                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Field</label>
-                    <input type="text" name="field" value="{{ selected_field }}" placeholder="e.g. Science, Tech" class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-none">
-                </div>
-
-                <!-- Deadline Status -->
-                <div>
-                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Deadline</label>
-                    <select name="deadline" class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:outline-none">
-                        <option value="">All Deadlines</option>
-                        <option value="open_now" {% if selected_deadline == 'open_now' %}selected{% endif %}>Open Now</option>
-                        <option value="closing_soon" {% if selected_deadline == 'closing_soon' %}selected{% endif %}>Closing Soon (≤ 14d)</option>
-                        <option value="upcoming" {% if selected_deadline == 'upcoming' %}selected{% endif %}>Upcoming Intakes</option>
-                    </select>
-                </div>
-
-                <!-- Filter Button -->
-                <div class="flex items-end">
-                    <button type="submit" class="w-full py-2 bg-[#0b3558] hover:bg-[#1261a0] text-white font-bold text-xs rounded-xl shadow-sm transition-colors flex items-center justify-center gap-1.5 h-[36px]">
-                        <i data-lucide="filter" class="w-3.5 h-3.5"></i>
-                        Filter Results
-                    </button>
-                </div>
-            </div>
-
-            {% if query or selected_country or selected_degree or selected_funding or selected_field or selected_deadline %}
-            <div class="flex items-center gap-2 pt-1 text-xs">
-                <span class="text-slate-500">Active filters:</span>
-                <a href="{% url 'opportunities:list' %}" class="text-teal-700 hover:text-teal-900 font-bold hover:underline flex items-center gap-1">
-                    <i data-lucide="x" class="w-3.5 h-3.5"></i> Reset All Filters
-                </a>
-            </div>
-            {% endif %}
-        </form>
+                {% endif %}
+            </form>
+        </div>
     </div>
 
     {% if not is_premium %}
-    <!-- SPONSORED RESOURCE BANNER (Non-intrusive) -->
-    <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <!-- SPONSORED RESOURCE BANNER -->
+    <div class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-zinc-200/85 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:flex-row sm:items-center sm:p-6">
         <div class="space-y-1.5">
             <div class="flex items-center gap-2">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-teal-800 bg-teal-50 px-2.5 py-0.5 rounded border border-teal-200/60">
-                    SPONSORED RESOURCE
+                <span class="rounded-full border border-sky-200/80 bg-sky-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky-800">
+                    Sponsored Resource
                 </span>
-                <span class="text-xs text-slate-500 font-medium">Educational Partner</span>
+                <span class="text-xs font-medium text-zinc-500">Educational Partner</span>
             </div>
-            <h3 class="text-sm font-bold text-slate-900">Prepare for your IELTS & English Proficiency</h3>
-            <p class="text-xs text-slate-600">Prepare for your IELTS examination with diagnostic tools, mock writing assessments, and university-recognized resources.</p>
+            <h3 class="text-sm font-bold text-[#141314]">Prepare for your IELTS &amp; English Proficiency</h3>
+            <p class="text-xs leading-relaxed text-zinc-600">Prepare for your IELTS examination with diagnostic tools, mock writing assessments, and university-recognized resources.</p>
         </div>
-        <a href="{% url 'assistance:home' %}" class="px-4 py-2 bg-[#0b3558] hover:bg-[#1261a0] text-white text-xs font-bold rounded-xl transition-colors whitespace-nowrap shadow-sm">
-            Explore Preparation Resources
+        <a href="{% url 'assistance:home' %}"
+            class="skyline-primary-btn inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-5 py-2.5 text-xs font-medium transition-transform duration-150 hover:-translate-y-[1px]">
+            <span>Explore Preparation Resources</span>
+            <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
         </a>
     </div>
     {% endif %}
 
     <!-- RESULTS COUNT & STATUS -->
-    <div class="flex items-center justify-between text-xs text-slate-500 px-1">
-        <span>Showing <strong>{{ total_count }}</strong> verified scholarship programmes</span>
-        <span class="text-teal-700 font-medium flex items-center gap-1">
-            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> All sources verified with official university portals
+    <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-zinc-500">
+        <span>Showing <strong class="font-semibold text-[#141314]">{{ total_count }}</strong> verified scholarship programmes</span>
+        <span class="inline-flex items-center gap-1.5 font-medium text-emerald-700">
+            <i data-lucide="check-circle-2" class="h-3.5 w-3.5"></i>
+            <span>All sources verified with official university portals</span>
         </span>
     </div>
 
-    <!-- EDITORIAL SCHOLARSHIP DIRECTORY GRID (Inspired by Scholarship Region lower half) -->
+    <!-- SCHOLARSHIP DIRECTORY GRID -->
     {% if page_obj %}
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {% for item in page_obj %}
         {% with opp=item.opportunity fit=item.fit is_shortlisted=item.is_shortlisted is_applied=item.is_applied %}
-        <div class="bg-white rounded-xl border border-slate-200 hover:border-slate-300 transition-colors flex flex-col justify-between overflow-hidden group">
-            
-            <div class="p-4 sm:p-5 flex gap-4">
+        <article class="skyline-opp-card group flex flex-col justify-between overflow-hidden rounded-2xl">
+            <div class="flex gap-4 p-4 sm:p-5">
                 <!-- Thumbnail Image (Left) -->
-                <a href="{{ opp.get_absolute_url }}" class="w-24 h-24 sm:w-28 sm:h-24 rounded-xl overflow-hidden flex-shrink-0 bg-slate-100 relative group-hover:opacity-95 transition-opacity">
-                    <img src="{{ opp.display_image_url }}" alt="{{ opp.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <a href="{{ opp.get_absolute_url }}" class="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-zinc-100 bg-zinc-100 sm:w-28">
+                    <img src="{{ opp.display_image_url }}" alt="{{ opp.title }}" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">
                 </a>
 
                 <!-- Meta & Title (Right) -->
-                <div class="flex-1 min-w-0 space-y-1.5">
-                    <div class="flex items-center justify-between gap-1">
-                        <span class="text-[11px] font-semibold text-slate-500 truncate">
+                <div class="min-w-0 flex-1 space-y-1.5">
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="truncate rounded-full border border-zinc-200/80 bg-[#fafafa] px-2 py-0.5 text-[10.5px] font-semibold text-zinc-600">
                             {{ opp.get_degree_level_display }}
                         </span>
                         {% if user_is_authenticated and fit and fit.score %}
-                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 flex-shrink-0">
+                        <span class="shrink-0 rounded-full border border-emerald-200/80 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold tabular-nums text-emerald-800">
                             {{ fit.score }}% Fit
                         </span>
                         {% endif %}
                     </div>
 
-                    <h2 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug line-clamp-2 group-hover:text-[#1261a0] transition-colors">
+                    <h2 class="line-clamp-2 text-[14px] font-semibold leading-snug tracking-[-0.015em] text-[#141314] transition-colors group-hover:text-sky-700" style="font-family: 'Google Sans', 'Plus Jakarta Sans', sans-serif;">
                         <a href="{{ opp.get_absolute_url }}">{{ opp.title }}</a>
                     </h2>
 
-                    <div class="text-[11px] text-slate-500 flex items-center gap-1.5 truncate">
-                        <span>{{ opp.country }}</span>
-                        <span>•</span>
-                        <span class="text-emerald-700 font-semibold">{{ opp.get_funding_type_display }}</span>
+                    <div class="flex items-center gap-1.5 truncate text-[11.5px] text-zinc-500">
+                        <span class="truncate">{{ opp.country }}</span>
+                        <span class="text-zinc-300">&middot;</span>
+                        <span class="shrink-0 font-semibold text-emerald-700">{{ opp.get_funding_type_display }}</span>
                     </div>
                 </div>
             </div>
 
             <!-- Footer Bar with Deadline & Details CTA -->
-            <div class="px-4 py-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span class="text-[11px] text-slate-500 flex items-center gap-1 font-medium">
-                    <i data-lucide="clock" class="w-3 h-3 text-slate-400"></i>
+            <div class="flex items-center justify-between border-t border-zinc-100 bg-[#fafafa]/70 px-4 py-3 text-xs">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-500">
+                    <i data-lucide="clock" class="h-3.5 w-3.5 text-zinc-400"></i>
                     {% if opp.is_upcoming %}
                     Opens {{ opp.opening_date|date:"M d" }}
                     {% else %}
@@ -184,24 +199,24 @@
                     {% endif %}
                 </span>
 
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2.5">
                     {% if user_is_authenticated %}
-                    <a href="{% url 'opportunities:toggle_shortlist' opp.id %}" title="Save" class="p-1 text-slate-400 hover:text-teal-700 transition-colors">
-                        <i data-lucide="bookmark" class="w-3.5 h-3.5 {% if is_shortlisted %}fill-teal-600 text-teal-600{% endif %}"></i>
+                    <a href="{% url 'opportunities:toggle_shortlist' opp.id %}" title="Save" class="rounded-lg p-1 text-zinc-400 transition-colors hover:bg-zinc-200/60 hover:text-[#141314]">
+                        <i data-lucide="bookmark" class="h-3.5 w-3.5 {% if is_shortlisted %}fill-[#141314] text-[#141314]{% endif %}"></i>
                     </a>
                     {% endif %}
-                    <a href="{{ opp.get_absolute_url }}" class="text-[11px] font-bold text-[#1261a0] hover:text-[#0b3558] flex items-center gap-0.5">
+                    <a href="{{ opp.get_absolute_url }}" class="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#141314] transition-colors hover:text-sky-700">
                         <span>Read Details</span>
-                        <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        <i data-lucide="arrow-right" class="h-3 w-3"></i>
                     </a>
                 </div>
             </div>
-
-        </div>
+        </article>
         {% endwith %}
+
         {% if forloop.counter == 6 %}
-        <div class="md:col-span-2 lg:col-span-3 rounded-xl border border-slate-200 bg-white px-3 py-4 sm:px-5 shadow-sm">
-            <p class="mb-2 text-center text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Advertisement</p>
+        <div class="rounded-2xl border border-zinc-200/85 bg-white px-3 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:px-5 md:col-span-2 lg:col-span-3">
+            <p class="mb-2 text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400">Advertisement</p>
             <ins class="adsbygoogle"
                  style="display:block"
                  data-ad-format="fluid"
@@ -216,33 +231,42 @@
         {% endfor %}
     </div>
 
-    <!-- FULL PUBLIC PAGINATION (Accessible to Google & All Visitors) -->
+    <!-- FULL PUBLIC PAGINATION -->
     {% if page_obj.has_other_pages %}
-    <div class="flex items-center justify-center gap-2 pt-6">
+    <div class="flex items-center justify-center gap-2.5 pt-6">
         {% if page_obj.has_previous %}
-        <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if selected_country %}&country={{ selected_country }}{% endif %}{% if selected_degree %}&degree_level={{ selected_degree }}{% endif %}{% if selected_funding %}&funding_type={{ selected_funding }}{% endif %}" class="px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-sm flex items-center gap-1">
-            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+        <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if selected_country %}&country={{ selected_country }}{% endif %}{% if selected_degree %}&degree_level={{ selected_degree }}{% endif %}{% if selected_funding %}&funding_type={{ selected_funding }}{% endif %}"
+            class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-[#141314] shadow-sm transition-colors hover:bg-zinc-50">
+            <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
             <span>Previous</span>
         </a>
         {% endif %}
 
-        <span class="text-xs text-slate-500 font-semibold px-2">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        <span class="rounded-full border border-zinc-200/80 bg-white/80 px-3.5 py-1.5 text-xs font-medium text-zinc-600 tabular-nums">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
 
         {% if page_obj.has_next %}
-        <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if selected_country %}&country={{ selected_country }}{% endif %}{% if selected_degree %}&degree_level={{ selected_degree }}{% endif %}{% if selected_funding %}&funding_type={{ selected_funding }}{% endif %}" class="px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-sm flex items-center gap-1">
+        <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if selected_country %}&country={{ selected_country }}{% endif %}{% if selected_degree %}&degree_level={{ selected_degree }}{% endif %}{% if selected_funding %}&funding_type={{ selected_funding }}{% endif %}"
+            class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-[#141314] shadow-sm transition-colors hover:bg-zinc-50">
             <span>Next</span>
-            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
         </a>
         {% endif %}
     </div>
     {% endif %}
 
     {% else %}
-    <div class="p-12 text-center bg-white rounded-2xl border border-slate-200">
-        <i data-lucide="search-x" class="w-10 h-10 text-slate-400 mx-auto mb-3"></i>
-        <h3 class="text-base font-bold text-slate-900">No matching scholarships found</h3>
-        <p class="text-xs text-slate-500 mt-1">Try resetting your filters or searching with broader keywords.</p>
-        <a href="{% url 'opportunities:list' %}" class="inline-block mt-4 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-xl">Clear All Filters</a>
+    <div class="rounded-3xl border border-zinc-200/85 bg-white p-12 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-zinc-200/80 bg-[#fafafa] text-zinc-400">
+            <i data-lucide="search-x" class="h-6 w-6"></i>
+        </div>
+        <h3 class="text-base font-bold text-[#141314]">No matching scholarships found</h3>
+        <p class="mt-1 text-xs text-zinc-500">Try resetting your filters or searching with broader keywords.</p>
+        <a href="{% url 'opportunities:list' %}"
+            class="skyline-primary-btn mt-5 inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-medium transition-transform duration-150 hover:-translate-y-[1px]">
+            Clear All Filters
+        </a>
     </div>
     {% endif %}
 

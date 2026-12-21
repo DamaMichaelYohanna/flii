@@ -2,124 +2,248 @@
 
 {% block title %}Document Vault | LeapAtlas{% endblock %}
 
-{% block content %}
-<div class="max-w-6xl mx-auto space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <h1 class="text-2xl font-black text-slate-900 tracking-tight">Document Vault</h1>
-            <p class="text-xs text-slate-500 mt-0.5">Upload core academic documents once and link them across multiple scholarship workspaces.</p>
-        </div>
-        <button onclick="document.getElementById('uploadModal').classList.remove('hidden')" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors flex items-center gap-2 self-start">
-            <i data-lucide="upload" class="w-4 h-4"></i>
-            Upload New Document
-        </button>
-    </div>
+{% block extra_head %}
+<style>
+  .la-vault-hero {
+    background: linear-gradient(135deg, #dcecf7 0%, #edf5fb 48%, #ffffff 100%);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
+                0 16px 40px -20px rgba(11, 53, 88, 0.14),
+                0 0 0 1px rgba(11, 53, 88, 0.06);
+  }
+  .la-vault-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid rgba(228, 228, 231, 0.88);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: box-shadow 240ms ease, border-color 220ms ease;
+  }
+  .la-vault-card:hover {
+    border-color: rgba(18, 97, 160, 0.3);
+    box-shadow: 0 14px 36px -14px rgba(18, 97, 160, 0.16),
+                0 0 24px -8px rgba(56, 189, 248, 0.2);
+  }
+  .la-btn-navy {
+    background: linear-gradient(180deg, #124874 0%, #0b3558 100%);
+    color: #ffffff;
+    border: 1px solid rgba(11, 53, 88, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                0 8px 18px -8px rgba(11, 53, 88, 0.45);
+  }
+  .la-btn-navy:hover {
+    background: linear-gradient(180deg, #16568a 0%, #0e416b 100%);
+  }
+  .la-btn-orange {
+    background: linear-gradient(180deg, #f58d4b 0%, #ef7d37 100%);
+    color: #ffffff;
+    border: 1px solid rgba(239, 125, 55, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+                0 8px 18px -8px rgba(239, 125, 55, 0.48);
+  }
+  .la-btn-orange:hover {
+    background: linear-gradient(180deg, #f7985c 0%, #e5712b 100%);
+  }
+  .la-modal-input {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid rgba(228, 228, 231, 0.95);
+    background-color: #fafafa;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.8125rem;
+    color: #141314;
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .la-modal-input:focus {
+    background-color: #ffffff;
+    border-color: #0b3558;
+    box-shadow: 0 0 0 3px rgba(11, 53, 88, 0.1);
+    outline: none;
+  }
+</style>
+{% endblock %}
 
-    <!-- Documents List Table / Cards -->
-    {% if documents %}
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden divide-y divide-slate-100">
-        {% for doc in documents %}
-        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 flex-shrink-0 cursor-pointer hover:bg-slate-200 transition-colors"
-                     onclick="openDocumentViewer('{{ doc.id }}', '{{ doc.title|escapejs }}', '{{ doc.get_document_type_display|escapejs }}', '{{ doc.file_extension|escapejs }}', '{{ doc.formatted_size|escapejs }}', '{{ doc.upload_date|date:"M d, Y" }}', '{% url 'documents:view' doc.id %}', '{% url 'documents:download' doc.id %}', '{{ doc.notes|escapejs }}')"
-                     title="Click to view preview">
-                    {% if doc.file_extension == 'pdf' %}
-                    <i data-lucide="file-text" class="w-5 h-5 text-rose-600"></i>
-                    {% elif doc.file_extension in 'jpg,jpeg,png,webp,gif,svg' %}
-                    <i data-lucide="image" class="w-5 h-5 text-indigo-600"></i>
-                    {% else %}
-                    <i data-lucide="file" class="w-5 h-5 text-teal-600"></i>
-                    {% endif %}
+{% block content %}
+<div class="mx-auto max-w-6xl space-y-6 pb-10">
+
+    <!-- Skyline Hero Header Card -->
+    <section class="la-vault-hero rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/75 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0b3558] backdrop-blur-sm">
+                    <i data-lucide="lock-keyhole" class="h-3.5 w-3.5 text-[#ef7d37]"></i>
+                    <span>Private Evidence Storage</span>
                 </div>
-                <div>
+                <h1 class="text-2xl tracking-[-0.03em] text-[#141314] sm:text-3xl lg:text-4xl">
+                    Document Vault
+                </h1>
+                <p class="max-w-2xl text-xs leading-relaxed text-[#353940] sm:text-sm">
+                    Upload your core academic credentials once and securely link them across multiple scholarship workspaces.
+                </p>
+                <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-medium">
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-white/90 bg-white/80 px-3 py-1 text-[#141314]">
+                        <i data-lucide="files" class="h-3 w-3 text-[#1261a0]"></i>
+                        <strong class="tabular-nums">{{ total_count|default:documents.count }}</strong> Stored Document{{ documents.count|pluralize }}
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-3 py-1 text-emerald-800">
+                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                        <span>Strictly Isolated to Your Account</span>
+                    </span>
+                </div>
+            </div>
+
+            <button type="button" onclick="openUploadModal()"
+                class="la-btn-orange inline-flex shrink-0 items-center gap-2 self-start rounded-full px-5 py-2.5 text-xs font-medium transition-transform duration-150 hover:-translate-y-[1px] sm:self-end">
+                <i data-lucide="upload" class="h-4 w-4"></i>
+                <span>Upload New Document</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Documents List -->
+    {% if documents %}
+    <section class="la-vault-card overflow-hidden rounded-3xl divide-y divide-zinc-100">
+        {% for doc in documents %}
+        <div class="group flex flex-col justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#fafafa] sm:flex-row sm:items-center sm:px-6">
+            <div class="flex min-w-0 items-center gap-3.5">
+                <button type="button"
+                    data-doc-trigger
+                    data-doc-id="{{ doc.id }}"
+                    data-doc-title="{{ doc.title }}"
+                    data-doc-category="{{ doc.get_document_type_display }}"
+                    data-doc-ext="{{ doc.file_extension }}"
+                    data-doc-size="{{ doc.formatted_size }}"
+                    data-doc-date="{{ doc.upload_date|date:'M d, Y' }}"
+                    data-doc-view-url="{% url 'documents:view' doc.id %}"
+                    data-doc-download-url="{% url 'documents:download' doc.id %}"
+                    data-doc-notes="{{ doc.notes|default:'' }}"
+                    title="Click to preview"
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-zinc-200/80 bg-[#fafafa] transition-all group-hover:border-[#1261a0]/30 group-hover:bg-white">
+                    {% if doc.file_extension == 'pdf' %}
+                    <i data-lucide="file-text" class="h-5 w-5 text-rose-600"></i>
+                    {% elif doc.file_extension in 'jpg,jpeg,png,webp,gif,svg' %}
+                    <i data-lucide="image" class="h-5 w-5 text-indigo-600"></i>
+                    {% else %}
+                    <i data-lucide="file" class="h-5 w-5 text-[#0b3558]"></i>
+                    {% endif %}
+                </button>
+
+                <div class="min-w-0">
                     <a href="{% url 'documents:view' doc.id %}"
                         id="viewDocTitle_{{ doc.id }}"
-                        onclick="event.preventDefault(); openDocumentViewer('{{ doc.id }}', '{{ doc.title|escapejs }}', '{{ doc.get_document_type_display|escapejs }}', '{{ doc.file_extension|escapejs }}', '{{ doc.formatted_size|escapejs }}', '{{ doc.upload_date|date:"M d, Y" }}', '{% url 'documents:view' doc.id %}', '{% url 'documents:download' doc.id %}', '{{ doc.notes|escapejs }}')"
+                        data-doc-trigger
+                        data-doc-id="{{ doc.id }}"
+                        data-doc-title="{{ doc.title }}"
+                        data-doc-category="{{ doc.get_document_type_display }}"
+                        data-doc-ext="{{ doc.file_extension }}"
+                        data-doc-size="{{ doc.formatted_size }}"
+                        data-doc-date="{{ doc.upload_date|date:'M d, Y' }}"
+                        data-doc-view-url="{% url 'documents:view' doc.id %}"
+                        data-doc-download-url="{% url 'documents:download' doc.id %}"
+                        data-doc-notes="{{ doc.notes|default:'' }}"
                         target="_blank"
-                        class="text-left group cursor-pointer inline-block">
-                        <h3 class="text-sm font-bold text-slate-900 group-hover:text-[#1261a0] transition-colors flex items-center gap-2">
-                            <span>{{ doc.title }}</span>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">
-                                {{ doc.file_extension|upper|default:"FILE" }}
-                            </span>
-                            <i data-lucide="eye" class="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
-                        </h3>
+                        class="inline-flex max-w-full items-center gap-2 text-left">
+                        <span class="truncate text-sm font-bold text-[#141314] transition-colors group-hover:text-[#1261a0]">
+                            {{ doc.title }}
+                        </span>
+                        <span class="shrink-0 rounded-md border border-zinc-200/80 bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                            {{ doc.file_extension|upper|default:"FILE" }}
+                        </span>
                     </a>
-                    <div class="text-xs text-slate-500 flex flex-wrap items-center gap-2 mt-0.5">
-                        <span class="font-medium text-slate-700">{{ doc.get_document_type_display }}</span>
-                        <span>•</span>
-                        <span>{{ doc.formatted_size }}</span>
-                        <span>•</span>
+                    <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-zinc-500">
+                        <span class="font-medium text-zinc-700">{{ doc.get_document_type_display }}</span>
+                        <span class="text-zinc-300">&middot;</span>
+                        <span class="tabular-nums">{{ doc.formatted_size }}</span>
+                        <span class="text-zinc-300">&middot;</span>
                         <span>Uploaded {{ doc.upload_date|date:"M d, Y" }}</span>
                     </div>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 self-end sm:self-center">
-                <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                    {{ doc.get_verification_status_display }}
+            <div class="flex shrink-0 items-center gap-2 self-end sm:self-center">
+                <span class="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800">
+                    <i data-lucide="check-circle-2" class="h-3 w-3"></i>
+                    <span>{{ doc.get_verification_status_display }}</span>
                 </span>
 
                 {% if doc.file %}
                 <a href="{% url 'documents:view' doc.id %}"
                     id="viewDocBtn_{{ doc.id }}"
-                    onclick="event.preventDefault(); openDocumentViewer('{{ doc.id }}', '{{ doc.title|escapejs }}', '{{ doc.get_document_type_display|escapejs }}', '{{ doc.file_extension|escapejs }}', '{{ doc.formatted_size|escapejs }}', '{{ doc.upload_date|date:"M d, Y" }}', '{% url 'documents:view' doc.id %}', '{% url 'documents:download' doc.id %}', '{{ doc.notes|escapejs }}')"
+                    data-doc-trigger
+                    data-doc-id="{{ doc.id }}"
+                    data-doc-title="{{ doc.title }}"
+                    data-doc-category="{{ doc.get_document_type_display }}"
+                    data-doc-ext="{{ doc.file_extension }}"
+                    data-doc-size="{{ doc.formatted_size }}"
+                    data-doc-date="{{ doc.upload_date|date:'M d, Y' }}"
+                    data-doc-view-url="{% url 'documents:view' doc.id %}"
+                    data-doc-download-url="{% url 'documents:download' doc.id %}"
+                    data-doc-notes="{{ doc.notes|default:'' }}"
                     target="_blank"
-                    class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 transition-colors flex items-center gap-1.5 shadow-sm"
-                    title="View Document">
-                    <i data-lucide="eye" class="w-3.5 h-3.5 text-slate-600"></i>
+                    class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0b3558] shadow-sm transition-colors hover:border-[#0b3558]/30 hover:bg-sky-50"
+                    title="Preview Document">
+                    <i data-lucide="eye" class="h-3.5 w-3.5"></i>
                     <span>View</span>
                 </a>
 
-                <a href="{% url 'documents:download' doc.id %}" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-teal-700 transition-colors" title="Download">
-                    <i data-lucide="download" class="w-4 h-4"></i>
+                <a href="{% url 'documents:download' doc.id %}"
+                    class="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-[#1261a0]/40 hover:text-[#1261a0]"
+                    title="Download">
+                    <i data-lucide="download" class="h-3.5 w-3.5"></i>
                 </a>
                 {% endif %}
 
                 <form method="POST" action="{% url 'documents:delete' doc.id %}" onsubmit="return confirm('Are you sure you want to remove this document from your vault?');">
                     {% csrf_token %}
-                    <button type="submit" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Delete">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    <button type="submit"
+                        class="flex h-8 w-8 items-center justify-center rounded-full border border-transparent text-zinc-400 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                        title="Delete">
+                        <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
                     </button>
                 </form>
             </div>
         </div>
         {% endfor %}
-    </div>
+    </section>
     {% else %}
-    <div class="p-12 text-center bg-white rounded-2xl border border-dashed border-slate-300">
-        <i data-lucide="file-up" class="w-12 h-12 text-slate-400 mx-auto mb-3"></i>
-        <h3 class="text-base font-bold text-slate-900">Your Document Vault is empty</h3>
-        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Upload your academic CV, transcripts, degree certificates, and passport to easily attach them to application workspaces.</p>
-        <button onclick="document.getElementById('uploadModal').classList.remove('hidden')" class="inline-flex items-center gap-2 mt-4 px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold rounded-xl shadow-sm">
-            <i data-lucide="upload" class="w-4 h-4"></i>
-            Upload Document
-        </button>
+    <div class="la-vault-card rounded-3xl p-10 text-center sm:p-14">
+        <div class="mx-auto max-w-md rounded-2xl border border-dashed border-zinc-300/90 bg-[#fafafa] p-8">
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-200/80 bg-sky-50 text-[#0b3558]">
+                <i data-lucide="file-up" class="h-6 w-6"></i>
+            </div>
+            <h2 class="text-lg tracking-[-0.02em] text-[#141314]">Your Document Vault is empty</h2>
+            <p class="mt-1.5 text-xs leading-relaxed text-zinc-500">
+                Upload your academic CV, transcripts, degree certificates, and passport to attach them across application workspaces.
+            </p>
+            <button type="button" onclick="openUploadModal()"
+                class="la-btn-orange mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium transition-transform duration-150 hover:-translate-y-[1px]">
+                <i data-lucide="upload" class="h-4 w-4"></i>
+                <span>Upload Document</span>
+            </button>
+        </div>
     </div>
     {% endif %}
 
     <!-- Upload Modal Dialog -->
-    <div id="uploadModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="font-bold text-base text-slate-900">Upload to Document Vault</h3>
-                <button onclick="document.getElementById('uploadModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+    <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-zinc-950/50 p-4 backdrop-blur-sm" onclick="if (event.target === this) closeUploadModal()">
+        <div class="w-full max-w-lg space-y-5 rounded-3xl border border-zinc-200 bg-white p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
+                <h2 class="text-lg tracking-[-0.02em] text-[#141314]">Upload to Document Vault</h2>
+                <button type="button" onclick="closeUploadModal()" class="rounded-lg p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700">
+                    <i data-lucide="x" class="h-5 w-5"></i>
                 </button>
             </div>
 
-            <form method="POST" action="{% url 'documents:list' %}" enctype="multipart/form-data" class="space-y-4">
+            <form method="POST" action="{% url 'documents:list' %}" enctype="multipart/form-data" class="space-y-4 text-xs">
                 {% csrf_token %}
-                
+
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Document Title</label>
-                    <input type="text" name="title" placeholder="e.g. Unilag Official Transcript" required class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500">
+                    <label class="mb-1 block text-[11px] font-semibold text-zinc-600">Document Title</label>
+                    <input type="text" name="title" placeholder="e.g. Unilag Official Transcript" required class="la-modal-input">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Document Category</label>
-                    <select name="document_type" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500">
+                    <label class="mb-1 block text-[11px] font-semibold text-zinc-600">Document Category</label>
+                    <select name="document_type" class="la-modal-input">
                         {% for code, label in doc_types %}
                         <option value="{{ code }}">{{ label }}</option>
                         {% endfor %}
@@ -127,98 +251,112 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">File Attachment (PDF / PNG / JPG)</label>
-                    <input type="file" name="file" required class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100">
+                    <label class="mb-1 block text-[11px] font-semibold text-zinc-600">File Attachment (PDF / PNG / JPG / DOCX)</label>
+                    <input type="file" name="file" required class="w-full text-xs text-zinc-500 file:mr-3 file:rounded-full file:border-0 file:bg-sky-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-[#0b3558] hover:file:bg-sky-100">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Notes / Verification Details (Optional)</label>
-                    <textarea name="notes" rows="2" placeholder="e.g. Certified copy signed by University Registrar" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300"></textarea>
+                    <label class="mb-1 block text-[11px] font-semibold text-zinc-600">Notes / Verification Details (Optional)</label>
+                    <textarea name="notes" rows="2" placeholder="e.g. Certified copy signed by University Registrar" class="la-modal-input"></textarea>
                 </div>
 
-                <div class="pt-3 flex items-center justify-end gap-2 border-t border-slate-100">
-                    <button type="button" onclick="document.getElementById('uploadModal').classList.add('hidden')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Cancel</button>
-                    <button type="submit" class="px-5 py-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs rounded-xl shadow-sm">Save & Upload</button>
+                <div class="flex items-center justify-end gap-2 border-t border-zinc-100 pt-3">
+                    <button type="button" onclick="closeUploadModal()" class="rounded-full px-4 py-2 font-medium text-zinc-600 hover:bg-zinc-100">Cancel</button>
+                    <button type="submit" class="la-btn-orange rounded-full px-5 py-2 font-medium">Save &amp; Upload</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- Document Viewer Modal Dialog -->
-    <div id="documentViewerModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" onclick="handleViewerBackdropClick(event)">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full flex flex-col max-h-[92vh] overflow-hidden" onclick="event.stopPropagation()">
+    <div id="documentViewerModal" class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-zinc-950/55 p-3 backdrop-blur-sm sm:p-6" onclick="handleViewerBackdropClick(event)">
+        <div class="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-2xl" onclick="event.stopPropagation()">
             <!-- Viewer Header -->
-            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-4 bg-slate-50/70">
+            <div class="flex items-center justify-between gap-4 border-b border-zinc-100 bg-[#fafafa] px-5 py-4">
                 <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                        <h3 id="viewerTitle" class="font-bold text-sm sm:text-base text-slate-900 truncate">Document Title</h3>
-                        <span id="viewerFormatBadge" class="text-[10px] font-bold uppercase tracking-wider text-slate-600 bg-slate-200/80 px-2 py-0.5 rounded">PDF</span>
+                        <h3 id="viewerTitle" class="truncate text-sm font-bold text-[#141314] sm:text-base">Document Title</h3>
+                        <span id="viewerFormatBadge" class="rounded-md border border-zinc-200 bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-600">PDF</span>
                     </div>
-                    <p class="text-xs text-slate-500 flex items-center gap-2 mt-0.5">
-                        <span id="viewerCategory" class="font-medium text-slate-700">CV</span>
-                        <span>•</span>
+                    <p class="mt-0.5 flex items-center gap-2 text-xs text-zinc-500">
+                        <span id="viewerCategory" class="font-medium text-zinc-700">CV</span>
+                        <span>&middot;</span>
                         <span id="viewerSize">0 KB</span>
-                        <span>•</span>
+                        <span>&middot;</span>
                         <span id="viewerDate">Uploaded Date</span>
                     </p>
                 </div>
-                <div class="flex items-center gap-2 flex-shrink-0">
-                    <a id="viewerNewTabBtn" href="#" target="_blank" class="px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors flex items-center gap-1.5" title="Open in new window">
-                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <div class="flex shrink-0 items-center gap-2">
+                    <a id="viewerNewTabBtn" href="#" target="_blank" class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50" title="Open in new window">
+                        <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
                         <span class="hidden sm:inline">New Tab</span>
                     </a>
-                    <a id="viewerDownloadBtn" href="#" class="px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-teal-700 hover:bg-slate-100 rounded-lg transition-colors flex items-center gap-1.5" title="Download">
-                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <a id="viewerDownloadBtn" href="#" class="la-btn-navy inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium" title="Download">
+                        <i data-lucide="download" class="h-3.5 w-3.5"></i>
                         <span class="hidden sm:inline">Download</span>
                     </a>
-                    <button type="button" onclick="closeDocumentViewer()" class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors" title="Close">
-                        <i data-lucide="x" class="w-5 h-5"></i>
+                    <button type="button" onclick="closeDocumentViewer()" class="rounded-full p-1.5 text-zinc-400 transition-colors hover:bg-zinc-200/70 hover:text-zinc-700" title="Close">
+                        <i data-lucide="x" class="h-5 w-5"></i>
                     </button>
                 </div>
             </div>
 
             <!-- Viewer Body -->
-            <div class="flex-1 bg-slate-100/70 overflow-hidden relative min-h-[50vh] max-h-[72vh] flex items-center justify-center">
-                <!-- PDF / Text Viewer -->
-                <iframe id="viewerIframe" class="w-full h-full border-0 hidden" src="about:blank"></iframe>
+            <div class="relative flex min-h-[50vh] max-h-[72vh] flex-1 items-center justify-center overflow-hidden bg-zinc-100/80">
+                <iframe id="viewerIframe" class="hidden h-full w-full border-0" src="about:blank"></iframe>
 
-                <!-- Image Viewer -->
-                <div id="viewerImgContainer" class="w-full h-full overflow-auto p-4 flex items-center justify-center hidden">
-                    <img id="viewerImg" class="max-h-full max-w-full object-contain rounded-lg shadow-sm" src="" alt="Document Preview">
+                <div id="viewerImgContainer" class="hidden h-full w-full items-center justify-center overflow-auto p-4">
+                    <img id="viewerImg" class="max-h-full max-w-full rounded-xl object-contain shadow-sm" src="" alt="Document Preview">
                 </div>
 
-                <!-- Fallback / Unsupported viewer -->
-                <div id="viewerFallbackContainer" class="p-8 text-center max-w-md mx-auto hidden flex-col items-center justify-center">
-                    <div class="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-500 mb-3 mx-auto">
-                        <i data-lucide="file" class="w-7 h-7"></i>
+                <div id="viewerFallbackContainer" class="mx-auto hidden max-w-md flex-col items-center justify-center p-8 text-center">
+                    <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-500">
+                        <i data-lucide="file" class="h-7 w-7"></i>
                     </div>
-                    <h4 class="text-base font-bold text-slate-900">Preview not supported directly in browser</h4>
-                    <p class="text-xs text-slate-500 mt-1 mb-5 leading-relaxed" id="viewerFallbackMsg">This file type cannot be previewed inside the browser window. You can download the file to inspect it.</p>
-                    <a id="viewerFallbackDownloadBtn" href="#" class="px-5 py-2.5 bg-[#0b3558] hover:bg-[#1261a0] text-white font-semibold text-xs rounded-xl shadow-sm inline-flex items-center gap-2 transition-colors">
-                        <i data-lucide="download" class="w-4 h-4"></i>
+                    <h4 class="text-base font-bold text-[#141314]">Preview not supported directly in browser</h4>
+                    <p class="mt-1 mb-5 text-xs leading-relaxed text-zinc-500" id="viewerFallbackMsg">This file type cannot be previewed inside the browser window. You can download the file to inspect it.</p>
+                    <a id="viewerFallbackDownloadBtn" href="#" class="la-btn-navy inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium">
+                        <i data-lucide="download" class="h-4 w-4"></i>
                         <span>Download Document</span>
                     </a>
                 </div>
             </div>
 
             <!-- Optional Notes / Footer -->
-            <div id="viewerNotesContainer" class="px-5 py-3 border-t border-slate-100 bg-white text-xs text-slate-600 hidden">
-                <span class="font-semibold text-slate-700">Notes: </span>
+            <div id="viewerNotesContainer" class="hidden border-t border-zinc-100 bg-white px-5 py-3 text-xs text-zinc-600">
+                <span class="font-semibold text-[#141314]">Notes: </span>
                 <span id="viewerNotesText"></span>
             </div>
         </div>
     </div>
-</div>
 
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
 <script>
-    function openDocumentViewer(id, title, category, ext, size, date, viewUrl, downloadUrl, notes) {
-        document.getElementById('viewerTitle').innerText = title;
-        document.getElementById('viewerCategory').innerText = category;
-        document.getElementById('viewerFormatBadge').innerText = (ext || 'file').toUpperCase();
-        document.getElementById('viewerSize').innerText = size;
-        document.getElementById('viewerDate').innerText = 'Uploaded ' + date;
-        document.getElementById('viewerNewTabBtn').href = viewUrl;
-        document.getElementById('viewerDownloadBtn').href = downloadUrl;
+    function openUploadModal() {
+        const m = document.getElementById('uploadModal');
+        if (!m) return;
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+    }
+
+    function closeUploadModal() {
+        const m = document.getElementById('uploadModal');
+        if (!m) return;
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+    }
+
+    function openDocumentViewer(data) {
+        document.getElementById('viewerTitle').innerText = data.title;
+        document.getElementById('viewerCategory').innerText = data.category;
+        document.getElementById('viewerFormatBadge').innerText = (data.ext || 'file').toUpperCase();
+        document.getElementById('viewerSize').innerText = data.size;
+        document.getElementById('viewerDate').innerText = 'Uploaded ' + data.date;
+        document.getElementById('viewerNewTabBtn').href = data.viewUrl;
+        document.getElementById('viewerDownloadBtn').href = data.downloadUrl;
 
         const iframe = document.getElementById('viewerIframe');
         const imgContainer = document.getElementById('viewerImgContainer');
@@ -227,45 +365,48 @@
         const notesContainer = document.getElementById('viewerNotesContainer');
         const notesText = document.getElementById('viewerNotesText');
 
-        // Reset display
         iframe.classList.add('hidden');
         iframe.src = 'about:blank';
         imgContainer.classList.add('hidden');
+        imgContainer.classList.remove('flex');
         img.src = '';
         fallback.classList.add('hidden');
         fallback.classList.remove('flex');
 
-        const cleanExt = (ext || '').toLowerCase();
+        const cleanExt = (data.ext || '').toLowerCase();
         if (cleanExt === 'pdf' || cleanExt === 'txt') {
-            iframe.src = viewUrl;
+            iframe.src = data.viewUrl;
             iframe.classList.remove('hidden');
         } else if (['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'].includes(cleanExt)) {
-            img.src = viewUrl;
+            img.src = data.viewUrl;
             imgContainer.classList.remove('hidden');
+            imgContainer.classList.add('flex');
         } else {
             fallback.classList.remove('hidden');
             fallback.classList.add('flex');
-            document.getElementById('viewerFallbackDownloadBtn').href = downloadUrl;
+            document.getElementById('viewerFallbackDownloadBtn').href = data.downloadUrl;
             document.getElementById('viewerFallbackMsg').innerText = `This document (.${cleanExt.toUpperCase()}) cannot be previewed directly in the browser. You can download and open it in your local application.`;
         }
 
-        if (notes && notes.trim()) {
-            notesText.innerText = notes;
+        if (data.notes && data.notes.trim()) {
+            notesText.innerText = data.notes;
             notesContainer.classList.remove('hidden');
         } else {
             notesContainer.classList.add('hidden');
         }
 
-        document.getElementById('documentViewerModal').classList.remove('hidden');
+        const modal = document.getElementById('documentViewerModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
         document.body.classList.add('overflow-hidden');
-        if (window.lucide) {
-            lucide.createIcons();
-        }
+        if (window.lucide) lucide.createIcons();
     }
 
     function closeDocumentViewer() {
         const modal = document.getElementById('documentViewerModal');
+        if (!modal) return;
         modal.classList.add('hidden');
+        modal.classList.remove('flex');
         document.getElementById('viewerIframe').src = 'about:blank';
         document.body.classList.remove('overflow-hidden');
     }
@@ -276,9 +417,27 @@
         }
     }
 
-    document.addEventListener('keydown', function(event) {
+    document.querySelectorAll('[data-doc-trigger]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+            e.preventDefault();
+            openDocumentViewer({
+                id: el.dataset.docId,
+                title: el.dataset.docTitle,
+                category: el.dataset.docCategory,
+                ext: el.dataset.docExt,
+                size: el.dataset.docSize,
+                date: el.dataset.docDate,
+                viewUrl: el.dataset.docViewUrl,
+                downloadUrl: el.dataset.docDownloadUrl,
+                notes: el.dataset.docNotes,
+            });
+        });
+    });
+
+    document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') {
             closeDocumentViewer();
+            closeUploadModal();
         }
     });
 </script>

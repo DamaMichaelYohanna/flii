@@ -9,6 +9,12 @@ from stories.models import Story
 def landing_page_view(request):
     return render(request, 'accounts/landing.html', {'hide_app_shell': True})
 
+def privacy_policy_view(request):
+    return render(request, 'accounts/privacy.html', {'hide_app_shell': True})
+
+def terms_of_service_view(request):
+    return render(request, 'accounts/terms.html', {'hide_app_shell': True})
+
 def register_view(request):
     if request.user.is_authenticated:
         return redirect('dashboard:index')

@@ -1,0 +1,323 @@
+{% comment %}
+Progress Submit Button Component (adapted from uibrik/progress-submit for Django + Tailwind)
+Usage:
+  {% include "components/progress_submit.html" with label="Sign In to Workspace" loading_label="Signing in..." fill_color="#0b3558" %}
+Optional params:
+  - label: Default button text (default: "Continue")
+  - loading_label: Label shown while submitting (default: "Submitting...")
+  - fill_color: Background color of the filled state (default: "#0b3558")
+  - radius: Border radius in px (default: "12")
+  - extra_class: Extra classes on the button element
+{% endcomment %}
+<button
+    type="submit"
+    data-progress-submit
+    data-label="{{ label|default:'Continue' }}"
+    data-loading-label="{{ loading_label|default:'Submitting...' }}"
+    aria-disabled="true"
+    class="ps-btn relative inline-flex h-12 w-full min-w-0 shrink-0 cursor-pointer items-center justify-center overflow-hidden text-sm font-semibold whitespace-nowrap select-none outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 {{ extra_class|default:'' }}"
+    style="--ps-fill: {{ fill_color|default:'#0b3558' }}; --ps-progress: 0; border-radius: {{ radius|default:'12' }}px;"
+>
+    <!-- Quiet track layer -->
+    <span class="ps-inner flex h-full w-full items-center justify-center gap-2 px-5 pl-11">
+        <span class="ps-label-text whitespace-nowrap">{{ label|default:"Continue" }}</span>
+        <span aria-hidden="true" class="ps-glyph-slot relative grid h-4 w-4 shrink-0 place-items-center">
+            <!-- Arrow (shown when complete & idle) -->
+            <svg class="ps-glyph ps-glyph-arrow h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <path d="M12 2l.324 .005a10 10 0 1 1 -.648 0l.324 -.005zm.613 5.21a1 1 0 0 0 -1.32 1.497l2.291 2.293h-5.584l-.117 .007a1 1 0 0 0 .117 1.993h5.584l-2.291 2.293l-.083 .094a1 1 0 0 0 1.497 1.32l4 -4l.073 -.082l.064 -.089l.062 -.113l.044 -.11l.03 -.112l.017 -.126l.003 -.075l-.007 -.118l-.029 -.148l-.035 -.105l-.054 -.113l-.071 -.111a1.008 1.008 0 0 0 -.097 -.112l-4 -4z"/>
+            </svg>
+            <!-- Spinner (shown while loading) -->
+            <svg class="ps-glyph ps-glyph-spinner h-4 w-4" viewBox="0 0 16 16">
+                <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" />
+                <path d="M8 2a6 6 0 0 1 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <!-- Check (shown when done) -->
+            <svg class="ps-glyph ps-glyph-done h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <path d="M17 3.34a10 10 0 1 1 -14.995 8.984l-.005 -.324l.005 -.324a10 10 0 0 1 14.995 -8.336zm-1.293 5.953a1 1 0 0 0 -1.32 -.083l-.094 .083l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.403 1.403l.083 .094l2 2l.094 .083a1 1 0 0 0 1.226 0l.094 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z"/>
+            </svg>
+        </span>
+    </span>
+
+    <!-- Inverted fill layer clipped at exact progress edge -->
+    <span aria-hidden="true" class="ps-fill-layer absolute inset-0 overflow-hidden">
+        <span class="ps-inner flex h-full w-full items-center justify-center gap-2 px-5 pl-11">
+            <span class="ps-label-text whitespace-nowrap">{{ label|default:"Continue" }}</span>
+            <span class="ps-glyph-slot relative grid h-4 w-4 shrink-0 place-items-center">
+                <svg class="ps-glyph ps-glyph-arrow h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M12 2l.324 .005a10 10 0 1 1 -.648 0l.324 -.005zm.613 5.21a1 1 0 0 0 -1.32 1.497l2.291 2.293h-5.584l-.117 .007a1 1 0 0 0 .117 1.993h5.584l-2.291 2.293l-.083 .094a1 1 0 0 0 1.497 1.32l4 -4l.073 -.082l.064 -.089l.062 -.113l.044 -.11l.03 -.112l.017 -.126l.003 -.075l-.007 -.118l-.029 -.148l-.035 -.105l-.054 -.113l-.071 -.111a1.008 1.008 0 0 0 -.097 -.112l-4 -4z"/>
+                </svg>
+                <svg class="ps-glyph ps-glyph-spinner h-4 w-4" viewBox="0 0 16 16">
+                    <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" />
+                    <path d="M8 2a6 6 0 0 1 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <svg class="ps-glyph ps-glyph-done h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M17 3.34a10 10 0 1 1 -14.995 8.984l-.005 -.324l.005 -.324a10 10 0 0 1 14.995 -8.336zm-1.293 5.953a1 1 0 0 0 -1.32 -.083l-.094 .083l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.403 1.403l.083 .094l2 2l.094 .083a1 1 0 0 0 1.226 0l.094 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z"/>
+                </svg>
+            </span>
+        </span>
+        <!-- One-shot sheen sweep on completion -->
+        <span aria-hidden="true" class="ps-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3"></span>
+    </span>
+</button>
+
+<style id="progress-submit-styles">
+  .ps-btn {
+    background-color: rgba(15, 23, 42, 0.07);
+    color: rgba(15, 23, 42, 0.45);
+  }
+  .ps-btn[aria-disabled="true"] {
+    cursor: default;
+  }
+  .ps-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .ps-fill-layer {
+    background-color: var(--ps-fill, #0b3558);
+    color: #ffffff;
+    clip-path: inset(0 calc((1 - var(--ps-progress, 0)) * 100%) 0 0);
+    transition: clip-path 0.45s cubic-bezier(0.32, 0.72, 0, 1), filter 150ms ease;
+    will-change: clip-path;
+  }
+  .ps-btn.is-ready:hover .ps-fill-layer {
+    filter: brightness(1.12);
+  }
+  .ps-btn.is-ready:active .ps-fill-layer {
+    filter: brightness(1);
+  }
+
+  /* Glyph transitions */
+  .ps-glyph {
+    position: absolute;
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+    transition: opacity 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+                transform 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+                filter 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .ps-btn.is-ready .ps-glyph-arrow {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    transition-delay: 0.27s;
+  }
+  .ps-btn[data-status="loading"] .ps-glyph-arrow {
+    opacity: 0;
+    transform: translateY(-6px);
+    filter: blur(2px);
+    transition-delay: 0s;
+  }
+  .ps-btn[data-status="loading"] .ps-glyph-spinner {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    animation: psSpin 0.8s linear infinite;
+  }
+  .ps-btn[data-status="done"] .ps-glyph-done {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  /* Label blur transition */
+  .ps-label-text {
+    transition: opacity 0.25s cubic-bezier(0.32, 0.72, 0, 1),
+                transform 0.25s cubic-bezier(0.32, 0.72, 0, 1),
+                filter 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .ps-btn.is-label-swapping .ps-label-text {
+    opacity: 0;
+    transform: translateY(-6px);
+    filter: blur(2px);
+  }
+
+  /* Soft sheen on completion */
+  .ps-sheen {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+    transform: translateX(-120%);
+  }
+  .ps-sheen.is-sweeping {
+    animation: psSheen 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.315s 1 forwards;
+  }
+
+  /* Incomplete nudge */
+  .ps-btn.is-nudging {
+    animation: psNudge 0.3s ease-out;
+  }
+
+  @keyframes psSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes psSheen {
+    0% { transform: translateX(-120%); }
+    100% { transform: translateX(340%); }
+  }
+  @keyframes psNudge {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    50% { transform: translateX(3px); }
+    75% { transform: translateX(-2px); }
+    100% { transform: translateX(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ps-fill-layer,
+    .ps-glyph,
+    .ps-label-text {
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+    }
+    .ps-sheen.is-sweeping,
+    .ps-btn.is-nudging {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  if (window.__leapAtlasProgressSubmitInit) return;
+  window.__leapAtlasProgressSubmitInit = true;
+
+  function initProgressSubmits() {
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    document.querySelectorAll('[data-progress-submit]').forEach((btn) => {
+      if (btn.dataset.psBound) return;
+      btn.dataset.psBound = '1';
+
+      const form = btn.closest('form');
+      if (!form) return;
+
+      const sheenEl = btn.querySelector('.ps-sheen');
+      const labelEls = btn.querySelectorAll('.ps-label-text');
+      const loadingLabel = btn.dataset.loadingLabel || 'Submitting...';
+      let wasComplete = false;
+      let status = 'idle';
+
+      function getTrackableFields() {
+        const all = Array.from(
+          form.querySelectorAll('input, textarea, select')
+        ).filter((el) => {
+          if (el.disabled) return false;
+          const type = (el.getAttribute('type') || '').toLowerCase();
+          if (['hidden', 'submit', 'button', 'reset', 'image'].includes(type)) return false;
+          return true;
+        });
+        const required = all.filter((el) => el.required || el.getAttribute('aria-required') === 'true');
+        return required.length > 0 ? required : all;
+      }
+
+      function isFieldComplete(el) {
+        const type = (el.getAttribute('type') || '').toLowerCase();
+        if (type === 'checkbox' || type === 'radio') return el.checked;
+        const val = (el.value || '').trim();
+        if (!val) return false;
+        if (type === 'email' || el.name === 'email' || (el.name === 'username' && val.includes('@'))) {
+          return emailRe.test(val);
+        }
+        return true;
+      }
+
+      function setLabel(text) {
+        btn.classList.add('is-label-swapping');
+        setTimeout(() => {
+          labelEls.forEach((el) => { el.textContent = text; });
+          btn.classList.remove('is-label-swapping');
+        }, 140);
+      }
+
+      function updateProgress() {
+        if (status !== 'idle') return;
+        const fields = getTrackableFields();
+        if (fields.length === 0) {
+          btn.style.setProperty('--ps-progress', '1');
+          btn.classList.add('is-ready');
+          btn.removeAttribute('aria-disabled');
+          return;
+        }
+        const doneCount = fields.filter(isFieldComplete).length;
+        const progress = Math.min(1, Math.max(0, doneCount / fields.length));
+        const complete = progress >= 1 && !btn.disabled;
+
+        btn.style.setProperty('--ps-progress', progress.toFixed(4));
+        btn.classList.toggle('is-ready', complete);
+        if (complete) {
+          btn.removeAttribute('aria-disabled');
+        } else {
+          btn.setAttribute('aria-disabled', 'true');
+        }
+
+        if (complete && !wasComplete && sheenEl) {
+          sheenEl.classList.remove('is-sweeping');
+          void sheenEl.offsetWidth;
+          sheenEl.classList.add('is-sweeping');
+        }
+        wasComplete = complete;
+      }
+
+      function nudgeAndFocusMissing() {
+        btn.classList.remove('is-nudging');
+        void btn.offsetWidth;
+        btn.classList.add('is-nudging');
+
+        const firstMissing = getTrackableFields().find((el) => !isFieldComplete(el));
+        if (firstMissing) {
+          firstMissing.focus({ preventScroll: false });
+        }
+      }
+
+      btn.addEventListener('click', (e) => {
+        if (status !== 'idle') {
+          e.preventDefault();
+          return;
+        }
+        if (!wasComplete) {
+          e.preventDefault();
+          nudgeAndFocusMissing();
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        if (status !== 'idle') {
+          e.preventDefault();
+          return;
+        }
+        updateProgress();
+        if (!wasComplete) {
+          e.preventDefault();
+          nudgeAndFocusMissing();
+          return;
+        }
+        status = 'loading';
+        btn.dataset.status = 'loading';
+        btn.setAttribute('aria-busy', 'true');
+        btn.classList.remove('is-ready');
+        setLabel(loadingLabel);
+      });
+
+      form.addEventListener('input', updateProgress);
+      form.addEventListener('change', updateProgress);
+
+      // Initial check + delayed check for browser password-manager autofill
+      updateProgress();
+      setTimeout(updateProgress, 300);
+      setTimeout(updateProgress, 900);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProgressSubmits);
+  } else {
+    initProgressSubmits();
+  }
+})();
+</script>
+

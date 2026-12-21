@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}LeapAtlas | Your next scholarship, clearly mapped{% endblock %}
 {% block meta_description %}Find fully funded scholarships that fit your story, build stronger applications, and stay organised from first search to final submission.{% endblock %}
@@ -8,26 +9,1168 @@
 {% block twitter_description %}Find fully funded scholarships that fit your story, build stronger applications, and stay organised from first search to final submission.{% endblock %}
 
 {% block extra_head %}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#102a43;--navy:#0b3558;--blue:#1261a0;--sky:#eaf5fa;--mist:#f6f8f7;--line:#dce7e9;--orange:#ef7d37} .sf{font-family:Manrope,sans-serif;color:var(--ink)}.serif{font-family:'Playfair Display',serif}.mono{font-family:'DM Mono',monospace}.grid-bg{background-image:linear-gradient(rgba(16,42,67,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(16,42,67,.045) 1px,transparent 1px);background-size:42px 42px}.dots{background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:15px 15px}.card{border:1px solid var(--line);box-shadow:0 18px 50px rgba(15,47,71,.08)}.lift{transition:transform .2s,box-shadow .2s}.lift:hover{transform:translateY(-5px);box-shadow:0 22px 55px rgba(15,47,71,.14)}
+  .skyline-root {
+    font-family: 'Google Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #f9f8f8;
+    color: #171617;
+  }
+  .skyline-root h1,
+  .skyline-root h2 {
+    font-family: 'Clash Display', 'Google Sans', ui-sans-serif, sans-serif;
+    font-weight: 600;
+  }
+  .skyline-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  .skyline-mono {
+    font-family: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  /* Atmospheric Sky Backdrop */
+  .skyline-sky {
+    background: linear-gradient(180deg, #98bce1 0%, #a8c6e4 28%, #bdd3e6 54%, #d8dce0 78%, #e9e2da 100%);
+  }
+
+  /* Sticky Morphing Pill Header */
+  .skyline-header {
+    transition: max-width 360ms cubic-bezier(0.16, 1, 0.3, 1),
+                padding 360ms cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 300ms ease,
+                border-color 300ms ease,
+                box-shadow 300ms ease;
+  }
+  .skyline-header.is-scrolled {
+    max-width: 960px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98),
+                0 12px 36px -10px rgba(15, 23, 42, 0.14),
+                0 0 0 1px rgba(0, 0, 0, 0.04);
+    padding: 0.45rem 0.75rem 0.45rem 1.25rem;
+  }
+  .skyline-header img {
+    mix-blend-mode: multiply;
+  }
+
+  /* Machined Primary Pill Button */
+  .skyline-primary-btn {
+    background: linear-gradient(180deg, #312d2f 0%, #1d1a1b 52%, #110f10 100%);
+    color: #ffffff;
+    border: 1px solid rgba(58, 54, 56, 0.72);
+    box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+                inset 0 -1px 1px rgba(0, 0, 0, 0.45),
+                0 12px 28px -8px rgba(18, 16, 17, 0.52),
+                0 2px 6px rgba(18, 16, 17, 0.2);
+  }
+  .skyline-primary-btn:hover {
+    background: linear-gradient(180deg, #3a3538 0%, #242022 52%, #161314 100%);
+  }
+
+  /* Frosted Glass Secondary Pill Button */
+  .skyline-secondary-btn {
+    background: rgba(255, 255, 255, 0.62);
+    color: #181617;
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                0 8px 24px -10px rgba(15, 23, 42, 0.14),
+                0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .skyline-secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.88);
+  }
+
+  /* Frosted Dashboard Bezel */
+  .skyline-bezel {
+    background: rgba(255, 255, 255, 0.56);
+    border-color: rgba(255, 255, 255, 0.88);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                0 -8px 36px -18px rgba(15, 23, 42, 0.16),
+                0 0 0 1px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Word Blur-In Entrance */
+  @keyframes skylineBlurIn {
+    0% {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+  .skyline-word {
+    display: inline-block;
+    opacity: 0;
+    animation: skylineBlurIn 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform, opacity, filter;
+  }
+
+  @keyframes skylineCloudLeft {
+    0% { opacity: 0; transform: translateX(-38px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes skylineCloudRight {
+    0% { opacity: 0; transform: translateX(38px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+  .cloud-enter-left {
+    animation: skylineCloudLeft 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .cloud-enter-right {
+    animation: skylineCloudRight 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Infinite Marquee */
+  @keyframes skylineMarquee {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
+  .skyline-marquee-track {
+    animation: skylineMarquee 30s linear infinite;
+  }
+  .skyline-marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  /* Subtle card lift for lower sections */
+  .skyline-card {
+    background: #ffffff;
+    border: 1px solid rgba(228, 228, 231, 0.85);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease, border-color 200ms ease;
+  }
+  .skyline-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 212, 216, 0.95);
+    box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.12);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skyline-word,
+    .cloud-enter-left,
+    .cloud-enter-right {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+    .skyline-marquee-track {
+      animation: none !important;
+    }
+  }
 </style>
 {% endblock %}
 
 {% block public_content %}
-<div class="sf min-h-screen overflow-x-hidden">
-  <div class="bg-[#0b3558] text-white text-[11px] sm:text-xs"><div class="max-w-7xl mx-auto px-5 py-2.5 flex justify-between"><p class="font-semibold flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#a7e0cf]"></span>2026–27 scholarship cycles are now open</p><a href="#opportunities" class="hidden sm:block text-blue-100 hover:text-white">Explore live opportunities →</a></div></div>
-  {% include "components/public_header.html" %}
+<div id="top" class="skyline-root min-h-screen w-full overflow-x-clip antialiased">
+
+  <!-- Sticky Morphing Navigation Bar (Zero-Height Wrapper -> Zero Top Gap) -->
+  <div class="sticky top-0 z-40 h-0 w-full overflow-visible">
+    <div class="w-full px-4 pt-3 sm:px-6 sm:pt-4">
+      <header id="skylineHeader"
+        class="skyline-header mx-auto flex max-w-[1160px] items-center justify-between gap-4 rounded-full border border-transparent bg-transparent px-2 py-2.5">
+        <!-- Brand Logo -->
+        <div class="flex shrink-0 items-center">
+          {% include "components/logo.html" with size="sm" %}
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary navigation" class="hidden items-center gap-1 lg:flex">
+          <a href="{% url 'opportunities:list' %}"
+            class="whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#242326]/85 transition-colors hover:bg-white/60 hover:text-[#111011]">
+            Scholarships
+          </a>
+          <a href="{% url 'opportunities_hub:list' %}"
+            class="whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#242326]/85 transition-colors hover:bg-white/60 hover:text-[#111011]">
+            Opportunities
+          </a>
+          <a href="{% url 'guides:list' %}"
+            class="whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#242326]/85 transition-colors hover:bg-white/60 hover:text-[#111011]">
+            Guides
+          </a>
+          <a href="#how-it-works"
+            class="whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#242326]/85 transition-colors hover:bg-white/60 hover:text-[#111011]">
+            How it works
+          </a>
+          <a href="#faq"
+            class="whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#242326]/85 transition-colors hover:bg-white/60 hover:text-[#111011]">
+            FAQs
+          </a>
+        </nav>
+
+        <!-- Right CTA & Mobile Menu Toggle -->
+        <div class="flex shrink-0 items-center gap-2">
+          {% if user.is_authenticated %}
+            {% if user.is_staff %}
+            <a href="{% url 'platform_admin:dashboard' %}"
+              class="hidden whitespace-nowrap rounded-full border border-emerald-200/90 bg-emerald-50/90 px-3.5 py-2 text-[12.5px] font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 lg:inline-flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="h-3.5 w-3.5"></i>
+              <span>Admin</span>
+            </a>
+            {% endif %}
+            <a href="{% url 'dashboard:index' %}"
+              class="skyline-primary-btn group relative hidden whitespace-nowrap overflow-hidden rounded-full px-5 py-2 text-[13.5px] font-medium transition-transform duration-200 hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.985] lg:inline-flex items-center gap-1.5">
+              <span aria-hidden="true"
+                class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[340%]"></span>
+              <span class="relative z-10">Dashboard</span>
+              <i data-lucide="arrow-right" class="relative z-10 h-3.5 w-3.5"></i>
+            </a>
+          {% else %}
+            <a href="{% url 'accounts:login' %}"
+              class="hidden whitespace-nowrap rounded-full px-3.5 py-2 text-[13.5px] font-medium text-[#242326]/85 transition-colors hover:bg-white/50 hover:text-[#111011] lg:inline-flex">
+              Sign in
+            </a>
+            <a href="{% url 'accounts:register' %}"
+              class="skyline-primary-btn group relative hidden whitespace-nowrap overflow-hidden rounded-full px-5 py-2 text-[13.5px] font-medium transition-transform duration-200 hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.985] lg:inline-flex items-center gap-1.5">
+              <span aria-hidden="true"
+                class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[340%]"></span>
+              <span class="relative z-10">Start for free</span>
+            </a>
+          {% endif %}
+
+          <button type="button" id="skylineMobileToggle" aria-label="Open menu" aria-expanded="false"
+            class="skyline-secondary-btn inline-flex h-9 w-9 items-center justify-center rounded-full lg:hidden">
+            <i data-lucide="menu" id="skylineMenuIconOpen" class="h-4 w-4"></i>
+            <i data-lucide="x" id="skylineMenuIconClose" class="hidden h-4 w-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="skylineMobileDrawer"
+        class="mx-auto mt-2 hidden max-w-[780px] rounded-2xl border border-zinc-200/90 bg-white/95 p-3 shadow-lg backdrop-blur-md lg:hidden">
+        <div class="flex flex-col gap-1">
+          <a href="{% url 'opportunities:list' %}" class="rounded-xl px-3.5 py-2 text-[14px] font-medium text-[#242326] hover:bg-zinc-100">Scholarships</a>
+          <a href="{% url 'opportunities_hub:list' %}" class="rounded-xl px-3.5 py-2 text-[14px] font-medium text-[#242326] hover:bg-zinc-100">Opportunities</a>
+          <a href="{% url 'guides:list' %}" class="rounded-xl px-3.5 py-2 text-[14px] font-medium text-[#242326] hover:bg-zinc-100">Resources &amp; Guides</a>
+          <a href="#how-it-works" class="skyline-mobile-link rounded-xl px-3.5 py-2 text-[14px] font-medium text-[#242326] hover:bg-zinc-100">How it works</a>
+          <a href="#faq" class="skyline-mobile-link rounded-xl px-3.5 py-2 text-[14px] font-medium text-[#242326] hover:bg-zinc-100">FAQs</a>
+          <div class="mt-2 flex flex-col gap-2 border-t border-zinc-200/80 pt-2.5">
+            {% if user.is_authenticated %}
+              {% if user.is_staff %}
+              <a href="{% url 'platform_admin:dashboard' %}" class="w-full rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-center text-[13.5px] font-semibold text-emerald-800">Admin Portal</a>
+              {% endif %}
+              <a href="{% url 'dashboard:index' %}" class="skyline-primary-btn w-full rounded-full px-4 py-2.5 text-center text-[14px] font-medium">Go to Dashboard</a>
+            {% else %}
+              <a href="{% url 'accounts:login' %}" class="w-full rounded-full border border-zinc-200 bg-zinc-50 px-4 py-2 text-center text-[14px] font-medium text-[#171617]">Sign in</a>
+              <a href="{% url 'accounts:register' %}" class="skyline-primary-btn w-full rounded-full px-4 py-2.5 text-center text-[14px] font-medium">Start for free</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <main>
-    <section class="relative bg-[#eaf5fa] grid-bg"><div class="absolute inset-y-0 right-0 hidden lg:block w-[42%] bg-[#0b3558] dots"></div><div class="max-w-7xl mx-auto px-5 pt-16 pb-14 lg:pt-24 lg:pb-20 relative"><div class="grid lg:grid-cols-12 gap-12 items-center"><div class="lg:col-span-7"><p class="mono text-[11px] font-medium uppercase tracking-[.18em] text-[#1261a0] mb-5">A smarter path to postgraduate funding</p><h1 class="serif text-[43px] sm:text-6xl lg:text-[68px] leading-[1.04] tracking-tight max-w-3xl">Make your next <em class="text-[#1261a0] not-italic">big move</em> with confidence.</h1><p class="mt-7 max-w-xl text-base sm:text-lg leading-8 text-slate-600">Find fully funded scholarships that fit your story, build stronger applications, and stay organised from first search to final submission.</p><div class="mt-8 flex flex-col sm:flex-row gap-3">{% if user.is_authenticated %}<a href="{% url 'dashboard:index' %}" class="inline-flex justify-center items-center gap-2 bg-[#ef7d37] hover:bg-[#df6d2b] text-white font-extrabold rounded-full px-7 py-4 shadow-sm hover:shadow transition-all">Go to your workspace <i data-lucide="arrow-right" class="w-4 h-4"></i></a>{% else %}<a href="{% url 'accounts:register' %}" class="inline-flex justify-center items-center gap-2 bg-[#ef7d37] hover:bg-[#df6d2b] text-white font-extrabold rounded-full px-7 py-4 shadow-sm hover:shadow transition-all">Build your scholarship profile <i data-lucide="arrow-right" class="w-4 h-4"></i></a>{% endif %}<a href="{% url 'opportunities:list' %}" class="inline-flex justify-center items-center gap-2 bg-white border border-[#cbdde4] font-bold rounded-full px-7 py-4 text-slate-700 hover:bg-slate-50 transition-colors">Browse Directory <i data-lucide="compass" class="w-4 h-4 text-[#0b3558]"></i></a></div><div class="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-xs text-slate-600 font-semibold"><span class="flex items-center gap-2"><i data-lucide="circle-check" class="w-4 h-4 text-[#138a72]"></i>Free to get started</span><span class="flex items-center gap-2"><i data-lucide="circle-check" class="w-4 h-4 text-[#138a72]"></i>Built for global applicants</span><span class="flex items-center gap-2"><i data-lucide="circle-check" class="w-4 h-4 text-[#138a72]"></i>Human-controlled AI</span></div></div><div class="lg:col-span-5 relative lg:pl-5"><div class="relative bg-white rounded-2xl p-5 sm:p-6 card max-w-md mx-auto lg:ml-auto"><div class="flex items-center justify-between pb-5 border-b"><div><p class="mono text-[10px] uppercase tracking-wider text-[#1261a0]">Your application space</p><h2 class="font-extrabold mt-1">Ready for your next step</h2></div><span class="w-9 h-9 rounded-full bg-[#eaf5fa] grid place-items-center"><i data-lucide="sparkles" class="w-4 h-4 text-[#ef7d37]"></i></span></div><div class="mt-5 bg-[#f6f8f7] border rounded-xl p-4"><div class="flex justify-between gap-3"><div><p class="font-bold text-sm">Erasmus Mundus</p><p class="text-xs text-slate-500 mt-1">Joint Master · Europe</p></div><span class="bg-[#dff4ed] text-[#08715d] text-[10px] px-2 py-1 rounded-full font-extrabold">94% match</span></div><div class="mt-4 h-1.5 bg-slate-200 rounded-full"><div class="w-[94%] h-full bg-[#138a72] rounded-full"></div></div></div><div class="mt-3 space-y-2.5 text-xs"><div class="flex justify-between rounded-lg border border-[#dff0ea] bg-[#f4fbf8] px-3 py-2.5"><span class="flex gap-2 items-center font-semibold"><i data-lucide="check" class="w-3.5 h-3.5 text-[#138a72]"></i>Profile verified</span><span class="text-[#138a72]">Complete</span></div><div class="flex justify-between rounded-lg border border-amber-100 bg-amber-50 px-3 py-2.5"><span class="flex gap-2 items-center font-semibold"><i data-lucide="file-pen-line" class="w-3.5 h-3.5 text-[#d97706]"></i>Motivation letter</span><span class="text-amber-700">In progress</span></div></div>{% if user.is_authenticated %}<a href="{% url 'dashboard:index' %}" class="mt-5 flex justify-between items-center bg-[#0b3558] hover:bg-[#1261a0] text-white rounded-xl px-4 py-3 text-xs font-bold transition-colors">Open application workspace <i data-lucide="arrow-right" class="w-4 h-4"></i></a>{% else %}<a href="{% url 'accounts:register' %}" class="mt-5 flex justify-between items-center bg-[#0b3558] hover:bg-[#1261a0] text-white rounded-xl px-4 py-3 text-xs font-bold transition-colors">Open application workspace <i data-lucide="arrow-right" class="w-4 h-4"></i></a>{% endif %}</div><div class="hidden lg:block absolute -bottom-7 -left-4 bg-[#ef7d37] text-white rounded-xl p-4 shadow-xl"><p class="serif text-2xl leading-none">€45k+</p><p class="mt-1 text-[10px] font-bold uppercase">funding value</p></div></div></div></div></section>
-    <section class="border-y border-slate-100 bg-white"><div class="max-w-7xl mx-auto px-5 py-7 grid grid-cols-2 md:grid-cols-4 gap-6"><div><p class="serif text-3xl text-[#0b3558]">120+</p><p class="text-xs text-slate-500 mt-1">eligible countries</p></div><div><p class="serif text-3xl text-[#0b3558]">100%</p><p class="text-xs text-slate-500 mt-1">funding-first focus</p></div><div><p class="serif text-3xl text-[#0b3558]">1</p><p class="text-xs text-slate-500 mt-1">connected workspace</p></div><div><p class="serif text-3xl text-[#0b3558]">0</p><p class="text-xs text-slate-500 mt-1">cost to create a profile</p></div></div></section>
-    <section id="how-it-works" class="max-w-7xl mx-auto px-5 py-20 lg:py-28"><div class="max-w-2xl"><p class="mono text-[11px] uppercase tracking-[.18em] text-[#ef7d37]">The LeapAtlas method</p><h2 class="serif text-4xl sm:text-5xl mt-3 leading-tight">A considered process for an important decision.</h2><p class="mt-5 text-slate-600 leading-7">No more scattered tabs, missed deadlines, or generic drafts. Everything starts with the details that make your application yours.</p></div><div class="grid md:grid-cols-3 mt-12 border-t border-[#dce7e9]"><article class="pt-7 pr-7 md:border-r"><span class="mono text-[#ef7d37] text-sm">01</span><div class="mt-5 w-10 h-10 rounded-xl bg-[#eaf5fa] grid place-items-center"><i data-lucide="scan-search" class="w-5 h-5 text-[#1261a0]"></i></div><h3 class="font-extrabold text-xl mt-5">Discover your fit</h3><p class="text-sm leading-6 text-slate-600 mt-3">See credible funding opportunities, clearly explained and matched to your goals.</p></article><article class="pt-7 pr-7 md:px-7 md:border-r"><span class="mono text-[#ef7d37] text-sm">02</span><div class="mt-5 w-10 h-10 rounded-xl bg-[#eaf5fa] grid place-items-center"><i data-lucide="folder-check" class="w-5 h-5 text-[#1261a0]"></i></div><h3 class="font-extrabold text-xl mt-5">Build your evidence</h3><p class="text-sm leading-6 text-slate-600 mt-3">Keep documents, achievements, and powerful stories in one private vault.</p></article><article class="pt-7 md:pl-7"><span class="mono text-[#ef7d37] text-sm">03</span><div class="mt-5 w-10 h-10 rounded-xl bg-[#eaf5fa] grid place-items-center"><i data-lucide="send" class="w-5 h-5 text-[#1261a0]"></i></div><h3 class="font-extrabold text-xl mt-5">Apply with clarity</h3><p class="text-sm leading-6 text-slate-600 mt-3">Turn your verified profile into thoughtful, tailored application materials.</p></article></div></section>
-    <section id="opportunities" class="bg-[#f6f8f7] py-20 lg:py-24 border-y"><div class="max-w-7xl mx-auto px-5"><div class="flex flex-col md:flex-row gap-5 justify-between md:items-end"><div><p class="mono text-[11px] uppercase tracking-[.18em] text-[#ef7d37]">Live opportunity board</p><h2 class="serif text-4xl sm:text-5xl mt-3">Funding worth pursuing.</h2></div><a href="{% url 'opportunities:list' %}" class="text-sm font-extrabold text-[#1261a0] hover:underline flex items-center gap-1">Explore full scholarships directory <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div><div class="grid md:grid-cols-3 gap-5 mt-10"><article class="card lift bg-white rounded-2xl p-6"><span class="rounded-full bg-[#eaf5fa] text-[#1261a0] px-3 py-1 text-[10px] font-extrabold uppercase">Fully funded</span><h3 class="font-extrabold text-lg mt-7">Erasmus Mundus Joint Masters</h3><p class="text-sm text-slate-500 mt-2">Europe · Master’s degree</p><div class="border-t mt-6 pt-4 flex justify-between text-xs"><span class="text-slate-500">Tuition + stipend</span><span class="font-bold">Multiple intakes</span></div></article><article class="card lift bg-white rounded-2xl p-6"><span class="rounded-full bg-[#dff4ed] text-[#08715d] px-3 py-1 text-[10px] font-extrabold uppercase">Scholarship</span><h3 class="font-extrabold text-lg mt-7">DAAD EPOS Programme</h3><p class="text-sm text-slate-500 mt-2">Germany · Development-related studies</p><div class="border-t mt-6 pt-4 flex justify-between text-xs"><span class="text-slate-500">Stipend + insurance</span><span class="font-bold">Annual cycle</span></div></article><article class="card lift bg-white rounded-2xl p-6"><span class="rounded-full bg-[#fff0e7] text-[#bd5720] px-3 py-1 text-[10px] font-extrabold uppercase">Fellowship</span><h3 class="font-extrabold text-lg mt-7">Commonwealth Master’s Scholarships</h3><p class="text-sm text-slate-500 mt-2">United Kingdom · Master’s degree</p><div class="border-t mt-6 pt-4 flex justify-between text-xs"><span class="text-slate-500">Full award</span><span class="font-bold">Annual cycle</span></div></article></div></div></section>
-    <section id="why" class="max-w-7xl mx-auto px-5 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center"><div class="rounded-2xl bg-[#0b3558] p-8 sm:p-10 text-white dots"><p class="mono text-[11px] uppercase tracking-[.18em] text-blue-200">Designed to be dependable</p><blockquote class="serif text-3xl sm:text-4xl leading-snug mt-5">“Your strongest application starts with a truthful account of what you have already done.”</blockquote><div class="mt-10 pt-5 border-t border-white/20 flex gap-3"><span class="w-9 h-9 rounded-full bg-white/15 grid place-items-center"><i data-lucide="shield-check" class="w-4 h-4"></i></span><p class="text-xs text-blue-100">LeapAtlas keeps the applicant in control at every step.</p></div></div><div><p class="mono text-[11px] uppercase tracking-[.18em] text-[#ef7d37]">Your story stays yours</p><h2 class="serif text-4xl sm:text-5xl mt-3 leading-tight">Guidance that respects the work you’ve done.</h2><div class="mt-8 space-y-5"><div class="flex gap-4"><i data-lucide="shield-check" class="w-5 h-5 text-[#138a72] shrink-0"></i><div><h3 class="font-extrabold">Grounded AI assistance</h3><p class="text-sm text-slate-600 mt-1">Draft from your actual profile, documents, and experiences—not invented details.</p></div></div><div class="flex gap-4"><i data-lucide="calendar-clock" class="w-5 h-5 text-[#138a72] shrink-0"></i><div><h3 class="font-extrabold">A clearer application calendar</h3><p class="text-sm text-slate-600 mt-1">Know what is due next and what each opportunity asks from you.</p></div></div><div class="flex gap-4"><i data-lucide="lock-keyhole" class="w-5 h-5 text-[#138a72] shrink-0"></i><div><h3 class="font-extrabold">One secure home for your work</h3><p class="text-sm text-slate-600 mt-1">Organise your evidence once, then reuse it carefully across applications.</p></div></div></div></div></section>
-    <section id="faq" class="bg-[#eaf5fa] py-20 border-t"><div class="max-w-3xl mx-auto px-5"><p class="mono text-[11px] uppercase tracking-[.18em] text-[#ef7d37]">Questions, answered</p><h2 class="serif text-4xl mt-3">Before you begin.</h2><div class="mt-8 divide-y border-y"><details class="group py-5" open><summary class="font-extrabold cursor-pointer flex justify-between list-none">Is LeapAtlas free to use?<i data-lucide="plus" class="w-4 h-4 group-open:rotate-45"></i></summary><p class="text-sm text-slate-600 leading-6 pt-3">Yes. You can create your profile and begin organising your scholarship search for free.</p></details><details class="group py-5"><summary class="font-extrabold cursor-pointer flex justify-between list-none">Who is LeapAtlas for?<i data-lucide="plus" class="w-4 h-4 group-open:rotate-45"></i></summary><p class="text-sm text-slate-600 leading-6 pt-3">It is made for ambitious postgraduate applicants seeking funded opportunities around the world.</p></details><details class="group py-5"><summary class="font-extrabold cursor-pointer flex justify-between list-none">Does LeapAtlas submit applications for me?<i data-lucide="plus" class="w-4 h-4 group-open:rotate-45"></i></summary><p class="text-sm text-slate-600 leading-6 pt-3">No. You stay in control, review every draft, and submit directly to each provider.</p></details></div></div></section>
-    <section class="bg-[#0b3558] dots text-white"><div class="max-w-7xl mx-auto px-5 py-16 sm:py-20 flex flex-col md:flex-row gap-8 justify-between md:items-center"><div><p class="mono text-[11px] uppercase tracking-[.18em] text-blue-200">Your next chapter starts here</p><h2 class="serif text-4xl sm:text-5xl mt-3">Find the funding that fits your future.</h2></div>{% if user.is_authenticated %}<a href="{% url 'dashboard:index' %}" class="shrink-0 inline-flex items-center justify-center gap-2 bg-[#ef7d37] hover:bg-[#df6d2b] rounded-full px-7 py-4 font-extrabold shadow-md hover:shadow transition-all">Go to your workspace <i data-lucide="arrow-right" class="w-4 h-4"></i></a>{% else %}<a href="{% url 'accounts:register' %}" class="shrink-0 inline-flex items-center justify-center gap-2 bg-[#ef7d37] hover:bg-[#df6d2b] rounded-full px-7 py-4 font-extrabold shadow-md hover:shadow transition-all">Create your free profile <i data-lucide="arrow-right" class="w-4 h-4"></i></a>{% endif %}</div></section>
+    <!-- =================================================================== -->
+    <!-- HERO SECTION: Atmospheric Sky, Clouds, Copy & 3D Workspace Preview  -->
+    <!-- =================================================================== -->
+    <section aria-label="LeapAtlas Hero" class="skyline-sky relative w-full overflow-hidden pt-[76px]">
+      <!-- Layer 1: Soft Sky Photo Texture -->
+      <img
+        src="https://cdn.21st.dev/assets/mirror/59/59fd4f635cf48b4a9f4997f5ec73cf14f851954e44f2cdfd673818c98288c9ae.jpg"
+        alt=""
+        aria-hidden="true"
+        style="mask-image: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.65) 65%, rgba(0,0,0,0) 100%); -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.65) 65%, rgba(0,0,0,0) 100%);"
+        class="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center opacity-40 mix-blend-screen"
+      >
+
+      <!-- Layer 2: Far Volumetric Cloud Plane -->
+      <div id="skylineCloudFar" aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-10 z-[1] mx-auto max-w-[1680px]">
+        <div class="cloud-enter-left absolute -left-36 top-4 h-[260px] w-[480px] opacity-80 sm:-left-20 sm:h-[310px] sm:w-[560px]">
+          <svg viewBox="0 0 560 320" fill="none" class="h-full w-full select-none">
+            <defs><filter id="cloudBlurFarL" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22" /></filter></defs>
+            <g filter="url(#cloudBlurFarL)" class="fill-[#c9daec]/65"><ellipse cx="165" cy="236" rx="185" ry="42" /><ellipse cx="320" cy="244" rx="165" ry="34" /></g>
+            <g filter="url(#cloudBlurFarL)" class="fill-white/70"><ellipse cx="85" cy="182" rx="125" ry="58" /><ellipse cx="190" cy="158" rx="140" ry="64" /><ellipse cx="305" cy="186" rx="130" ry="52" /><ellipse cx="410" cy="214" rx="115" ry="40" /><ellipse cx="230" cy="212" rx="235" ry="46" /></g>
+            <g filter="url(#cloudBlurFarL)" class="fill-white/85"><ellipse cx="178" cy="134" rx="92" ry="38" /><ellipse cx="282" cy="162" rx="84" ry="32" /><ellipse cx="90" cy="158" rx="78" ry="32" /></g>
+          </svg>
+        </div>
+        <div class="cloud-enter-right absolute -right-36 top-0 h-[270px] w-[500px] opacity-80 sm:-right-20 sm:h-[320px] sm:w-[580px]">
+          <svg viewBox="0 0 560 320" fill="none" class="h-full w-full -scale-x-100 select-none">
+            <defs><filter id="cloudBlurFarR" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22" /></filter></defs>
+            <g filter="url(#cloudBlurFarR)" class="fill-[#c9daec]/65"><ellipse cx="165" cy="236" rx="185" ry="42" /><ellipse cx="320" cy="244" rx="165" ry="34" /></g>
+            <g filter="url(#cloudBlurFarR)" class="fill-white/70"><ellipse cx="85" cy="182" rx="125" ry="58" /><ellipse cx="190" cy="158" rx="140" ry="64" /><ellipse cx="305" cy="186" rx="130" ry="52" /><ellipse cx="410" cy="214" rx="115" ry="40" /><ellipse cx="230" cy="212" rx="235" ry="46" /></g>
+            <g filter="url(#cloudBlurFarR)" class="fill-white/85"><ellipse cx="178" cy="134" rx="92" ry="38" /><ellipse cx="282" cy="162" rx="84" ry="32" /><ellipse cx="90" cy="158" rx="78" ry="32" /></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Layer 3: Near Sunlit White Cumulus Cloud Plane -->
+      <div id="skylineCloudNear" aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-36 z-[2] mx-auto max-w-[1680px]">
+        <div class="cloud-enter-left absolute -left-44 top-10 h-[280px] w-[520px] sm:-left-28 sm:h-[340px] sm:w-[620px]">
+          <svg viewBox="0 0 560 320" fill="none" class="h-full w-full select-none">
+            <defs><filter id="cloudBlurNearL" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22" /></filter></defs>
+            <g filter="url(#cloudBlurNearL)" class="fill-[#bfd4ea]/60"><ellipse cx="165" cy="236" rx="185" ry="42" /><ellipse cx="320" cy="244" rx="165" ry="34" /></g>
+            <g filter="url(#cloudBlurNearL)" class="fill-white/92"><ellipse cx="85" cy="182" rx="125" ry="58" /><ellipse cx="190" cy="158" rx="140" ry="64" /><ellipse cx="305" cy="186" rx="130" ry="52" /><ellipse cx="410" cy="214" rx="115" ry="40" /><ellipse cx="230" cy="212" rx="235" ry="46" /></g>
+            <g filter="url(#cloudBlurNearL)" class="fill-white"><ellipse cx="178" cy="134" rx="92" ry="38" /><ellipse cx="282" cy="162" rx="84" ry="32" /><ellipse cx="90" cy="158" rx="78" ry="32" /></g>
+          </svg>
+        </div>
+        <div class="cloud-enter-right absolute -right-44 top-6 h-[290px] w-[540px] sm:-right-28 sm:h-[350px] sm:w-[640px]">
+          <svg viewBox="0 0 560 320" fill="none" class="h-full w-full -scale-x-100 select-none">
+            <defs><filter id="cloudBlurNearR" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22" /></filter></defs>
+            <g filter="url(#cloudBlurNearR)" class="fill-[#bfd4ea]/60"><ellipse cx="165" cy="236" rx="185" ry="42" /><ellipse cx="320" cy="244" rx="165" ry="34" /></g>
+            <g filter="url(#cloudBlurNearR)" class="fill-white/92"><ellipse cx="85" cy="182" rx="125" ry="58" /><ellipse cx="190" cy="158" rx="140" ry="64" /><ellipse cx="305" cy="186" rx="130" ry="52" /><ellipse cx="410" cy="214" rx="115" ry="40" /><ellipse cx="230" cy="212" rx="235" ry="46" /></g>
+            <g filter="url(#cloudBlurNearR)" class="fill-white"><ellipse cx="178" cy="134" rx="92" ry="38" /><ellipse cx="282" cy="162" rx="84" ry="32" /><ellipse cx="90" cy="158" rx="78" ry="32" /></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Layer 4: Ultra-Subtle Optical Grain -->
+      <svg aria-hidden="true" class="pointer-events-none absolute inset-0 z-[3] h-full w-full opacity-[0.024]">
+        <filter id="skylineGrain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#skylineGrain)" />
+      </svg>
+
+      <!-- Hero Center Copy & Machined Pill CTAs -->
+      <div class="relative z-10 mx-auto max-w-[1160px] px-4 pb-0 pt-10 text-center sm:px-6 sm:pt-16 md:pt-20">
+        <!-- Live Cycle Pill -->
+        <a href="#opportunities"
+          class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/55 px-3.5 py-1.5 text-[12px] font-medium text-[#1b2430] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md transition-colors hover:bg-white/80">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+          <span>2026–27 scholarship cycles are now open</span>
+          <i data-lucide="arrow-right" class="h-3 w-3 opacity-70"></i>
+        </a>
+
+        <!-- Headline -->
+        <h1 class="mx-auto max-w-[820px] text-balance text-[40px] font-bold leading-[1.03] tracking-[-0.04em] text-[#141314] sm:text-[58px] lg:text-[70px]">
+          <span class="block">
+            <span class="skyline-word" style="animation-delay: 0.08s">Make</span>
+            <span class="skyline-word" style="animation-delay: 0.14s">your</span>
+            <span class="skyline-word" style="animation-delay: 0.20s">next</span>
+            <span class="skyline-word" style="animation-delay: 0.26s">big</span>
+            <span class="skyline-word" style="animation-delay: 0.32s">move</span>
+          </span>
+          <span class="block">
+            <span class="skyline-word" style="animation-delay: 0.38s">with</span>
+            <span class="skyline-word" style="animation-delay: 0.44s">confidence.</span>
+          </span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="mx-auto mt-5 max-w-[560px] text-pretty text-[15.5px] font-normal leading-[1.6] tracking-[-0.01em] text-[#353940] sm:text-[17px]">
+          Find fully funded scholarships that fit your story, build stronger applications, and stay organised from first search to final submission.
+        </p>
+
+        <!-- Primary & Secondary Pill CTAs -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          {% if user.is_authenticated %}
+          <a href="{% url 'dashboard:index' %}"
+            class="skyline-primary-btn group relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full px-7 py-3.5 text-[14.5px] font-medium transition-transform duration-200 hover:-translate-y-[1.5px] active:translate-y-0 active:scale-[0.985]">
+            <span aria-hidden="true"
+              class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[340%]"></span>
+            <span class="relative z-10">Go to your workspace</span>
+            <i data-lucide="arrow-right" class="relative z-10 h-4 w-4"></i>
+          </a>
+          {% else %}
+          <a href="{% url 'accounts:register' %}"
+            class="skyline-primary-btn group relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full px-7 py-3.5 text-[14.5px] font-medium transition-transform duration-200 hover:-translate-y-[1.5px] active:translate-y-0 active:scale-[0.985]">
+            <span aria-hidden="true"
+              class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[340%]"></span>
+            <span class="relative z-10">Build your scholarship profile</span>
+            <i data-lucide="arrow-right" class="relative z-10 h-4 w-4"></i>
+          </a>
+          {% endif %}
+
+          <a href="{% url 'opportunities:list' %}"
+            class="skyline-secondary-btn inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-7 py-3.5 text-[14.5px] font-medium backdrop-blur-xl transition-transform duration-200 hover:-translate-y-[1.5px] active:translate-y-0 active:scale-[0.985]">
+            <i data-lucide="compass" class="h-4 w-4 text-[#181617]/75"></i>
+            <span>Browse Directory</span>
+          </a>
+        </div>
+
+        <!-- Subtle Trust Row -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12.5px] font-medium text-[#353940]/85">
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="h-3.5 w-3.5 text-emerald-700"></i>Free to get started</span>
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="h-3.5 w-3.5 text-emerald-700"></i>Built for global applicants</span>
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="h-3.5 w-3.5 text-emerald-700"></i>Human-controlled AI</span>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- Scroll-Scrubbed 3D Perspective Interactive Workspace Preview     -->
+        <!-- =============================================================== -->
+        <div id="skylineDashboardWrap" style="perspective: 1200px;" class="mx-auto mt-12 -mb-[2px] max-w-[1040px] sm:mt-16">
+          <div id="skylineDashboardCard"
+            style="transform-origin: 50% 100%; transform-style: preserve-3d; will-change: transform;"
+            class="skyline-bezel relative rounded-t-[24px] rounded-b-none border border-b-0 p-2.5 pb-0 backdrop-blur-md sm:rounded-t-[28px] sm:p-3 sm:pb-0">
+            <!-- Scroll-Synced Optical Glass Top Sheen -->
+            <div id="skylineBezelSheen" aria-hidden="true"
+              class="pointer-events-none absolute inset-x-4 top-0 h-[1px] bg-gradient-to-r from-transparent via-white to-transparent opacity-65"></div>
+
+            <!-- Inner Interactive LeapAtlas Workspace Frame -->
+            <div class="relative min-h-[430px] w-full overflow-hidden rounded-t-[17px] rounded-b-none border border-b-0 border-zinc-200/85 bg-white text-left text-zinc-950 sm:aspect-[16/10] sm:min-h-0 sm:rounded-t-[19px]">
+              <div class="flex h-full w-full select-none">
+
+                <!-- Left Sidebar (Workspace Rail) -->
+                <aside aria-label="Workspace preview sidebar"
+                  class="hidden w-[188px] shrink-0 flex-col justify-between border-r border-zinc-200/80 bg-[#fafafa] p-3 md:flex lg:w-[208px]">
+                  <div class="space-y-3">
+                    <!-- Workspace Switcher -->
+                    <div class="flex items-center justify-between rounded-lg border border-zinc-200/85 bg-white px-2.5 py-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+                      <div class="flex min-w-0 items-center gap-2">
+                        <div class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-sky-500/15 text-sky-700">
+                          <i data-lucide="compass" class="h-3.5 w-3.5"></i>
+                        </div>
+                        <div class="min-w-0">
+                          <p class="truncate text-[12px] font-semibold leading-tight tracking-[-0.015em] text-zinc-950">LeapAtlas</p>
+                          <p class="truncate text-[10px] leading-tight text-zinc-500">Applicant Space</p>
+                        </div>
+                      </div>
+                      <i data-lucide="chevrons-up-down" class="h-3.5 w-3.5 shrink-0 text-zinc-400"></i>
+                    </div>
+
+                    <!-- Primary Nav -->
+                    <div class="space-y-0.5">
+                      <button type="button" data-preview-nav="Overview"
+                        class="preview-nav-btn flex w-full items-center justify-between rounded-lg border border-zinc-200/90 bg-white px-2.5 py-1.5 text-[12px] font-medium text-zinc-950 shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
+                        <span class="flex items-center gap-2 truncate"><i data-lucide="layout-dashboard" class="h-3.5 w-3.5 shrink-0 opacity-80"></i><span class="truncate">Overview</span></span>
+                      </button>
+                      <button type="button" data-preview-nav="Applications"
+                        class="preview-nav-btn flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-1.5 text-[12px] font-medium text-zinc-600 hover:bg-zinc-200/45 hover:text-zinc-950">
+                        <span class="flex items-center gap-2 truncate"><i data-lucide="folder-kanban" class="h-3.5 w-3.5 shrink-0 opacity-80"></i><span class="truncate">Applications</span></span>
+                        <span class="rounded-md border border-zinc-200/80 bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums leading-none text-zinc-700">4</span>
+                      </button>
+                      <button type="button" data-preview-nav="Deadlines"
+                        class="preview-nav-btn flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-1.5 text-[12px] font-medium text-zinc-600 hover:bg-zinc-200/45 hover:text-zinc-950">
+                        <span class="flex items-center gap-2 truncate"><i data-lucide="calendar-clock" class="h-3.5 w-3.5 shrink-0 opacity-80"></i><span class="truncate">Deadlines</span></span>
+                      </button>
+                    </div>
+
+                    <!-- Tools Section -->
+                    <div class="border-t border-zinc-200/75 pt-2.5">
+                      <p class="mb-1.5 px-2.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-400">Workspace</p>
+                      <div class="space-y-0.5">
+                        <button type="button" data-preview-nav="Scholarships"
+                          class="preview-nav-btn flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-1.5 text-[12px] font-medium text-zinc-600 hover:bg-zinc-200/45 hover:text-zinc-950">
+                          <span class="flex items-center gap-2 truncate"><i data-lucide="graduation-cap" class="h-3.5 w-3.5 shrink-0 opacity-80"></i><span class="truncate">Scholarships</span></span>
+                          <span class="rounded-md border border-zinc-200/80 bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums leading-none text-zinc-700">12</span>
+                        </button>
+                        <button type="button" data-preview-nav="Story Bank"
+                          class="preview-nav-btn flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-1.5 text-[12px] font-medium text-zinc-600 hover:bg-zinc-200/45 hover:text-zinc-950">
+                          <span class="flex items-center gap-2 truncate"><i data-lucide="book-open-text" class="h-3.5 w-3.5 shrink-0 opacity-80"></i><span class="truncate">Story Bank</span></span>
+                        </button>
+                        <button type="button" data-preview-nav="Document Vault"
+                          class="preview-nav-btn flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-1.5 text-[12px] font-medium text-zinc-600 hover:bg-zinc-200/45 hover:text-zinc-950">
+                          <span class="flex items-center gap-2 truncate"><i data-lucide="lock-keyhole" class="h-3.5 w-3.5 shrink-0 opacity-80"></i><span class="truncate">Document Vault</span></span>
+                        </button>
+                        <button type="button" data-preview-nav="AI Assistant"
+                          class="preview-nav-btn flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-1.5 text-[12px] font-medium text-zinc-600 hover:bg-zinc-200/45 hover:text-zinc-950">
+                          <span class="flex items-center gap-2 truncate"><i data-lucide="sparkles" class="h-3.5 w-3.5 shrink-0 opacity-80"></i><span class="truncate">AI Assistant</span></span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Profile Pill -->
+                  <div class="flex items-center gap-2 rounded-lg border border-zinc-200/85 bg-white px-2 py-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-[10px] font-semibold text-white">LA</span>
+                    <div class="min-w-0 flex-1">
+                      <p class="truncate text-[11px] font-semibold leading-tight text-zinc-950">Profile verified</p>
+                      <p class="truncate text-[10px] leading-tight text-emerald-600 font-medium">Complete · 94% fit</p>
+                    </div>
+                  </div>
+                </aside>
+
+                <!-- Main Workspace Area -->
+                <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
+                  <!-- Top Bar -->
+                  <div class="flex items-center justify-between gap-2 border-b border-zinc-200/80 bg-white px-3.5 py-2.5 sm:px-5">
+                    <div class="flex min-w-0 items-center gap-2">
+                      <span id="previewNavTitle" class="truncate text-[13.5px] font-semibold tracking-[-0.02em] text-zinc-950 sm:text-[14.5px]">Overview</span>
+                      <span id="previewCycleBadge" class="hidden rounded-md border border-zinc-200/80 bg-zinc-100 px-2 py-0.5 text-[10.5px] font-medium text-zinc-700 sm:inline-flex">2026–27 Cycle</span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <div class="hidden items-center gap-2 rounded-lg border border-zinc-200/85 bg-zinc-50 px-2.5 py-1 text-[11.5px] text-zinc-500 lg:flex">
+                        <i data-lucide="search" class="h-3 w-3 opacity-75"></i>
+                        <span>Search scholarships, stories…</span>
+                        <span class="ml-2 rounded border border-zinc-200 bg-white px-1 py-0.5 text-[9.5px] font-semibold leading-none text-zinc-500">⌘K</span>
+                      </div>
+
+                      <button type="button" data-preview-notice="All scholarship deadline alerts up to date"
+                        aria-label="Notifications"
+                        class="preview-action-btn relative flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-200/80 bg-[#fafafa] hover:bg-white">
+                        <i data-lucide="bell" class="h-3.5 w-3.5 text-zinc-500"></i>
+                        <span class="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-sky-500"></span>
+                      </button>
+
+                      {% if user.is_authenticated %}
+                      <a href="{% url 'dashboard:index' %}"
+                        class="inline-flex items-center gap-1 rounded-lg bg-zinc-950 px-2.5 py-1.5 text-[11.5px] font-medium text-white hover:bg-zinc-800">
+                        <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+                        <span class="hidden sm:inline">Open workspace</span>
+                        <span class="sm:hidden">Open</span>
+                      </a>
+                      {% else %}
+                      <a href="{% url 'accounts:register' %}"
+                        class="inline-flex items-center gap-1 rounded-lg bg-zinc-950 px-2.5 py-1.5 text-[11.5px] font-medium text-white hover:bg-zinc-800">
+                        <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+                        <span class="hidden sm:inline">Open workspace</span>
+                        <span class="sm:hidden">Start</span>
+                      </a>
+                      {% endif %}
+                    </div>
+                  </div>
+
+                  <!-- Dashboard Canvas -->
+                  <div class="flex flex-1 flex-col gap-3 overflow-hidden p-3.5 sm:gap-3.5 sm:p-4 lg:p-5">
+                    <!-- 4 KPI Cards -->
+                    <div id="previewMetricsGrid" class="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+                      <!-- Populated dynamically / default values -->
+                      <div class="rounded-xl border border-zinc-200/85 bg-white p-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-3">
+                        <p class="truncate text-[11px] font-medium tracking-[-0.01em] text-zinc-500">Top match score</p>
+                        <div class="mt-1.5 flex items-baseline justify-between gap-1.5">
+                          <span class="text-[18px] font-bold tracking-[-0.03em] tabular-nums text-zinc-950 sm:text-[21px]">94%</span>
+                          <span class="inline-flex items-center gap-0.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums leading-none text-emerald-700">Erasmus</span>
+                        </div>
+                      </div>
+                      <div class="rounded-xl border border-zinc-200/85 bg-white p-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-3">
+                        <p class="truncate text-[11px] font-medium tracking-[-0.01em] text-zinc-500">Funding value</p>
+                        <div class="mt-1.5 flex items-baseline justify-between gap-1.5">
+                          <span class="text-[18px] font-bold tracking-[-0.03em] tabular-nums text-zinc-950 sm:text-[21px]">€45k+</span>
+                          <span class="inline-flex items-center gap-0.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-emerald-700">Full award</span>
+                        </div>
+                      </div>
+                      <div class="rounded-xl border border-zinc-200/85 bg-white p-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-3">
+                        <p class="truncate text-[11px] font-medium tracking-[-0.01em] text-zinc-500">Active applications</p>
+                        <div class="mt-1.5 flex items-baseline justify-between gap-1.5">
+                          <span class="text-[18px] font-bold tracking-[-0.03em] tabular-nums text-zinc-950 sm:text-[21px]">4</span>
+                          <span class="inline-flex items-center gap-0.5 rounded-full border border-sky-200/80 bg-sky-50 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-sky-700">On track</span>
+                        </div>
+                      </div>
+                      <div class="rounded-xl border border-zinc-200/85 bg-white p-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-3">
+                        <p class="truncate text-[11px] font-medium tracking-[-0.01em] text-zinc-500">Evidence vault</p>
+                        <div class="mt-1.5 flex items-baseline justify-between gap-1.5">
+                          <span class="text-[18px] font-bold tracking-[-0.03em] tabular-nums text-zinc-950 sm:text-[21px]">100%</span>
+                          <span class="inline-flex items-center gap-0.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-emerald-700">Verified</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Lower Split: Scholarship Match Chart + Quick Actions -->
+                    <div class="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-12">
+                      <!-- Match & Readiness Chart -->
+                      <div class="flex flex-col justify-between rounded-xl border border-zinc-200/85 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-3.5 lg:col-span-8">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <h3 class="text-[13px] font-semibold tracking-[-0.015em] text-zinc-950">Scholarship profile match</h3>
+                            <div class="mt-0.5 flex items-center gap-3 text-[10.5px] text-zinc-500">
+                              <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-sky-400"></span>Profile Fit</span>
+                              <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-zinc-300"></span>Docs Ready</span>
+                            </div>
+                          </div>
+
+                          <div class="flex items-center gap-1.5">
+                            <div role="group" aria-label="Scholarship view" class="inline-flex items-center rounded-lg border border-zinc-200/80 bg-zinc-100 p-0.5 text-[10.5px] font-medium">
+                              <button type="button" data-preview-mode="shortlist"
+                                class="preview-mode-btn rounded-md bg-white px-2 py-0.5 text-zinc-950 shadow-sm">Shortlist</button>
+                              <button type="button" data-preview-mode="all"
+                                class="preview-mode-btn rounded-md px-2 py-0.5 text-zinc-500 hover:text-zinc-800">Global</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Selected Program Strip -->
+                        <div class="mt-2 flex items-center justify-between text-[11px]">
+                          <span class="font-medium text-zinc-500">
+                            Selected: <span id="previewSelectedName" class="font-semibold text-zinc-950">Erasmus Mundus</span>
+                          </span>
+                          <div class="flex items-center gap-3 tabular-nums">
+                            <span id="previewSelectedFit" class="font-semibold text-sky-600">94% match</span>
+                            <span id="previewSelectedAward" class="text-[10.5px] text-zinc-500">€45k+ · Europe</span>
+                          </div>
+                        </div>
+
+                        <!-- Interactive Bar Chart -->
+                        <div class="relative mt-2.5 flex min-h-[135px] flex-1 flex-col justify-end pt-3">
+                          <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-5 top-2 flex flex-col justify-between">
+                            <div class="w-full border-t border-dashed border-zinc-200/75"></div>
+                            <div class="w-full border-t border-dashed border-zinc-200/75"></div>
+                            <div class="w-full border-t border-dashed border-zinc-200/75"></div>
+                            <div class="w-full border-t border-dashed border-zinc-200/75"></div>
+                          </div>
+
+                          <div id="previewBarsContainer" class="relative z-10 flex h-[132px] items-end justify-between gap-1.5 sm:gap-2.5">
+                            <!-- Rendered by inline script for smooth interactivity -->
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Right Quick Actions & Status -->
+                      <div class="flex flex-col justify-between gap-2.5 lg:col-span-4">
+                        <div class="grid flex-1 grid-cols-2 gap-2.5">
+                          <button type="button" data-preview-notice="Erasmus Mundus: 94% match verified"
+                            class="preview-action-btn group flex flex-col items-start justify-between rounded-xl border border-zinc-200/80 bg-[#fafafa] p-3 text-left transition-transform duration-150 hover:-translate-y-[1px] hover:border-zinc-300/90 hover:bg-white">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200/85 bg-white text-zinc-700 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+                              <i data-lucide="scan-search" class="h-3.5 w-3.5"></i>
+                            </span>
+                            <span class="mt-3 text-[11.5px] font-semibold leading-snug tracking-[-0.01em] text-zinc-950">Discover fit</span>
+                          </button>
+
+                          <button type="button" data-preview-notice="Motivation letter draft in progress"
+                            class="preview-action-btn group flex flex-col items-start justify-between rounded-xl border border-zinc-200/80 bg-[#fafafa] p-3 text-left transition-transform duration-150 hover:-translate-y-[1px] hover:border-zinc-300/90 hover:bg-white">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200/85 bg-white text-zinc-700 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+                              <i data-lucide="file-pen-line" class="h-3.5 w-3.5"></i>
+                            </span>
+                            <span class="mt-3 text-[11.5px] font-semibold leading-snug tracking-[-0.01em] text-zinc-950">Motivation letter</span>
+                          </button>
+
+                          <button type="button" data-preview-notice="STAR story bank synced with grounded AI"
+                            class="preview-action-btn group flex flex-col items-start justify-between rounded-xl border border-zinc-200/80 bg-[#fafafa] p-3 text-left transition-transform duration-150 hover:-translate-y-[1px] hover:border-zinc-300/90 hover:bg-white">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200/85 bg-white text-zinc-700 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+                              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+                            </span>
+                            <span class="mt-3 text-[11.5px] font-semibold leading-snug tracking-[-0.01em] text-zinc-950">STAR stories</span>
+                          </button>
+
+                          <button type="button" data-preview-notice="Transcripts & CV verified in private vault"
+                            class="preview-action-btn group flex flex-col items-start justify-between rounded-xl border border-zinc-200/80 bg-[#fafafa] p-3 text-left transition-transform duration-150 hover:-translate-y-[1px] hover:border-zinc-300/90 hover:bg-white">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200/85 bg-white text-zinc-700 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+                              <i data-lucide="folder-check" class="h-3.5 w-3.5"></i>
+                            </span>
+                            <span class="mt-3 text-[11.5px] font-semibold leading-snug tracking-[-0.01em] text-zinc-950">Evidence vault</span>
+                          </button>
+                        </div>
+
+                        <!-- Subtle Status Bar -->
+                        <div class="flex items-center justify-between rounded-lg border border-zinc-200/85 bg-white px-2.5 py-1.5 text-[10.5px] shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+                          <span class="flex items-center gap-1.5 truncate">
+                            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"></span>
+                            <span id="previewActionNotice" class="truncate font-medium text-zinc-500">Profile verified · Grounded AI ready</span>
+                          </span>
+                          <span class="shrink-0 font-semibold tabular-nums text-zinc-950">94%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- HORIZON SHELF & TRUSTED-BY PROGRAMME MARQUEE                        -->
+    <!-- =================================================================== -->
+    <section aria-label="Featured scholarship programmes" class="relative z-20 w-full bg-[#f9f8f8] py-14 sm:py-16">
+      <div class="mx-auto max-w-[820px] px-4 text-center sm:px-6">
+        <p class="text-[14px] font-medium tracking-[-0.01em] text-[#6b6b70]">
+          Built for applicants targeting the world’s leading funded postgraduate programmes
+        </p>
+
+        <div class="relative mt-6 overflow-hidden">
+          <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#f9f8f8] via-[#f9f8f8]/85 to-transparent sm:w-28"></div>
+          <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#f9f8f8] via-[#f9f8f8]/85 to-transparent sm:w-28"></div>
+
+          <div class="skyline-marquee-track flex w-max items-center gap-10 text-[#68686d] sm:gap-12">
+            <!-- Set 1 -->
+            <span class="shrink-0 text-[17px] font-extrabold uppercase tracking-[-0.015em] opacity-90 hover:opacity-100">ERASMUS MUNDUS</span>
+            <span class="skyline-serif shrink-0 text-[21px] font-semibold italic tracking-[-0.02em] opacity-90 hover:opacity-100">Chevening</span>
+            <span class="shrink-0 inline-flex items-center gap-2 text-[15px] font-semibold uppercase tracking-[0.06em] opacity-90 hover:opacity-100">
+              <span class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-[5px] bg-[#68686d] text-[12px] font-bold text-[#f9f8f8]">D</span>
+              DAAD EPOS
+            </span>
+            <span class="shrink-0 text-[18px] font-semibold tracking-[-0.025em] opacity-90 hover:opacity-100">Commonwealth</span>
+            <span class="skyline-serif shrink-0 text-[21px] font-semibold italic tracking-[-0.02em] opacity-90 hover:opacity-100">Fulbright</span>
+            <span class="shrink-0 text-[17px] font-bold tracking-[-0.02em] opacity-90 hover:opacity-100">Gates Cambridge</span>
+            <!-- Set 2 (Seamless Loop) -->
+            <span class="shrink-0 text-[17px] font-extrabold uppercase tracking-[-0.015em] opacity-90 hover:opacity-100" aria-hidden="true">ERASMUS MUNDUS</span>
+            <span class="skyline-serif shrink-0 text-[21px] font-semibold italic tracking-[-0.02em] opacity-90 hover:opacity-100" aria-hidden="true">Chevening</span>
+            <span class="shrink-0 inline-flex items-center gap-2 text-[15px] font-semibold uppercase tracking-[0.06em] opacity-90 hover:opacity-100" aria-hidden="true">
+              <span class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-[5px] bg-[#68686d] text-[12px] font-bold text-[#f9f8f8]">D</span>
+              DAAD EPOS
+            </span>
+            <span class="shrink-0 text-[18px] font-semibold tracking-[-0.025em] opacity-90 hover:opacity-100" aria-hidden="true">Commonwealth</span>
+            <span class="skyline-serif shrink-0 text-[21px] font-semibold italic tracking-[-0.02em] opacity-90 hover:opacity-100" aria-hidden="true">Fulbright</span>
+            <span class="shrink-0 text-[17px] font-bold tracking-[-0.02em] opacity-90 hover:opacity-100" aria-hidden="true">Gates Cambridge</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATS STRIP (Existing Content)                                      -->
+    <!-- =================================================================== -->
+    <section class="border-y border-zinc-200/80 bg-white">
+      <div class="mx-auto grid max-w-[1160px] grid-cols-2 gap-6 px-4 py-8 sm:px-6 md:grid-cols-4">
+        <div>
+          <p class="text-3xl font-bold tracking-[-0.03em] text-[#141314]">120+</p>
+          <p class="mt-1 text-xs font-medium text-zinc-500">eligible countries</p>
+        </div>
+        <div>
+          <p class="text-3xl font-bold tracking-[-0.03em] text-[#141314]">100%</p>
+          <p class="mt-1 text-xs font-medium text-zinc-500">funding-first focus</p>
+        </div>
+        <div>
+          <p class="text-3xl font-bold tracking-[-0.03em] text-[#141314]">1</p>
+          <p class="mt-1 text-xs font-medium text-zinc-500">connected workspace</p>
+        </div>
+        <div>
+          <p class="text-3xl font-bold tracking-[-0.03em] text-[#141314]">0</p>
+          <p class="mt-1 text-xs font-medium text-zinc-500">cost to create a profile</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- HOW IT WORKS (Existing Content)                                     -->
+    <!-- =================================================================== -->
+    <section id="how-it-works" class="mx-auto max-w-[1160px] px-4 py-20 sm:px-6 lg:py-28">
+      <div class="max-w-2xl">
+        <p class="skyline-mono text-[11px] font-medium uppercase tracking-[0.18em] text-sky-700">The LeapAtlas method</p>
+        <h2 class="mt-3 text-3xl font-bold leading-tight tracking-[-0.035em] text-[#141314] sm:text-5xl">
+          A considered process for an important decision.
+        </h2>
+        <p class="mt-4 text-[15.5px] leading-relaxed text-[#353940]">
+          No more scattered tabs, missed deadlines, or generic drafts. Everything starts with the details that make your application yours.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <article class="skyline-card rounded-2xl p-7">
+          <div class="flex items-center justify-between">
+            <span class="skyline-mono text-xs font-medium text-sky-700">01</span>
+            <div class="grid h-10 w-10 place-items-center rounded-xl border border-zinc-200/80 bg-[#fafafa] text-[#141314]">
+              <i data-lucide="scan-search" class="h-5 w-5"></i>
+            </div>
+          </div>
+          <h3 class="mt-6 text-xl font-bold tracking-[-0.02em] text-[#141314]">Discover your fit</h3>
+          <p class="mt-2.5 text-sm leading-6 text-zinc-600">
+            See credible funding opportunities, clearly explained and matched to your goals.
+          </p>
+        </article>
+
+        <article class="skyline-card rounded-2xl p-7">
+          <div class="flex items-center justify-between">
+            <span class="skyline-mono text-xs font-medium text-sky-700">02</span>
+            <div class="grid h-10 w-10 place-items-center rounded-xl border border-zinc-200/80 bg-[#fafafa] text-[#141314]">
+              <i data-lucide="folder-check" class="h-5 w-5"></i>
+            </div>
+          </div>
+          <h3 class="mt-6 text-xl font-bold tracking-[-0.02em] text-[#141314]">Build your evidence</h3>
+          <p class="mt-2.5 text-sm leading-6 text-zinc-600">
+            Keep documents, achievements, and powerful stories in one private vault.
+          </p>
+        </article>
+
+        <article class="skyline-card rounded-2xl p-7">
+          <div class="flex items-center justify-between">
+            <span class="skyline-mono text-xs font-medium text-sky-700">03</span>
+            <div class="grid h-10 w-10 place-items-center rounded-xl border border-zinc-200/80 bg-[#fafafa] text-[#141314]">
+              <i data-lucide="send" class="h-5 w-5"></i>
+            </div>
+          </div>
+          <h3 class="mt-6 text-xl font-bold tracking-[-0.02em] text-[#141314]">Apply with clarity</h3>
+          <p class="mt-2.5 text-sm leading-6 text-zinc-600">
+            Turn your verified profile into thoughtful, tailored application materials.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LIVE OPPORTUNITY BOARD (Existing Content)                           -->
+    <!-- =================================================================== -->
+    <section id="opportunities" class="border-y border-zinc-200/80 bg-white py-20 lg:py-24">
+      <div class="mx-auto max-w-[1160px] px-4 sm:px-6">
+        <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <p class="skyline-mono text-[11px] font-medium uppercase tracking-[0.18em] text-sky-700">Live opportunity board</p>
+            <h2 class="mt-3 text-3xl font-bold tracking-[-0.035em] text-[#141314] sm:text-5xl">Funding worth pursuing.</h2>
+          </div>
+          <a href="{% url 'opportunities:list' %}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#141314] transition-colors hover:text-sky-700">
+            <span>Explore full scholarships directory</span>
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </a>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          <article class="skyline-card rounded-2xl p-6">
+            <span class="rounded-full border border-sky-200/80 bg-sky-50 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wide text-sky-800">Fully funded</span>
+            <h3 class="mt-6 text-lg font-bold tracking-[-0.02em] text-[#141314]">Erasmus Mundus Joint Masters</h3>
+            <p class="mt-1.5 text-sm text-zinc-500">Europe · Master’s degree</p>
+            <div class="mt-6 flex justify-between border-t border-zinc-100 pt-4 text-xs">
+              <span class="text-zinc-500">Tuition + stipend</span>
+              <span class="font-semibold text-[#141314]">Multiple intakes</span>
+            </div>
+          </article>
+
+          <article class="skyline-card rounded-2xl p-6">
+            <span class="rounded-full border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wide text-emerald-800">Scholarship</span>
+            <h3 class="mt-6 text-lg font-bold tracking-[-0.02em] text-[#141314]">DAAD EPOS Programme</h3>
+            <p class="mt-1.5 text-sm text-zinc-500">Germany · Development-related studies</p>
+            <div class="mt-6 flex justify-between border-t border-zinc-100 pt-4 text-xs">
+              <span class="text-zinc-500">Stipend + insurance</span>
+              <span class="font-semibold text-[#141314]">Annual cycle</span>
+            </div>
+          </article>
+
+          <article class="skyline-card rounded-2xl p-6">
+            <span class="rounded-full border border-amber-200/80 bg-amber-50 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wide text-amber-800">Fellowship</span>
+            <h3 class="mt-6 text-lg font-bold tracking-[-0.02em] text-[#141314]">Commonwealth Master’s Scholarships</h3>
+            <p class="mt-1.5 text-sm text-zinc-500">United Kingdom · Master’s degree</p>
+            <div class="mt-6 flex justify-between border-t border-zinc-100 pt-4 text-xs">
+              <span class="text-zinc-500">Full award</span>
+              <span class="font-semibold text-[#141314]">Annual cycle</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- WHY LEAPATLAS (Existing Content)                                    -->
+    <!-- =================================================================== -->
+    <section id="why" class="mx-auto grid max-w-[1160px] items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:py-28">
+      <div class="relative overflow-hidden rounded-3xl border border-zinc-800 bg-gradient-to-b from-[#1f1d1e] via-[#151415] to-[#0f0e0f] p-8 text-white shadow-2xl sm:p-10">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-sky-400/15 blur-3xl"></div>
+        <p class="skyline-mono relative text-[11px] uppercase tracking-[0.18em] text-sky-300">Designed to be dependable</p>
+        <blockquote class="skyline-serif relative mt-5 text-3xl leading-snug text-white sm:text-4xl">
+          “Your strongest application starts with a truthful account of what you have already done.”
+        </blockquote>
+        <div class="relative mt-10 flex items-center gap-3 border-t border-white/15 pt-5">
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-sky-300">
+            <i data-lucide="shield-check" class="h-4 w-4"></i>
+          </span>
+          <p class="text-xs text-zinc-300">LeapAtlas keeps the applicant in control at every step.</p>
+        </div>
+      </div>
+
+      <div>
+        <p class="skyline-mono text-[11px] font-medium uppercase tracking-[0.18em] text-sky-700">Your story stays yours</p>
+        <h2 class="mt-3 text-3xl font-bold leading-tight tracking-[-0.035em] text-[#141314] sm:text-5xl">
+          Guidance that respects the work you’ve done.
+        </h2>
+        <div class="mt-8 space-y-6">
+          <div class="flex gap-4">
+            <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-zinc-200/90 bg-white text-emerald-700 shadow-sm">
+              <i data-lucide="shield-check" class="h-4 w-4"></i>
+            </span>
+            <div>
+              <h3 class="font-bold text-[#141314]">Grounded AI assistance</h3>
+              <p class="mt-1 text-sm leading-6 text-zinc-600">Draft from your actual profile, documents, and experiences—not invented details.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-zinc-200/90 bg-white text-sky-700 shadow-sm">
+              <i data-lucide="calendar-clock" class="h-4 w-4"></i>
+            </span>
+            <div>
+              <h3 class="font-bold text-[#141314]">A clearer application calendar</h3>
+              <p class="mt-1 text-sm leading-6 text-zinc-600">Know what is due next and what each opportunity asks from you.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-zinc-200/90 bg-white text-zinc-800 shadow-sm">
+              <i data-lucide="lock-keyhole" class="h-4 w-4"></i>
+            </span>
+            <div>
+              <h3 class="font-bold text-[#141314]">One secure home for your work</h3>
+              <p class="mt-1 text-sm leading-6 text-zinc-600">Organise your evidence once, then reuse it carefully across applications.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- FAQ SECTION (Existing Content)                                      -->
+    <!-- =================================================================== -->
+    <section id="faq" class="border-t border-zinc-200/80 bg-white py-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <p class="skyline-mono text-[11px] font-medium uppercase tracking-[0.18em] text-sky-700">Questions, answered</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-[-0.035em] text-[#141314] sm:text-4xl">Before you begin.</h2>
+        <div class="mt-8 divide-y divide-zinc-200/80 border-y border-zinc-200/80">
+          <details class="group py-5" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between font-bold text-[#141314]">
+              Is LeapAtlas free to use?
+              <i data-lucide="plus" class="h-4 w-4 text-zinc-500 transition-transform duration-200 group-open:rotate-45"></i>
+            </summary>
+            <p class="pt-3 text-sm leading-6 text-zinc-600">Yes. You can create your profile and begin organising your scholarship search for free.</p>
+          </details>
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between font-bold text-[#141314]">
+              Who is LeapAtlas for?
+              <i data-lucide="plus" class="h-4 w-4 text-zinc-500 transition-transform duration-200 group-open:rotate-45"></i>
+            </summary>
+            <p class="pt-3 text-sm leading-6 text-zinc-600">It is made for ambitious postgraduate applicants seeking funded opportunities around the world.</p>
+          </details>
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between font-bold text-[#141314]">
+              Does LeapAtlas submit applications for me?
+              <i data-lucide="plus" class="h-4 w-4 text-zinc-500 transition-transform duration-200 group-open:rotate-45"></i>
+            </summary>
+            <p class="pt-3 text-sm leading-6 text-zinc-600">No. You stay in control, review every draft, and submit directly to each provider.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- FINAL CTA BANNER (Sky Horizon Echo + Existing Content)              -->
+    <!-- =================================================================== -->
+    <section class="px-4 py-16 sm:px-6 sm:py-20">
+      <div class="skyline-sky relative mx-auto max-w-[1160px] overflow-hidden rounded-3xl border border-white/80 px-6 py-14 shadow-[0_18px_50px_-20px_rgba(15,23,42,0.18)] sm:px-12 sm:py-16">
+        <div class="relative z-10 flex flex-col justify-between gap-8 md:flex-row md:items-center">
+          <div>
+            <p class="skyline-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#1b365d]">Your next chapter starts here</p>
+            <h2 class="mt-3 text-3xl font-bold tracking-[-0.035em] text-[#141314] sm:text-5xl">Find the funding that fits your future.</h2>
+          </div>
+          {% if user.is_authenticated %}
+          <a href="{% url 'dashboard:index' %}"
+            class="skyline-primary-btn group relative inline-flex shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-4 text-[14.5px] font-medium transition-transform duration-200 hover:-translate-y-[1.5px]">
+            <span aria-hidden="true"
+              class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[340%]"></span>
+            <span class="relative z-10">Go to your workspace</span>
+            <i data-lucide="arrow-right" class="relative z-10 h-4 w-4"></i>
+          </a>
+          {% else %}
+          <a href="{% url 'accounts:register' %}"
+            class="skyline-primary-btn group relative inline-flex shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-4 text-[14.5px] font-medium transition-transform duration-200 hover:-translate-y-[1.5px]">
+            <span aria-hidden="true"
+              class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[340%]"></span>
+            <span class="relative z-10">Create your free profile</span>
+            <i data-lucide="arrow-right" class="relative z-10 h-4 w-4"></i>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="bg-white border-t border-slate-100"><div class="max-w-7xl mx-auto px-5 py-8 flex flex-col sm:flex-row gap-4 justify-between items-center text-xs text-slate-500">{% include "components/logo.html" with size="sm" %}<p>Built for thoughtful scholarship applications.</p><div class="flex gap-4 items-center"><a href="{% url 'opportunities:list' %}" class="hover:text-slate-800 transition-colors">Scholarships</a><a href="{% url 'opportunities_hub:list' %}" class="hover:text-slate-800 transition-colors">Opportunities</a><a href="{% url 'guides:list' %}" class="hover:text-slate-800 transition-colors">Resources &amp; Guides</a>{% if user.is_authenticated %}<a href="{% url 'dashboard:index' %}" class="font-bold text-slate-800 hover:text-[#1261a0] transition-colors">Dashboard</a>{% if user.is_staff %}<a href="{% url 'platform_admin:dashboard' %}" class="font-bold text-emerald-700 hover:text-emerald-800 transition-colors">Admin Portal</a>{% endif %}<form method="post" action="{% url 'accounts:logout' %}" class="inline">{% csrf_token %}<button type="submit" class="hover:text-rose-600 transition-colors font-medium">Sign out</button></form>{% else %}<a href="{% url 'accounts:login' %}" class="hover:text-slate-800 transition-colors">Sign in</a><a href="{% url 'accounts:register' %}" class="hover:text-[#1261a0] font-bold transition-colors">Get started</a>{% endif %}</div></div></footer>
+
+  <!-- =================================================================== -->
+  <!-- FOOTER (Existing Links Preserved)                                   -->
+  <!-- =================================================================== -->
+  <footer class="border-t border-zinc-200/80 bg-[#f9f8f8]">
+    <div class="mx-auto flex max-w-[1160px] flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-zinc-500 sm:flex-row sm:px-6">
+      {% include "components/logo.html" with size="sm" %}
+      <p>Built for thoughtful scholarship applications.</p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="{% url 'opportunities:list' %}" class="transition-colors hover:text-zinc-900">Scholarships</a>
+        <a href="{% url 'opportunities_hub:list' %}" class="transition-colors hover:text-zinc-900">Opportunities</a>
+        <a href="{% url 'guides:list' %}" class="transition-colors hover:text-zinc-900">Resources &amp; Guides</a>
+        <a href="{% url 'accounts:privacy' %}" class="transition-colors hover:text-zinc-900">Privacy</a>
+        <a href="{% url 'accounts:terms' %}" class="transition-colors hover:text-zinc-900">Terms</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'dashboard:index' %}" class="font-semibold text-zinc-900 transition-colors hover:text-sky-700">Dashboard</a>
+          {% if user.is_staff %}
+          <a href="{% url 'platform_admin:dashboard' %}" class="font-semibold text-emerald-700 transition-colors hover:text-emerald-800">Admin Portal</a>
+          {% endif %}
+          <form method="post" action="{% url 'accounts:logout' %}" class="inline">
+            {% csrf_token %}
+            <button type="submit" class="font-medium transition-colors hover:text-rose-600">Sign out</button>
+          </form>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="transition-colors hover:text-zinc-900">Sign in</a>
+          <a href="{% url 'accounts:register' %}" class="font-semibold text-zinc-900 transition-colors hover:text-sky-700">Get started</a>
+        {% endif %}
+      </div>
+    </div>
+  </footer>
 </div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function () {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Sticky Morphing Navbar & Scroll-Scrubbed 3D Dashboard Tilt + Cloud Parallax
+  const header = document.getElementById('skylineHeader');
+  const dashboardCard = document.getElementById('skylineDashboardCard');
+  const bezelSheen = document.getElementById('skylineBezelSheen');
+  const cloudFar = document.getElementById('skylineCloudFar');
+  const cloudNear = document.getElementById('skylineCloudNear');
+
+  const SCRUB_DISTANCE = 360;
+  const MAX_TILT = 20;
+  let currentProgress = 0;
+  let targetProgress = 0;
+  let rafId = null;
+
+  function applyTransforms(p) {
+    if (!prefersReducedMotion && dashboardCard) {
+      const rotateX = MAX_TILT * (1 - p);
+      const scale = 0.92 + 0.08 * p;
+      const translateY = 18 * (1 - p);
+      dashboardCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) scale(${scale.toFixed(4)}) translateY(${translateY.toFixed(2)}px)`;
+    }
+    if (bezelSheen) {
+      bezelSheen.style.opacity = prefersReducedMotion ? '0.15' : (0.65 - 0.51 * p).toFixed(3);
+    }
+    if (!prefersReducedMotion) {
+      if (cloudFar) cloudFar.style.transform = `translateY(${(-24 * p).toFixed(2)}px)`;
+      if (cloudNear) cloudNear.style.transform = `translateY(${(-52 * p).toFixed(2)}px)`;
+    }
+  }
+
+  function animateScroll() {
+    currentProgress += (targetProgress - currentProgress) * 0.14;
+    if (Math.abs(targetProgress - currentProgress) < 0.001) {
+      currentProgress = targetProgress;
+      applyTransforms(currentProgress);
+      rafId = null;
+      return;
+    }
+    applyTransforms(currentProgress);
+    rafId = requestAnimationFrame(animateScroll);
+  }
+
+  function onScroll() {
+    const y = window.scrollY || 0;
+    if (header) {
+      header.classList.toggle('is-scrolled', y > 40);
+    }
+    targetProgress = Math.max(0, Math.min(1, y / SCRUB_DISTANCE));
+    if (prefersReducedMotion) {
+      applyTransforms(1);
+    } else if (!rafId) {
+      rafId = requestAnimationFrame(animateScroll);
+    }
+  }
+
+  applyTransforms(prefersReducedMotion ? 1 : 0);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+
+  // 2. Mobile Navigation Drawer
+  const mobileToggle = document.getElementById('skylineMobileToggle');
+  const mobileDrawer = document.getElementById('skylineMobileDrawer');
+  const iconOpen = document.getElementById('skylineMenuIconOpen');
+  const iconClose = document.getElementById('skylineMenuIconClose');
+
+  function setMobileMenu(open) {
+    if (!mobileDrawer || !mobileToggle) return;
+    mobileDrawer.classList.toggle('hidden', !open);
+    mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (iconOpen) iconOpen.classList.toggle('hidden', open);
+    if (iconClose) iconClose.classList.toggle('hidden', !open);
+  }
+
+  if (mobileToggle) {
+    mobileToggle.addEventListener('click', () => {
+      const isOpen = mobileDrawer && !mobileDrawer.classList.contains('hidden');
+      setMobileMenu(!isOpen);
+    });
+  }
+  document.querySelectorAll('.skyline-mobile-link').forEach((link) => {
+    link.addEventListener('click', () => setMobileMenu(false));
+  });
+
+  // 3. Interactive Workspace Preview (Sidebar, Chart Hover/Click, Mode Toggle, Quick Actions)
+  const navTitleEl = document.getElementById('previewNavTitle');
+  const cycleBadgeEl = document.getElementById('previewCycleBadge');
+  const noticeEl = document.getElementById('previewActionNotice');
+  const selectedNameEl = document.getElementById('previewSelectedName');
+  const selectedFitEl = document.getElementById('previewSelectedFit');
+  const selectedAwardEl = document.getElementById('previewSelectedAward');
+  const barsContainer = document.getElementById('previewBarsContainer');
+
+  const DATASET = {
+    shortlist: [
+      { label: 'Erasmus', full: 'Erasmus Mundus', fit: 94, docs: 90, award: '€45k+ · Europe' },
+      { label: 'DAAD', full: 'DAAD EPOS', fit: 88, docs: 82, award: '€32k+ · Germany' },
+      { label: 'Commonw.', full: 'Commonwealth Master’s', fit: 86, docs: 78, award: 'Full award · UK' },
+      { label: 'Chevening', full: 'Chevening Scholarship', fit: 82, docs: 75, award: 'Full award · UK' },
+      { label: 'Fulbright', full: 'Fulbright Foreign', fit: 79, docs: 68, award: 'Full award · USA' },
+      { label: 'Gates', full: 'Gates Cambridge', fit: 74, docs: 64, award: 'Full award · UK' },
+      { label: 'MEXT', full: 'MEXT Research', fit: 84, docs: 72, award: 'Tuition + ¥144k · JP' },
+      { label: 'Eiffel', full: 'France Excellence', fit: 81, docs: 70, award: '€1,181/mo · FR' },
+    ],
+    all: [
+      { label: 'Europe', full: 'European Programmes', fit: 92, docs: 88, award: '48 active awards' },
+      { label: 'UK', full: 'United Kingdom Awards', fit: 87, docs: 80, award: '31 active awards' },
+      { label: 'Germany', full: 'German Fellowships', fit: 89, docs: 84, award: '24 active awards' },
+      { label: 'North Am.', full: 'US & Canada Grants', fit: 78, docs: 70, award: '36 active awards' },
+      { label: 'Asia', full: 'Asia-Pacific Awards', fit: 84, docs: 76, award: '22 active awards' },
+      { label: 'Nordics', full: 'Nordic Scholarships', fit: 81, docs: 74, award: '19 active awards' },
+    ],
+  };
+
+  let currentMode = 'shortlist';
+  let activeIndex = 0;
+
+  function renderBars() {
+    if (!barsContainer) return;
+    const points = DATASET[currentMode];
+    if (activeIndex >= points.length) activeIndex = 0;
+    const pt = points[activeIndex];
+
+    if (selectedNameEl) selectedNameEl.textContent = pt.full;
+    if (selectedFitEl) selectedFitEl.textContent = `${pt.fit}% match`;
+    if (selectedAwardEl) selectedAwardEl.textContent = pt.award;
+
+    barsContainer.innerHTML = '';
+    points.forEach((item, idx) => {
+      const isFocused = idx === activeIndex;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', `${item.full}: ${item.fit}% match`);
+      btn.className = 'group flex h-full flex-1 flex-col items-center justify-end gap-1.5 focus-visible:outline-none';
+      btn.innerHTML = `
+        <div class="flex h-[108px] w-full items-end justify-center gap-1">
+          <div style="height: ${item.fit}%" class="relative w-full max-w-[26px] overflow-hidden rounded-t-md border-t-2 border-sky-500 bg-gradient-to-b from-sky-400/85 via-sky-300/55 to-sky-100/20 transition-opacity duration-200 ${isFocused ? 'opacity-100 ring-2 ring-sky-400/40' : 'opacity-80 group-hover:opacity-100'}"></div>
+          <div style="height: ${item.docs}%" class="hidden w-2 rounded-t-sm bg-zinc-200/85 transition-opacity duration-200 group-hover:bg-zinc-300 sm:block"></div>
+        </div>
+        <span class="text-[10px] font-medium tabular-nums ${isFocused ? 'text-zinc-950' : 'text-zinc-400'}">${item.label}</span>
+      `;
+      const select = () => {
+        activeIndex = idx;
+        renderBars();
+      };
+      btn.addEventListener('mouseenter', select);
+      btn.addEventListener('focus', select);
+      btn.addEventListener('click', select);
+      barsContainer.appendChild(btn);
+    });
+  }
+
+  document.querySelectorAll('.preview-nav-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.preview-nav-btn').forEach((b) => {
+        b.className = 'preview-nav-btn flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-1.5 text-[12px] font-medium text-zinc-600 hover:bg-zinc-200/45 hover:text-zinc-950';
+      });
+      btn.className = 'preview-nav-btn flex w-full items-center justify-between rounded-lg border border-zinc-200/90 bg-white px-2.5 py-1.5 text-[12px] font-medium text-zinc-950 shadow-[0_1px_2px_rgba(15,23,42,0.05)]';
+      if (navTitleEl) navTitleEl.textContent = btn.dataset.previewNav || 'Overview';
+    });
+  });
+
+  document.querySelectorAll('.preview-mode-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentMode = btn.dataset.previewMode === 'all' ? 'all' : 'shortlist';
+      activeIndex = 0;
+      document.querySelectorAll('.preview-mode-btn').forEach((b) => {
+        const active = b === btn;
+        b.className = active
+          ? 'preview-mode-btn rounded-md bg-white px-2 py-0.5 text-zinc-950 shadow-sm'
+          : 'preview-mode-btn rounded-md px-2 py-0.5 text-zinc-500 hover:text-zinc-800';
+      });
+      if (cycleBadgeEl) {
+        cycleBadgeEl.textContent = currentMode === 'all' ? '120+ Countries' : '2026–27 Cycle';
+      }
+      renderBars();
+    });
+  });
+
+  document.querySelectorAll('.preview-action-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (noticeEl && btn.dataset.previewNotice) {
+        noticeEl.textContent = btn.dataset.previewNotice;
+      }
+    });
+  });
+
+  renderBars();
+})();
+</script>
 {% endblock %}

@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Terms of Service | LeapAtlas{% endblock %}
+{% block meta_description %}Read the LeapAtlas Terms of Service covering applicant ownership, grounded AI usage, subscriptions, paid review services, and acceptable use.{% endblock %}
+
+{% block extra_head %}
+<style>
+  .legal-root {
+    font-family: 'Google Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    background-color: #f9f8f8;
+    color: #171617;
+  }
+  .legal-root h1,
+  .legal-root h2 {
+    font-family: 'Clash Display', 'Google Sans', ui-sans-serif, sans-serif;
+    font-weight: 600;
+  }
+  .legal-sky {
+    background: linear-gradient(180deg, #98bce1 0%, #a8c6e4 34%, #bdd3e6 68%, #f9f8f8 100%);
+  }
+  .legal-logo img {
+    mix-blend-mode: multiply;
+  }
+  .legal-pill {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 20px -8px rgba(15, 23, 42, 0.14);
+  }
+  .legal-pill:hover {
+    background: rgba(255, 255, 255, 0.95);
+  }
+</style>
+{% endblock %}
+
+{% block public_content %}
+<div class="legal-root min-h-screen w-full overflow-x-clip antialiased">
+  <!-- Atmospheric Sky Header -->
+  <header class="legal-sky relative w-full pb-14 pt-6 sm:pb-20 sm:pt-8">
+    <div class="mx-auto max-w-[1100px] px-4 sm:px-6">
+      <div class="flex items-center justify-between gap-4">
+        <a href="{% url 'accounts:login' %}"
+          onclick="if (window.history.length > 1 && document.referrer.startsWith(window.location.origin)) { event.preventDefault(); window.history.back(); }"
+          class="legal-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#181617] backdrop-blur-md transition-all hover:-translate-y-[1px]">
+          <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+          <span>Back</span>
+        </a>
+        <div class="legal-logo">
+          {% include "components/logo.html" with size="sm" %}
+        </div>
+        <a href="{% url 'accounts:privacy' %}"
+          class="legal-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#181617] backdrop-blur-md transition-all hover:-translate-y-[1px]">
+          <span>Privacy Policy</span>
+          <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </div>
+
+      <div class="mt-10 max-w-3xl sm:mt-14">
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/60 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1b365d] backdrop-blur-md">
+          <i data-lucide="file-text" class="h-3.5 w-3.5 text-sky-700"></i>
+          Legal Agreement
+        </span>
+        <h1 class="mt-4 text-3xl leading-tight tracking-[-0.03em] text-[#141314] sm:text-5xl">
+          Terms of Service
+        </h1>
+        <p class="mt-3 text-sm leading-relaxed text-[#353940] sm:text-base">
+          The terms governing your use of the LeapAtlas scholarship discovery directory, private evidence vault, grounded AI drafting tools, and optional review services.
+        </p>
+        <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#353940]/85">
+          <span>Effective Date: December 1, 2026</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Last Updated: December 21, 2026</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Contact: <a href="mailto:support@leapatlas.org" class="font-semibold text-[#141314] underline underline-offset-4">support@leapatlas.org</a></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content + Sticky TOC -->
+  <main class="mx-auto -mt-6 max-w-[1100px] px-4 pb-20 sm:px-6">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <!-- Sticky Table of Contents -->
+      <aside class="hidden lg:col-span-3 lg:block">
+        <nav aria-label="Terms of Service sections" class="sticky top-8 rounded-2xl border border-zinc-200/85 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+          <p class="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-400">On this page</p>
+          <ul class="space-y-2 text-xs font-medium text-zinc-600">
+            <li><a href="#acceptance" class="block transition-colors hover:text-[#141314]">1. Acceptance of Terms</a></li>
+            <li><a href="#platform" class="block transition-colors hover:text-[#141314]">2. The LeapAtlas Service</a></li>
+            <li><a href="#accounts" class="block transition-colors hover:text-[#141314]">3. Accounts &amp; Security</a></li>
+            <li><a href="#ai-ownership" class="block transition-colors hover:text-[#141314]">4. AI &amp; Applicant Control</a></li>
+            <li><a href="#content" class="block transition-colors hover:text-[#141314]">5. Your Content &amp; Vault</a></li>
+            <li><a href="#billing" class="block transition-colors hover:text-[#141314]">6. Subscriptions &amp; Services</a></li>
+            <li><a href="#acceptable-use" class="block transition-colors hover:text-[#141314]">7. Acceptable Use</a></li>
+            <li><a href="#no-guarantee" class="block transition-colors hover:text-[#141314]">8. Third-Party Portals</a></li>
+            <li><a href="#liability" class="block transition-colors hover:text-[#141314]">9. Disclaimers &amp; Liability</a></li>
+            <li><a href="#termination" class="block transition-colors hover:text-[#141314]">10. Termination &amp; Contact</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Document Body -->
+      <article class="rounded-3xl border border-zinc-200/85 bg-white p-6 shadow-[0_10px_35px_-18px_rgba(15,23,42,0.1)] sm:p-10 lg:col-span-9">
+        <div class="space-y-10 text-sm leading-7 text-zinc-600">
+
+          <section id="acceptance" class="scroll-mt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">1. Acceptance of Terms &amp; Eligibility</h2>
+            <p class="mt-3">
+              By creating an account or accessing LeapAtlas (<span class="font-medium text-[#141314]">leapatlas.org</span>), you agree to be bound by these Terms of Service and our <a href="{% url 'accounts:privacy' %}" class="font-semibold text-sky-700 underline underline-offset-4">Privacy Policy</a>. If you do not agree to these Terms, please do not use the platform.
+            </p>
+            <p class="mt-3">
+              You must be at least 16 years old (or the age of digital consent in your jurisdiction) and legally capable of entering into a binding agreement to create a LeapAtlas account.
+            </p>
+          </section>
+
+          <section id="platform" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">2. Description of the LeapAtlas Service</h2>
+            <p class="mt-3">
+              LeapAtlas provides a structured workspace to help postgraduate applicants discover verified funding opportunities, evaluate eligibility and profile fit, organise personal evidence in a private Document Vault and STAR Story Bank, track deadlines, and draft tailored application materials with grounded AI assistance. We also offer optional paid subscriptions and human-assisted application review services.
+            </p>
+          </section>
+
+          <section id="accounts" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">3. Account Registration &amp; Security</h2>
+            <ul class="mt-3 list-disc space-y-2 pl-5">
+              <li>You agree to provide accurate, truthful, and current information during registration and onboarding.</li>
+              <li>You are responsible for safeguarding your login credentials and for all activity conducted under your account.</li>
+              <li>Accounts are personal and non-transferable. You may not share a single account across multiple applicants or resell platform access.</li>
+              <li>Notify us immediately at <a href="mailto:support@leapatlas.org" class="font-semibold text-[#141314] underline underline-offset-4">support@leapatlas.org</a> if you suspect unauthorized access to your account.</li>
+            </ul>
+          </section>
+
+          <section id="ai-ownership" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">4. Grounded AI, Academic Integrity &amp; Applicant Control</h2>
+            <div class="mt-4 rounded-2xl border border-sky-200/80 bg-sky-50/60 p-4 text-xs leading-6 text-zinc-700">
+              <strong class="text-[#141314]">Human-in-the-Loop Principle:</strong> LeapAtlas is a drafting and organisation assistant—not an automated submission bot. LeapAtlas never submits scholarship applications on your behalf.
+            </div>
+            <ul class="mt-4 list-disc space-y-2 pl-5">
+              <li><strong class="text-[#141314]">Verification Responsibility:</strong> You are solely responsible for reviewing, editing, fact-checking, and approving every draft, statement, CV, or eligibility summary before submitting it to any university or scholarship committee.</li>
+              <li><strong class="text-[#141314]">Truthfulness &amp; Integrity:</strong> You must ensure that all submitted application materials truthfully represent your own academic history, achievements, and experiences, and comply with each scholarship provider’s rules regarding writing assistance and AI disclosure.</li>
+            </ul>
+          </section>
+
+          <section id="content" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">5. Your Content &amp; Document Vault</h2>
+            <p class="mt-3">
+              You retain full ownership of all personal information, essays, STAR stories, and documents you upload or create in LeapAtlas (“User Content”). By using the platform, you grant LeapAtlas a limited, revocable, non-exclusive license to store, process, and display your User Content solely as necessary to operate the workspace, run AI requests you initiate, and fulfill any human review services you purchase.
+            </p>
+          </section>
+
+          <section id="billing" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">6. Subscriptions, Payments &amp; Paid Assistance Services</h2>
+            <ul class="mt-3 list-disc space-y-2 pl-5">
+              <li><strong class="text-[#141314]">Free &amp; Paid Plans:</strong> Creating a profile and getting started on LeapAtlas is free. Expanded opportunity access, higher active application limits, and increased AI usage require a paid subscription tier as displayed on our pricing page.</li>
+              <li><strong class="text-[#141314]">Payment Processing:</strong> All payments are securely processed via Paystack (or our authorized payment gateway). Plan activations occur upon server-side verification of your transaction.</li>
+              <li><strong class="text-[#141314]">Pay-Per-Application Assistance:</strong> Optional human review or editing orders are scoped to the specific service description purchased. Once a reviewer has begun work or delivered feedback, fees are generally non-refundable, except in cases of duplicate billing or failure to deliver the agreed service.</li>
+              <li><strong class="text-[#141314]">Cancellations:</strong> You may cancel a recurring subscription at any time; access continues through the end of your current paid billing period.</li>
+            </ul>
+          </section>
+
+          <section id="acceptable-use" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">7. Acceptable Use &amp; Prohibited Conduct</h2>
+            <p class="mt-3">When using LeapAtlas, you agree not to:</p>
+            <ul class="mt-3 list-disc space-y-2 pl-5">
+              <li>Fabricate academic credentials, forge transcripts or recommendation letters, or use the platform to commit application fraud.</li>
+              <li>Attempt to bypass plan limits, access another user’s workspace, probe system vulnerabilities, or scrape our curated scholarship database at scale.</li>
+              <li>Upload malware, harmful scripts, or unlawful, infringing, or abusive content to the Document Vault.</li>
+              <li>Interfere with the stability, rate limits, or security of our servers and APIs.</li>
+            </ul>
+          </section>
+
+          <section id="no-guarantee" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">8. Third-Party Scholarship Portals &amp; No Guarantee of Award</h2>
+            <p class="mt-3">
+              LeapAtlas curates scholarship details and links to official external portals for convenience. Scholarship providers may change deadlines, funding amounts, or eligibility requirements without notice—you should always verify final requirements on the official scholarship portal.
+            </p>
+            <p class="mt-3">
+              While LeapAtlas helps you prepare clearer, better-organised applications, <strong class="text-[#141314]">we do not guarantee scholarship selection, university admission, or visa approval</strong>, as all funding decisions rest solely with independent awarding bodies.
+            </p>
+          </section>
+
+          <section id="liability" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">9. Intellectual Property, Disclaimers &amp; Limitation of Liability</h2>
+            <p class="mt-3">
+              The LeapAtlas platform, brand marks, software architecture, templates, and curated directory design are the exclusive property of LeapAtlas and protected by applicable intellectual property laws.
+            </p>
+            <p class="mt-3">
+              The service is provided on an “as is” and “as available” basis. To the maximum extent permitted by law, LeapAtlas disclaims all implied warranties and shall not be liable for indirect, incidental, or consequential damages—including missed scholarship deadlines, rejected applications, or temporary third-party service outages. Our aggregate liability for any claim relating to the service will not exceed the total fees you paid to LeapAtlas during the 12 months preceding the claim.
+            </p>
+          </section>
+
+          <section id="termination" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">10. Termination, Changes &amp; Contact</h2>
+            <p class="mt-3">
+              We may suspend or terminate accounts that violate these Terms or engage in fraudulent or abusive behavior. You may stop using LeapAtlas and request account deletion at any time.
+            </p>
+            <p class="mt-3">
+              We may revise these Terms from time to time. Continued use of LeapAtlas after revised Terms take effect constitutes acceptance of the updated Terms.
+            </p>
+            <div class="mt-4 rounded-2xl border border-zinc-200/85 bg-[#fafafa] p-5">
+              <p class="font-semibold text-[#141314]">Questions about these Terms?</p>
+              <p class="mt-1 text-xs text-zinc-600">
+                Email: <a href="mailto:support@leapatlas.org" class="font-semibold text-sky-700 hover:underline">support@leapatlas.org</a><br>
+                Website: <a href="{% url 'accounts:landing' %}" class="font-semibold text-sky-700 hover:underline">leapatlas.org</a>
+              </p>
+            </div>
+          </section>
+
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-zinc-200/80 bg-white">
+    <div class="mx-auto flex max-w-[1100px] flex-col items-center justify-between gap-4 px-4 py-7 text-xs text-zinc-500 sm:flex-row sm:px-6">
+      <p>&copy; 2026 LeapAtlas. All rights reserved.</p>
+      <div class="flex items-center gap-5 font-medium">
+        <a href="{% url 'accounts:landing' %}" class="hover:text-[#141314]">Home</a>
+        <a href="{% url 'accounts:privacy' %}" class="hover:text-[#141314]">Privacy Policy</a>
+        <a href="{% url 'accounts:login' %}" class="hover:text-[#141314]">Sign in</a>
+        <a href="{% url 'accounts:register' %}" class="font-semibold text-[#141314] hover:text-sky-700">Create account</a>
+      </div>
+    </div>
+  </footer>
+</div>
+{% endblock %}
+

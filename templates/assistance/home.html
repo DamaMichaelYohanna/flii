@@ -1,33 +1,187 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Paid Assistance & 1-on-1 Mentorship | LeapAtlas{% endblock %}
 
+{% block extra_head %}
+<style>
+  .la-assist-public-root {
+    font-family: 'Google Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    background-color: #f9f8f8;
+    color: #171617;
+  }
+  .la-assist-public-sky {
+    background: linear-gradient(180deg, #98bce1 0%, #a8c6e4 32%, #bdd3e6 62%, #d8dce0 84%, #f9f8f8 100%);
+  }
+  .skyline-header {
+    transition: max-width 360ms cubic-bezier(0.16, 1, 0.3, 1),
+                padding 360ms cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 300ms ease,
+                border-color 300ms ease,
+                box-shadow 300ms ease;
+  }
+  .skyline-header.is-scrolled {
+    max-width: 960px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98),
+                0 12px 36px -10px rgba(15, 23, 42, 0.14),
+                0 0 0 1px rgba(0, 0, 0, 0.04);
+    padding: 0.45rem 0.75rem 0.45rem 1.25rem;
+  }
+  .skyline-header img,
+  .skyline-footer-logo img {
+    mix-blend-mode: multiply;
+  }
+  .la-assist-hero {
+    background: linear-gradient(135deg, #dcecf7 0%, #edf5fb 48%, #ffffff 100%);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
+                0 16px 40px -20px rgba(11, 53, 88, 0.14),
+                0 0 0 1px rgba(11, 53, 88, 0.06);
+  }
+  .la-assist-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid rgba(228, 228, 231, 0.9);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 260ms ease,
+                border-color 220ms ease;
+    overflow: hidden;
+  }
+  .la-assist-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 240ms ease;
+    background: radial-gradient(
+      280px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(18, 97, 160, 0.11),
+      transparent 70%
+    );
+    z-index: 0;
+  }
+  .la-assist-card:hover::before {
+    opacity: 1;
+  }
+  .la-assist-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(18, 97, 160, 0.38);
+    box-shadow: 0 0 0 1px rgba(18, 97, 160, 0.14),
+                0 18px 40px -14px rgba(11, 53, 88, 0.2),
+                0 0 28px -8px rgba(56, 189, 248, 0.24);
+  }
+  .la-assist-card > * {
+    position: relative;
+    z-index: 1;
+  }
+  .la-btn-navy {
+    background: linear-gradient(180deg, #124874 0%, #0b3558 100%);
+    color: #ffffff;
+    border: 1px solid rgba(11, 53, 88, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                0 8px 18px -8px rgba(11, 53, 88, 0.45);
+  }
+  .la-btn-navy:hover {
+    background: linear-gradient(180deg, #16568a 0%, #0e416b 100%);
+  }
+  .la-btn-orange {
+    background: linear-gradient(180deg, #f58d4b 0%, #ef7d37 100%);
+    color: #ffffff;
+    border: 1px solid rgba(239, 125, 55, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+                0 8px 18px -8px rgba(239, 125, 55, 0.45);
+  }
+  .la-btn-orange:hover {
+    background: linear-gradient(180deg, #f7985c 0%, #e5712b 100%);
+  }
+</style>
+{% endblock %}
+
 {% block content %}
-<div class="max-w-6xl mx-auto">
-    {% include "assistance/components/home_body.html" %}
+<div class="mx-auto max-w-6xl pb-10">
+    {% include "assistance/components/home_body.html" with in_app_shell=True %}
 </div>
 {% endblock %}
 
 {% block public_content %}
-<div class="min-h-screen bg-[#f8fafc] flex flex-col font-sans">
-    {% include "components/public_header.html" %}
+<div class="la-assist-public-root flex min-h-screen w-full flex-col overflow-x-clip antialiased">
+    <!-- Sticky Morphing Navigation Bar -->
+    <div class="sticky top-0 z-40 h-0 w-full overflow-visible">
+        <div class="w-full px-4 pt-3 sm:px-6 sm:pt-4">
+            <header id="skylineAssistHeader"
+                class="skyline-header mx-auto flex max-w-[1160px] items-center justify-between gap-4 rounded-full border border-transparent bg-transparent px-2 py-2.5">
+                <div class="flex shrink-0 items-center">
+                    {% include "components/logo.html" with size="sm" %}
+                </div>
+                <nav aria-label="Primary navigation" class="hidden items-center gap-1 lg:flex">
+                    <a href="{% url 'opportunities:list' %}" class="whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#242326]/85 hover:bg-white/60 hover:text-[#111011]">Scholarships</a>
+                    <a href="{% url 'opportunities_hub:list' %}" class="whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#242326]/85 hover:bg-white/60 hover:text-[#111011]">Opportunities</a>
+                    <a href="{% url 'guides:list' %}" class="whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#242326]/85 hover:bg-white/60 hover:text-[#111011]">Guides</a>
+                    <a href="/#how-it-works" class="whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#242326]/85 hover:bg-white/60 hover:text-[#111011]">How it works</a>
+                    <a href="/#faq" class="whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#242326]/85 hover:bg-white/60 hover:text-[#111011]">FAQs</a>
+                </nav>
+                <div class="flex shrink-0 items-center gap-2">
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard:index' %}" class="la-btn-navy inline-flex whitespace-nowrap items-center gap-1.5 rounded-full px-5 py-2 text-[13.5px] font-medium">
+                        <span>Dashboard</span>
+                        <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+                    </a>
+                    {% else %}
+                    <a href="{% url 'accounts:login' %}" class="hidden whitespace-nowrap rounded-full px-3.5 py-2 text-[13.5px] font-medium text-[#242326]/85 hover:bg-white/50 sm:inline-flex">Sign in</a>
+                    <a href="{% url 'accounts:register' %}" class="la-btn-navy inline-flex whitespace-nowrap items-center gap-1.5 rounded-full px-5 py-2 text-[13.5px] font-medium">Start for free</a>
+                    {% endif %}
+                </div>
+            </header>
+        </div>
+    </div>
 
-    <!-- Public Main Container -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-8 md:py-12">
-        {% include "assistance/components/home_body.html" %}
-    </main>
+    <div class="la-assist-public-sky pt-[84px] pb-8 sm:pt-[96px]">
+        <main class="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
+            {% include "assistance/components/home_body.html" %}
+        </main>
+    </div>
 
-    <!-- Public Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-20">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-            <div class="flex items-center gap-2">
-                <span class="font-extrabold text-[#102a43] text-sm">LeapAtlas Assistance</span>
-                <span>&bull; Admissions-grade guidance from senior scholars</span>
+    <!-- Harmonized Skyline Footer -->
+    <footer class="mt-auto border-t border-zinc-200/80 bg-[#f9f8f8]">
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-zinc-500 sm:flex-row sm:px-6">
+            <div class="skyline-footer-logo flex items-center gap-3">
+                {% include "components/logo.html" with size="sm" %}
+                <span class="hidden text-zinc-300 sm:inline">|</span>
+                <span class="hidden sm:inline">Admissions-grade guidance from senior scholars</span>
             </div>
-            <div>
-                &copy; 2026 LeapAtlas. All rights reserved.
+            <div class="flex flex-wrap items-center justify-center gap-5 font-medium">
+                <a href="{% url 'accounts:landing' %}" class="hover:text-zinc-900">Home</a>
+                <a href="{% url 'opportunities:list' %}" class="hover:text-zinc-900">Scholarships</a>
+                <a href="{% url 'accounts:privacy' %}" class="hover:text-zinc-900">Privacy</a>
+                <a href="{% url 'accounts:terms' %}" class="hover:text-zinc-900">Terms</a>
             </div>
         </div>
     </footer>
 </div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function () {
+    const header = document.getElementById('skylineAssistHeader');
+    if (header) {
+        const onScroll = () => header.classList.toggle('is-scrolled', (window.scrollY || 0) > 40);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+    }
+    document.querySelectorAll('.la-assist-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        }, { passive: true });
+    });
+})();
+</script>
 {% endblock %}

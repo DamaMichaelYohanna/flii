@@ -7,6 +7,8 @@ app_name = 'accounts'
 
 urlpatterns = [
     path('', views.landing_page_view, name='landing'),
+    path('privacy/', views.privacy_policy_view, name='privacy'),
+    path('terms/', views.terms_of_service_view, name='terms'),
     path('register/', views.register_view, name='register'),
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),

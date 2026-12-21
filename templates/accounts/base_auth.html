@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_head %}
+<style>
+  .auth-skyline-root {
+    font-family: 'Google Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #98bce1 0%, #a8c6e4 28%, #bdd3e6 54%, #d8dce0 78%, #e9e2da 100%);
+    color: #171617;
+  }
+  .auth-skyline-root h1,
+  .auth-skyline-root h2 {
+    font-family: 'Clash Display', 'Google Sans', ui-sans-serif, sans-serif;
+    font-weight: 600;
+  }
+  .auth-skyline-logo img {
+    mix-blend-mode: multiply;
+  }
+  .auth-skyline-bezel {
+    background: rgba(255, 255, 255, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
+                0 22px 54px -18px rgba(15, 23, 42, 0.16),
+                0 0 0 1px rgba(0, 0, 0, 0.04);
+  }
+  .auth-skyline-back {
+    background: rgba(255, 255, 255, 0.65);
+    color: #181617;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                0 6px 20px -8px rgba(15, 23, 42, 0.14);
+  }
+  .auth-skyline-back:hover {
+    background: rgba(255, 255, 255, 0.9);
+  }
+  .auth-skyline-primary-btn {
+    background: linear-gradient(180deg, #312d2f 0%, #1d1a1b 52%, #110f10 100%);
+    color: #ffffff;
+    border: 1px solid rgba(58, 54, 56, 0.72);
+    box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+                inset 0 -1px 1px rgba(0, 0, 0, 0.45),
+                0 12px 28px -8px rgba(18, 16, 17, 0.45),
+                0 2px 6px rgba(18, 16, 17, 0.18);
+  }
+  .auth-skyline-primary-btn:hover {
+    background: linear-gradient(180deg, #3a3538 0%, #242022 52%, #161314 100%);
+  }
+
+  /* Harmonized Skyline form inputs */
+  .auth-skyline-card input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+    width: 100%;
+    border-radius: 12px !important;
+    border: 1px solid rgba(228, 228, 231, 0.95) !important;
+    background-color: #fafafa !important;
+    padding: 0.65rem 0.95rem !important;
+    font-size: 0.875rem !important;
+    color: #141314 !important;
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .auth-skyline-card input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])::placeholder {
+    color: #a1a1aa;
+  }
+  .auth-skyline-card input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):focus {
+    background-color: #ffffff !important;
+    border-color: #18181b !important;
+    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08) !important;
+    outline: none !important;
+  }
+</style>
+{% block auth_extra_head %}{% endblock %}
+{% endblock %}
+
+{% block public_content %}
+<div class="auth-skyline-root relative flex min-h-screen w-full flex-col justify-start overflow-x-clip px-4 py-8 antialiased sm:px-6 sm:py-12 lg:px-8">
+  <!-- Layer 1: Soft Sky Photo Texture -->
+  <img
+    src="https://cdn.21st.dev/assets/mirror/59/59fd4f635cf48b4a9f4997f5ec73cf14f851954e44f2cdfd673818c98288c9ae.jpg"
+    alt=""
+    aria-hidden="true"
+    style="mask-image: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 70%, rgba(0,0,0,0) 100%); -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 70%, rgba(0,0,0,0) 100%);"
+    class="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center opacity-35 mix-blend-screen"
+  >
+
+  <!-- Layer 2: Volumetric Clouds -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-12 z-[1] mx-auto max-w-[1600px]">
+    <div class="absolute -left-40 top-6 h-[260px] w-[480px] opacity-85 sm:-left-24 sm:h-[320px] sm:w-[580px]">
+      <svg viewBox="0 0 560 320" fill="none" class="h-full w-full select-none">
+        <defs><filter id="authCloudL" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22" /></filter></defs>
+        <g filter="url(#authCloudL)" class="fill-[#bfd4ea]/60"><ellipse cx="165" cy="236" rx="185" ry="42" /><ellipse cx="320" cy="244" rx="165" ry="34" /></g>
+        <g filter="url(#authCloudL)" class="fill-white/85"><ellipse cx="85" cy="182" rx="125" ry="58" /><ellipse cx="190" cy="158" rx="140" ry="64" /><ellipse cx="305" cy="186" rx="130" ry="52" /><ellipse cx="230" cy="212" rx="235" ry="46" /></g>
+        <g filter="url(#authCloudL)" class="fill-white"><ellipse cx="178" cy="134" rx="92" ry="38" /><ellipse cx="282" cy="162" rx="84" ry="32" /></g>
+      </svg>
+    </div>
+    <div class="absolute -right-40 top-2 h-[260px] w-[480px] opacity-85 sm:-right-24 sm:h-[320px] sm:w-[580px]">
+      <svg viewBox="0 0 560 320" fill="none" class="h-full w-full -scale-x-100 select-none">
+        <defs><filter id="authCloudR" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22" /></filter></defs>
+        <g filter="url(#authCloudR)" class="fill-[#bfd4ea]/60"><ellipse cx="165" cy="236" rx="185" ry="42" /><ellipse cx="320" cy="244" rx="165" ry="34" /></g>
+        <g filter="url(#authCloudR)" class="fill-white/85"><ellipse cx="85" cy="182" rx="125" ry="58" /><ellipse cx="190" cy="158" rx="140" ry="64" /><ellipse cx="305" cy="186" rx="130" ry="52" /><ellipse cx="230" cy="212" rx="235" ry="46" /></g>
+        <g filter="url(#authCloudR)" class="fill-white"><ellipse cx="178" cy="134" rx="92" ry="38" /><ellipse cx="282" cy="162" rx="84" ry="32" /></g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Layer 3: Subtle Optical Grain -->
+  <svg aria-hidden="true" class="pointer-events-none absolute inset-0 z-[2] h-full w-full opacity-[0.024]">
+    <filter id="authSkylineGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#authSkylineGrain)" />
+  </svg>
+
+  <!-- Main Auth Container -->
+  <div class="relative z-10 my-auto mx-auto w-full {% block auth_max_width %}max-w-md{% endblock %}">
+    <!-- Back Button -->
+    <div class="mb-5">
+      {% block auth_back %}
+      <a href="{% url 'accounts:landing' %}"
+        class="auth-skyline-back inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium backdrop-blur-md transition-all hover:-translate-y-[1px]">
+        <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+        <span>Back to Home</span>
+      </a>
+      {% endblock %}
+    </div>
+
+    <!-- Centered Logo & Heading -->
+    <div class="mb-6 text-center">
+      <div class="auth-skyline-logo inline-flex items-center justify-center">
+        {% include "components/logo.html" with size="lg" %}
+      </div>
+      {% block auth_header %}{% endblock %}
+    </div>
+
+    <!-- Frosted Glass Outer Bezel + Crisp White Card -->
+    <div class="auth-skyline-bezel rounded-[26px] p-2 backdrop-blur-md">
+      <div class="auth-skyline-card rounded-[19px] border border-zinc-200/85 bg-white px-6 py-7 sm:px-8 sm:py-8">
+        {% block auth_card %}{% endblock %}
+      </div>
+    </div>
+
+    <!-- Footer Note & Legal Links -->
+    <div class="mt-6 pb-4 text-center text-xs text-[#353940]/85 space-y-2">
+      {% block auth_footer %}
+      <p>Protected by LeapAtlas Intelligent Workspace &copy; 2026</p>
+      {% endblock %}
+      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11.5px] font-medium text-[#353940]/80">
+        <a href="{% url 'accounts:terms' %}" class="underline decoration-zinc-400/70 underline-offset-4 transition-colors hover:text-[#141314] hover:decoration-[#141314]">Terms of Service</a>
+        <span aria-hidden="true" class="text-zinc-400">&middot;</span>
+        <a href="{% url 'accounts:privacy' %}" class="underline decoration-zinc-400/70 underline-offset-4 transition-colors hover:text-[#141314] hover:decoration-[#141314]">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

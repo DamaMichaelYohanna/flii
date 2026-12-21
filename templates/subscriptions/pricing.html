@@ -1,66 +1,185 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Plans & Pricing | LeapAtlas{% endblock %}
 {% block meta_description %}Simple, transparent pricing for scholarship applicants. Unlimited opportunity discovery, profile matching, and grounded AI assistance.{% endblock %}
 
+{% block extra_head %}
+<style>
+  .la-pricing-hero {
+    background: linear-gradient(135deg, #dcecf7 0%, #edf5fb 48%, #ffffff 100%);
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98),
+                0 16px 40px -20px rgba(11, 53, 88, 0.14),
+                0 0 0 1px rgba(11, 53, 88, 0.06);
+  }
+  .la-plan-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid rgba(228, 228, 231, 0.9);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 260ms ease,
+                border-color 220ms ease;
+    overflow: hidden;
+  }
+  .la-plan-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 240ms ease;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(18, 97, 160, 0.12),
+      transparent 70%
+    );
+    z-index: 0;
+  }
+  .la-plan-card:hover::before {
+    opacity: 1;
+  }
+  .la-plan-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(18, 97, 160, 0.38);
+    box-shadow: 0 0 0 1px rgba(18, 97, 160, 0.14),
+                0 18px 40px -14px rgba(11, 53, 88, 0.2),
+                0 0 28px -8px rgba(56, 189, 248, 0.26);
+  }
+  .la-plan-card > * {
+    position: relative;
+    z-index: 1;
+  }
+  .la-plan-popular {
+    position: relative;
+    background: linear-gradient(155deg, #0b3558 0%, #0e426c 55%, #1261a0 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 22px 48px -16px rgba(11, 53, 88, 0.52),
+                0 0 36px -10px rgba(239, 125, 55, 0.3);
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 260ms ease;
+    overflow: hidden;
+  }
+  .la-plan-popular:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 56px -16px rgba(11, 53, 88, 0.6),
+                0 0 44px -8px rgba(239, 125, 55, 0.42);
+  }
+  .la-btn-navy {
+    background: linear-gradient(180deg, #124874 0%, #0b3558 100%);
+    color: #ffffff;
+    border: 1px solid rgba(11, 53, 88, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                0 8px 18px -8px rgba(11, 53, 88, 0.45);
+  }
+  .la-btn-navy:hover {
+    background: linear-gradient(180deg, #16568a 0%, #0e416b 100%);
+  }
+  .la-btn-orange {
+    background: linear-gradient(180deg, #f58d4b 0%, #ef7d37 100%);
+    color: #ffffff;
+    border: 1px solid rgba(239, 125, 55, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+                0 8px 18px -8px rgba(239, 125, 55, 0.5);
+  }
+  .la-btn-orange:hover {
+    background: linear-gradient(180deg, #f7985c 0%, #e5712b 100%);
+  }
+</style>
+{% endblock %}
+
 {% block content %}
-<div class="max-w-6xl mx-auto space-y-12 py-6">
-    <!-- Minimalist Header -->
-    <div class="text-center max-w-xl mx-auto space-y-3">
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Plans & Pricing
-        </h1>
-        <p class="text-slate-500 text-sm">
-            Predictable, transparent pricing for your scholarship applications. Upgrade or cancel anytime.
-        </p>
-    </div>
+<div class="mx-auto max-w-6xl space-y-8 pb-12">
+
+    <!-- Skyline Hero Header -->
+    <section class="la-pricing-hero rounded-3xl p-7 text-center sm:p-10">
+        <div class="mx-auto max-w-2xl space-y-3">
+            <div class="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/75 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0b3558] backdrop-blur-sm">
+                <i data-lucide="zap" class="h-3.5 w-3.5 text-[#ef7d37]"></i>
+                <span>Simple, Transparent Plans</span>
+            </div>
+            <h1 class="text-3xl leading-tight tracking-[-0.03em] text-[#141314] sm:text-4xl lg:text-[44px]">
+                Plans &amp; Pricing
+            </h1>
+            <p class="mx-auto max-w-xl text-xs leading-relaxed text-[#353940] sm:text-sm">
+                Predictable pricing built for ambitious postgraduate applicants. Unlock unlimited tracking, full scholarship matching, and expanded grounded AI drafting.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-2 text-[11px] font-medium text-zinc-700">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-white/90 bg-white/80 px-3 py-1">
+                    <i data-lucide="shield-check" class="h-3.5 w-3.5 text-emerald-600"></i> Paystack Secured
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-white/90 bg-white/80 px-3 py-1">
+                    <i data-lucide="check-circle-2" class="h-3.5 w-3.5 text-[#1261a0]"></i> Cancel Anytime
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-white/90 bg-white/80 px-3 py-1">
+                    <i data-lucide="sparkles" class="h-3.5 w-3.5 text-[#ef7d37]"></i> Instant Activation
+                </span>
+            </div>
+        </div>
+    </section>
 
     <!-- Pricing Cards Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
         {% for plan in plans %}
-        <div class="bg-white rounded-2xl border {% if plan.is_popular %}border-[#0b3558] shadow-md ring-1 ring-[#0b3558]{% elif current_plan_code == plan.plan_code %}border-slate-800 shadow-sm{% else %}border-slate-200 hover:border-slate-300{% endif %} transition-all flex flex-col justify-between overflow-hidden">
-            
-            <div class="p-6 flex-1 flex flex-col justify-between">
+        <article class="{% if plan.is_popular %}la-plan-popular text-white{% else %}la-plan-card{% endif %} flex flex-col justify-between rounded-3xl p-6">
+            {% if plan.is_popular %}
+            <div aria-hidden="true" class="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#ef7d37]/25 blur-2xl"></div>
+            <div aria-hidden="true" class="pointer-events-none absolute -bottom-12 -left-10 h-32 w-32 rounded-full bg-sky-300/20 blur-2xl"></div>
+            {% endif %}
+
+            <div class="relative z-10 flex flex-1 flex-col justify-between">
                 <div>
                     <!-- Plan Tier & Badge -->
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">{{ plan.get_tier_display }}</span>
+                    <div class="mb-3 flex items-center justify-between gap-2">
+                        <span class="text-[10.5px] font-semibold uppercase tracking-[0.12em] {% if plan.is_popular %}text-blue-200{% else %}text-zinc-400{% endif %}">
+                            {{ plan.get_tier_display }}
+                        </span>
                         {% if plan.is_popular %}
-                        <span class="text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white px-2 py-0.5 rounded-full">
+                        <span class="rounded-full border border-[#ffaa73]/40 bg-[#ef7d37] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white shadow-sm">
                             Popular
                         </span>
                         {% elif current_plan_code == plan.plan_code %}
-                        <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full">
+                        <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
                             Current
                         </span>
                         {% endif %}
                     </div>
 
-                    <h3 class="text-lg font-bold text-slate-900">{{ plan.name }}</h3>
-                    <p class="text-xs text-slate-500 mt-0.5 min-h-[32px]">{{ plan.tagline }}</p>
+                    <h2 class="text-lg font-bold tracking-[-0.02em] {% if plan.is_popular %}text-white{% else %}text-[#141314]{% endif %}" style="font-family: 'Google Sans', 'Plus Jakarta Sans', sans-serif;">
+                        {{ plan.name }}
+                    </h2>
+                    <p class="mt-1 min-h-[34px] text-xs leading-relaxed {% if plan.is_popular %}text-blue-100/85{% else %}text-zinc-500{% endif %}">
+                        {{ plan.tagline }}
+                    </p>
 
-                    <!-- Price Display -->
-                    <div class="mt-4 pb-4 border-b border-slate-100">
+                    <!-- Price Band -->
+                    <div class="mt-4 rounded-2xl border px-4 py-3.5 {% if plan.is_popular %}border-white/15 bg-white/[0.08]{% else %}border-zinc-200/75 bg-[#fafafa]{% endif %}">
                         <div class="flex items-baseline gap-1">
-                            <span class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ plan.formatted_price }}</span>
+                            <span class="text-2xl font-bold tracking-[-0.03em] tabular-nums sm:text-3xl {% if plan.is_popular %}text-white{% else %}text-[#141314]{% endif %}">
+                                {{ plan.formatted_price }}
+                            </span>
                             {% if plan.price > 0 %}
-                            <span class="text-xs text-slate-500 font-medium">
+                            <span class="text-xs font-medium {% if plan.is_popular %}text-blue-200{% else %}text-zinc-500{% endif %}">
                                 / {% if plan.billing_cycle == 'monthly' %}mo{% elif plan.billing_cycle == 'three_month' %}3 mos{% elif plan.billing_cycle == 'annual' %}yr{% else %}term{% endif %}
                             </span>
                             {% endif %}
                         </div>
                         {% if plan.plan_code == 'three_month' %}
-                        <div class="text-[11px] font-semibold text-teal-700 mt-1">Save 17% vs. monthly</div>
+                        <div class="mt-1.5 inline-flex rounded-full px-2 py-0.5 text-[10.5px] font-semibold {% if plan.is_popular %}bg-emerald-400/20 text-emerald-200{% else %}bg-emerald-50 text-emerald-700{% endif %}">
+                            Save 17% vs. monthly
+                        </div>
                         {% elif plan.plan_code == 'annual' %}
-                        <div class="text-[11px] font-semibold text-teal-700 mt-1">Save 44% vs. monthly</div>
+                        <div class="mt-1.5 inline-flex rounded-full px-2 py-0.5 text-[10.5px] font-semibold {% if plan.is_popular %}bg-emerald-400/20 text-emerald-200{% else %}bg-emerald-50 text-emerald-700{% endif %}">
+                            Save 44% vs. monthly
+                        </div>
                         {% endif %}
                     </div>
 
-                    <!-- Concise Features List -->
-                    <ul class="mt-5 space-y-2.5 text-xs text-slate-600">
+                    <!-- Features List -->
+                    <ul class="mt-5 space-y-2.5 text-xs {% if plan.is_popular %}text-blue-50/90{% else %}text-zinc-600{% endif %}">
                         {% for feat in plan.features_list %}
                         <li class="flex items-start gap-2.5">
-                            <i data-lucide="check" class="w-4 h-4 text-slate-900 flex-shrink-0 mt-0.5"></i>
+                            <i data-lucide="check-circle-2" class="mt-0.5 h-3.5 w-3.5 shrink-0 {% if plan.is_popular %}text-orange-300{% else %}text-emerald-600{% endif %}"></i>
                             <span class="leading-snug">{{ feat }}</span>
                         </li>
                         {% endfor %}
@@ -68,41 +187,62 @@
                 </div>
 
                 <!-- CTA Button -->
-                <div class="pt-6 mt-6 border-t border-slate-100">
+                <div class="mt-6 border-t pt-5 {% if plan.is_popular %}border-white/15{% else %}border-zinc-100{% endif %}">
                     {% if current_plan_code == plan.plan_code %}
-                    <a href="{% url 'subscriptions:manage' %}" class="w-full py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5">
-                        <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                    <a href="{% url 'subscriptions:manage' %}"
+                        class="inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold transition-colors {% if plan.is_popular %}bg-white/15 text-white hover:bg-white/25{% else %}border border-zinc-200 bg-[#fafafa] text-[#141314] hover:bg-zinc-100{% endif %}">
+                        <i data-lucide="settings" class="h-3.5 w-3.5"></i>
                         <span>Manage Plan</span>
                     </a>
                     {% elif plan.is_free %}
-                    <button disabled class="w-full py-2.5 px-3 bg-slate-50 text-slate-400 font-medium text-xs rounded-xl border border-slate-200/60 cursor-default">
+                    <button disabled
+                        class="w-full cursor-default rounded-full border border-zinc-200/80 bg-[#fafafa] px-4 py-2.5 text-xs font-medium text-zinc-400">
                         Included by Default
                     </button>
                     {% else %}
-                    <a href="{% url 'subscriptions:checkout' plan.id %}" class="w-full py-2.5 px-3 {% if plan.is_popular %}bg-[#0b3558] hover:bg-[#1261a0] text-white{% else %}bg-slate-900 hover:bg-slate-800 text-white{% endif %} font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+                    <a href="{% url 'subscriptions:checkout' plan.id %}"
+                        class="{% if plan.is_popular %}la-btn-orange{% else %}la-btn-navy{% endif %} inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-medium transition-transform duration-150 hover:-translate-y-[1px]">
                         <span>Subscribe</span>
-                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
                     </a>
                     {% endif %}
                 </div>
             </div>
-        </div>
+        </article>
         {% endfor %}
     </div>
 
-    <!-- Minimal Footnote & Pay-Per-Application Option -->
-    <div class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-        <div class="flex items-center gap-2">
-            <i data-lucide="lock" class="w-4 h-4 text-slate-400"></i>
+    <!-- Footnote & Pay-Per-Application Cross-Link -->
+    <section class="flex flex-col items-center justify-between gap-4 rounded-3xl border border-zinc-200/85 bg-white px-6 py-5 text-xs text-zinc-500 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:flex-row">
+        <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-zinc-200/80 bg-[#fafafa] text-[#0b3558]">
+                <i data-lucide="lock" class="h-4 w-4"></i>
+            </span>
             <span>Payments processed securely via Paystack. Cancel anytime in one click.</span>
         </div>
-        <div class="flex items-center gap-1.5 font-medium text-slate-700">
+        <div class="flex shrink-0 items-center gap-2 font-medium text-zinc-700">
             <span>Need individual document reviews?</span>
-            <a href="{% url 'assistance:home' %}" class="text-[#0b3558] hover:underline font-bold flex items-center gap-0.5">
+            <a href="{% url 'assistance:home' %}"
+                class="inline-flex items-center gap-1 rounded-full border border-sky-200/80 bg-sky-50 px-3.5 py-1.5 font-semibold text-[#0b3558] transition-colors hover:bg-sky-100">
                 <span>View Expert Services</span>
-                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
             </a>
         </div>
-    </div>
+    </section>
+
 </div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function () {
+    document.querySelectorAll('.la-plan-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        }, { passive: true });
+    });
+})();
+</script>
 {% endblock %}

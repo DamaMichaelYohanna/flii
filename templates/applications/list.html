@@ -2,73 +2,172 @@
 
 {% block title %}Application Workspaces | LeapAtlas{% endblock %}
 
+{% block extra_head %}
+<style>
+  .la-apps-hero {
+    background: linear-gradient(135deg, #dcecf7 0%, #edf5fb 48%, #ffffff 100%);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
+                0 16px 40px -20px rgba(11, 53, 88, 0.14),
+                0 0 0 1px rgba(11, 53, 88, 0.06);
+  }
+  .la-app-card {
+    background: #ffffff;
+    border: 1px solid rgba(228, 228, 231, 0.88);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 200ms ease,
+                border-color 200ms ease;
+  }
+  .la-app-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(18, 97, 160, 0.35);
+    box-shadow: 0 18px 40px -16px rgba(11, 53, 88, 0.12);
+  }
+  .la-btn-navy {
+    background: linear-gradient(180deg, #124874 0%, #0b3558 100%);
+    color: #ffffff;
+    border: 1px solid rgba(11, 53, 88, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                0 8px 18px -8px rgba(11, 53, 88, 0.45);
+  }
+  .la-btn-navy:hover {
+    background: linear-gradient(180deg, #16568a 0%, #0e416b 100%);
+  }
+  .la-btn-orange {
+    background: linear-gradient(180deg, #f58d4b 0%, #ef7d37 100%);
+    color: #ffffff;
+    border: 1px solid rgba(239, 125, 55, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+                0 8px 18px -8px rgba(239, 125, 55, 0.45);
+  }
+  .la-btn-orange:hover {
+    background: linear-gradient(180deg, #f7985c 0%, #e5712b 100%);
+  }
+</style>
+{% endblock %}
+
 {% block content %}
-<div class="max-w-7xl mx-auto space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <h1 class="text-2xl font-black text-slate-900 tracking-tight">Application Workspaces</h1>
-            <p class="text-xs text-slate-500 mt-0.5">Manage your active scholarship applications, track required documents, and draft responses.</p>
-        </div>
-        <a href="{% url 'opportunities:list' %}" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs rounded-xl shadow-sm transition-colors flex items-center gap-2 self-start">
-            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            Find New Opportunities
-        </a>
-    </div>
+<div class="mx-auto max-w-7xl space-y-6 pb-10">
 
-    {% if applications %}
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {% for app in applications %}
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between hover:border-teal-300 transition-all space-y-4">
-            <div class="space-y-3">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
-                        {{ app.get_status_display }}
+    <!-- Skyline Hero Header Card -->
+    <section class="la-apps-hero rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/75 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0b3558] backdrop-blur-sm">
+                    <i data-lucide="folder-kanban" class="h-3.5 w-3.5 text-[#ef7d37]"></i>
+                    <span>Active Pipeline</span>
+                </div>
+                <h1 class="text-2xl tracking-[-0.03em] text-[#141314] sm:text-3xl lg:text-4xl">
+                    Application Workspaces
+                </h1>
+                <p class="max-w-2xl text-xs leading-relaxed text-[#353940] sm:text-sm">
+                    Manage your active scholarship applications, bind verified vault documents, and draft grounded responses.
+                </p>
+                <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-medium">
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-white/90 bg-white/80 px-3 py-1 text-[#141314]">
+                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                        <strong class="tabular-nums">{{ total_count|default:applications.count }}</strong> Active Workspace{{ applications.count|pluralize }}
                     </span>
-                    <span class="text-xs font-medium text-slate-500">{{ app.opportunity.country }}</span>
-                </div>
-
-                <h3 class="font-bold text-slate-900 text-base line-clamp-2">
-                    <a href="{% url 'applications:detail' app.id %}" class="hover:text-teal-600">{{ app.opportunity.title }}</a>
-                </h3>
-
-                <p class="text-xs text-slate-500">{{ app.opportunity.provider }}</p>
-
-                <!-- Progress Bar -->
-                <div class="pt-2">
-                    <div class="flex items-center justify-between text-xs mb-1">
-                        <span class="text-slate-600">Readiness</span>
-                        <span class="font-bold text-teal-700">{{ app.progress_percentage }}%</span>
-                    </div>
-                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                        <div class="h-full bg-teal-500 rounded-full" style="width: {{ app.progress_percentage }}%"></div>
-                    </div>
-                </div>
-
-                <div class="text-[11px] text-slate-500 flex items-center justify-between pt-1">
-                    <span>{{ app.requirements.count }} checklist items</span>
-                    <span>Due: {{ app.opportunity.deadline|date:"M d, Y" }}</span>
+                    {% if not is_premium and tracking_limit %}
+                    <a href="{% url 'subscriptions:pricing' %}" class="inline-flex items-center gap-1.5 rounded-full border border-amber-200/80 bg-amber-50/90 px-3 py-1 text-amber-900 transition-colors hover:bg-amber-100">
+                        <i data-lucide="zap" class="h-3 w-3 text-[#ef7d37]"></i>
+                        <span class="tabular-nums">{{ current_count }} / {{ tracking_limit }} Free Slots</span>
+                    </a>
+                    {% endif %}
                 </div>
             </div>
 
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-600">{{ app.opportunity.days_remaining }} days left</span>
-                <a href="{% url 'applications:detail' app.id %}" class="px-4 py-2 bg-slate-900 hover:bg-teal-600 text-white font-semibold text-xs rounded-xl transition-colors">
-                    Open Workspace →
+            <div class="flex shrink-0 items-center gap-2.5">
+                <a href="{% url 'applications:tasks' %}"
+                    class="inline-flex items-center gap-1.5 rounded-full border border-white/90 bg-white/80 px-4 py-2.5 text-xs font-semibold text-[#0b3558] shadow-sm transition-colors hover:bg-white">
+                    <i data-lucide="check-square" class="h-3.5 w-3.5"></i>
+                    <span>Tasks &amp; Deadlines</span>
+                </a>
+                <a href="{% url 'opportunities:list' %}"
+                    class="la-btn-orange inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-medium transition-transform duration-150 hover:-translate-y-[1px]">
+                    <i data-lucide="plus-circle" class="h-4 w-4"></i>
+                    <span>Find New Opportunities</span>
                 </a>
             </div>
         </div>
+    </section>
+
+    <!-- Applications Grid -->
+    {% if applications %}
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {% for app in applications %}
+        <article class="la-app-card flex flex-col justify-between space-y-5 rounded-3xl p-6">
+            <div class="space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="rounded-full border border-sky-200/80 bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-[#0b3558]">
+                        {{ app.get_status_display }}
+                    </span>
+                    <span class="truncate rounded-full border border-zinc-200/80 bg-[#fafafa] px-2.5 py-0.5 text-[11px] font-medium text-zinc-600">
+                        {{ app.opportunity.country }}
+                    </span>
+                </div>
+
+                <div>
+                    <h2 class="line-clamp-2 text-base font-bold leading-snug tracking-[-0.015em] text-[#141314]" style="font-family: 'Google Sans', 'Plus Jakarta Sans', sans-serif;">
+                        <a href="{% url 'applications:detail' app.id %}" class="transition-colors hover:text-[#1261a0]">
+                            {{ app.opportunity.title }}
+                        </a>
+                    </h2>
+                    <p class="mt-1 truncate text-xs text-zinc-500">{{ app.opportunity.provider }}</p>
+                </div>
+
+                <!-- Readiness Progress -->
+                <div class="rounded-2xl border border-zinc-200/75 bg-[#fafafa] p-3.5">
+                    <div class="mb-1.5 flex items-center justify-between text-xs">
+                        <span class="font-medium text-zinc-600">Application Readiness</span>
+                        <span class="font-bold tabular-nums text-[#0b3558]">{{ app.progress_percentage }}%</span>
+                    </div>
+                    <div class="h-2 w-full overflow-hidden rounded-full bg-zinc-200/80">
+                        <div class="h-full rounded-full bg-gradient-to-r from-[#0b3558] to-[#1261a0] transition-all duration-300" style="width: {{ app.progress_percentage }}%"></div>
+                    </div>
+                    <div class="mt-2.5 flex items-center justify-between text-[11px] text-zinc-500">
+                        <span class="inline-flex items-center gap-1">
+                            <i data-lucide="list-checks" class="h-3 w-3 text-zinc-400"></i>
+                            {{ app.requirements.count }} checklist items
+                        </span>
+                        <span class="font-medium">Due {{ app.opportunity.deadline|date:"M d, Y" }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-zinc-100 pt-4">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-600 tabular-nums">
+                    <i data-lucide="clock" class="h-3.5 w-3.5 text-[#ef7d37]"></i>
+                    {{ app.opportunity.days_remaining }} days left
+                </span>
+                <a href="{% url 'applications:detail' app.id %}"
+                    class="la-btn-navy inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition-transform duration-150 hover:-translate-y-[1px]">
+                    <span>Open Workspace</span>
+                    <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+                </a>
+            </div>
+        </article>
         {% endfor %}
     </div>
     {% else %}
-    <div class="p-12 text-center bg-white rounded-2xl border border-dashed border-slate-300">
-        <i data-lucide="folder-plus" class="w-12 h-12 text-slate-400 mx-auto mb-3"></i>
-        <h3 class="text-base font-bold text-slate-900">No active applications yet</h3>
-        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Explore verified scholarships and click 'Start Application' to open your first dedicated workspace.</p>
-        <a href="{% url 'opportunities:list' %}" class="inline-flex items-center gap-2 mt-4 px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold rounded-xl shadow-sm">
-            <i data-lucide="compass" class="w-4 h-4"></i>
-            Discover Scholarships
-        </a>
+    <div class="rounded-3xl border border-zinc-200/85 bg-white p-10 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-14">
+        <div class="mx-auto max-w-md rounded-2xl border border-dashed border-zinc-300/90 bg-[#fafafa] p-8">
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-200/80 bg-sky-50 text-[#0b3558]">
+                <i data-lucide="folder-plus" class="h-6 w-6"></i>
+            </div>
+            <h2 class="text-lg tracking-[-0.02em] text-[#141314]">No active applications yet</h2>
+            <p class="mt-1.5 text-xs leading-relaxed text-zinc-500">
+                Explore verified scholarships and click <strong>Start Application</strong> to open your first dedicated workspace.
+            </p>
+            <a href="{% url 'opportunities:list' %}"
+                class="la-btn-orange mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium transition-transform duration-150 hover:-translate-y-[1px]">
+                <i data-lucide="compass" class="h-4 w-4"></i>
+                <span>Discover Scholarships</span>
+            </a>
+        </div>
     </div>
     {% endif %}
+
 </div>
 {% endblock %}

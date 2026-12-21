@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Privacy Policy | LeapAtlas{% endblock %}
+{% block meta_description %}Learn how LeapAtlas collects, protects, isolates, and processes your applicant profile, documents, and scholarship workspace data.{% endblock %}
+
+{% block extra_head %}
+<style>
+  .legal-root {
+    font-family: 'Google Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    background-color: #f9f8f8;
+    color: #171617;
+  }
+  .legal-root h1,
+  .legal-root h2 {
+    font-family: 'Clash Display', 'Google Sans', ui-sans-serif, sans-serif;
+    font-weight: 600;
+  }
+  .legal-sky {
+    background: linear-gradient(180deg, #98bce1 0%, #a8c6e4 34%, #bdd3e6 68%, #f9f8f8 100%);
+  }
+  .legal-logo img {
+    mix-blend-mode: multiply;
+  }
+  .legal-pill {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 20px -8px rgba(15, 23, 42, 0.14);
+  }
+  .legal-pill:hover {
+    background: rgba(255, 255, 255, 0.95);
+  }
+</style>
+{% endblock %}
+
+{% block public_content %}
+<div class="legal-root min-h-screen w-full overflow-x-clip antialiased">
+  <!-- Atmospheric Sky Header -->
+  <header class="legal-sky relative w-full pb-14 pt-6 sm:pb-20 sm:pt-8">
+    <div class="mx-auto max-w-[1100px] px-4 sm:px-6">
+      <div class="flex items-center justify-between gap-4">
+        <a href="{% url 'accounts:login' %}"
+          onclick="if (window.history.length > 1 && document.referrer.startsWith(window.location.origin)) { event.preventDefault(); window.history.back(); }"
+          class="legal-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#181617] backdrop-blur-md transition-all hover:-translate-y-[1px]">
+          <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+          <span>Back</span>
+        </a>
+        <div class="legal-logo">
+          {% include "components/logo.html" with size="sm" %}
+        </div>
+        <a href="{% url 'accounts:terms' %}"
+          class="legal-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#181617] backdrop-blur-md transition-all hover:-translate-y-[1px]">
+          <span>Terms of Service</span>
+          <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </div>
+
+      <div class="mt-10 max-w-3xl sm:mt-14">
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/60 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1b365d] backdrop-blur-md">
+          <i data-lucide="shield-check" class="h-3.5 w-3.5 text-sky-700"></i>
+          Legal &amp; Data Protection
+        </span>
+        <h1 class="mt-4 text-3xl leading-tight tracking-[-0.03em] text-[#141314] sm:text-5xl">
+          Privacy Policy
+        </h1>
+        <p class="mt-3 text-sm leading-relaxed text-[#353940] sm:text-base">
+          How LeapAtlas collects, safeguards, isolates, and processes your personal information across our scholarship discovery, evidence vault, and grounded AI workspace.
+        </p>
+        <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#353940]/85">
+          <span>Effective Date: December 1, 2026</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Last Updated: December 21, 2026</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Contact: <a href="mailto:support@leapatlas.org" class="font-semibold text-[#141314] underline underline-offset-4">support@leapatlas.org</a></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content + Sticky TOC -->
+  <main class="mx-auto -mt-6 max-w-[1100px] px-4 pb-20 sm:px-6">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <!-- Sticky Table of Contents -->
+      <aside class="hidden lg:col-span-3 lg:block">
+        <nav aria-label="Privacy Policy sections" class="sticky top-8 rounded-2xl border border-zinc-200/85 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+          <p class="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-400">On this page</p>
+          <ul class="space-y-2 text-xs font-medium text-zinc-600">
+            <li><a href="#overview" class="block transition-colors hover:text-[#141314]">1. Overview &amp; Scope</a></li>
+            <li><a href="#data-collected" class="block transition-colors hover:text-[#141314]">2. Information We Collect</a></li>
+            <li><a href="#how-we-use" class="block transition-colors hover:text-[#141314]">3. How We Use Information</a></li>
+            <li><a href="#grounded-ai" class="block transition-colors hover:text-[#141314]">4. Grounded AI Processing</a></li>
+            <li><a href="#isolation" class="block transition-colors hover:text-[#141314]">5. Multi-Tenant Isolation</a></li>
+            <li><a href="#third-parties" class="block transition-colors hover:text-[#141314]">6. Subprocessors &amp; Sharing</a></li>
+            <li><a href="#retention" class="block transition-colors hover:text-[#141314]">7. Retention &amp; Deletion</a></li>
+            <li><a href="#your-rights" class="block transition-colors hover:text-[#141314]">8. Your Privacy Rights</a></li>
+            <li><a href="#security" class="block transition-colors hover:text-[#141314]">9. Security &amp; Cookies</a></li>
+            <li><a href="#contact" class="block transition-colors hover:text-[#141314]">10. Updates &amp; Contact</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Document Body -->
+      <article class="rounded-3xl border border-zinc-200/85 bg-white p-6 shadow-[0_10px_35px_-18px_rgba(15,23,42,0.1)] sm:p-10 lg:col-span-9">
+        <div class="space-y-10 text-sm leading-7 text-zinc-600">
+
+          <section id="overview" class="scroll-mt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">1. Overview &amp; Scope</h2>
+            <p class="mt-3">
+              LeapAtlas (“we”, “our”, or “us”) operates an AI-assisted scholarship discovery and postgraduate application workspace at <span class="font-medium text-[#141314]">leapatlas.org</span>. Because applying for postgraduate scholarships involves sensitive academic records, personal essays, and identity documents, we treat applicant privacy and data isolation as foundational engineering requirements.
+            </p>
+            <p class="mt-3">
+              This Privacy Policy explains what personal data we collect when you create an account, build your applicant profile, upload documents to your Vault, use our grounded AI tools, or purchase subscriptions and review services, and outlines the controls you have over your data.
+            </p>
+          </section>
+
+          <section id="data-collected" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">2. Information We Collect</h2>
+            <div class="mt-4 space-y-4">
+              <div class="rounded-xl border border-zinc-200/75 bg-[#fafafa] p-4">
+                <h3 class="font-semibold text-[#141314]">a. Account &amp; Authentication Information</h3>
+                <p class="mt-1">Name, email address, hashed password, email verification status, and authentication session logs when you register or sign in.</p>
+              </div>
+              <div class="rounded-xl border border-zinc-200/75 bg-[#fafafa] p-4">
+                <h3 class="font-semibold text-[#141314]">b. Applicant Profile &amp; STAR Story Bank</h3>
+                <p class="mt-1">Nationality, country of origin, education history, GPA/grades, employment history, skills, research interests, study goals, language proficiency scores, achievements, certifications, and STAR-format personal stories you voluntarily enter.</p>
+              </div>
+              <div class="rounded-xl border border-zinc-200/75 bg-[#fafafa] p-4">
+                <h3 class="font-semibold text-[#141314]">c. Private Document Vault Uploads</h3>
+                <p class="mt-1">Files you upload to organise your applications, such as CVs/resumes, academic transcripts, degree certificates, recommendation letters, language test reports, or passport biodata pages.</p>
+              </div>
+              <div class="rounded-xl border border-zinc-200/75 bg-[#fafafa] p-4">
+                <h3 class="font-semibold text-[#141314]">d. Billing &amp; Usage Information</h3>
+                <p class="mt-1">Subscription tier, payment transaction references, webhook verification records (we never store raw card numbers or CVVs), application tracking checklists, and audit logs of AI actions you request or approve.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="how-we-use" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">3. How We Use Your Information</h2>
+            <ul class="mt-3 list-disc space-y-2 pl-5">
+              <li><strong class="text-[#141314]">Scholarship Matching &amp; Eligibility Analysis:</strong> Comparing your verified profile attributes against curated scholarship eligibility criteria to compute Profile Fit scores and highlight gaps.</li>
+              <li><strong class="text-[#141314]">Workspace &amp; Deadline Management:</strong> Maintaining your application pipelines, requirement matrices, tasks, and deadline notifications.</li>
+              <li><strong class="text-[#141314]">Grounded Drafting Assistance:</strong> Compiling your verified profile and Story Bank context when you explicitly ask the AI assistant to draft or refine statements of purpose, essays, or CV bullets.</li>
+              <li><strong class="text-[#141314]">Paid Assistance Fulfillment:</strong> Delivering human-reviewed feedback or editing services only when you explicitly place a service order.</li>
+              <li><strong class="text-[#141314]">Security, Abuse Prevention &amp; Support:</strong> Protecting accounts from unauthorized access, enforcing plan entitlements, and responding to support inquiries.</li>
+            </ul>
+            <p class="mt-4 font-medium text-[#141314]">
+              We never sell your personal information, academic records, stories, or documents to third parties, advertisers, or data brokers.
+            </p>
+          </section>
+
+          <section id="grounded-ai" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">4. Grounded AI Processing &amp; Human-in-the-Loop Control</h2>
+            <p class="mt-3">
+              LeapAtlas is architected around <strong class="text-[#141314]">AI as Assistant, Human as Owner</strong>. When you invoke an AI feature (such as eligibility explanation, essay drafting, or agent tool assistance):
+            </p>
+            <ul class="mt-3 list-disc space-y-2 pl-5">
+              <li>Only the relevant subset of your verified profile, Story Bank, and target opportunity record is transmitted over encrypted HTTPS to our configured AI inference provider (such as Google Gemini API) strictly to fulfill your request.</li>
+              <li>Consequential actions require your explicit review and approval before taking effect, and AI interactions are recorded in your personal audit log for transparency.</li>
+              <li>LeapAtlas never submits applications, emails referees, or contacts universities on your behalf without your direct action.</li>
+            </ul>
+          </section>
+
+          <section id="isolation" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">5. Multi-Tenant Data Isolation &amp; Reviewer Access</h2>
+            <p class="mt-3">
+              Every applicant profile, document, story, application workspace, and AI log is strictly scoped to your authenticated user account. Other applicants cannot view or search your materials.
+            </p>
+            <p class="mt-3">
+              If you purchase a human-assisted review service, only the assigned reviewer granted access to that specific order can view the materials attached to your order, solely for completing your requested deliverable.
+            </p>
+          </section>
+
+          <section id="third-parties" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">6. Trusted Subprocessors &amp; Third-Party Services</h2>
+            <p class="mt-3">We share data only with essential infrastructure partners bound by confidentiality and security obligations:</p>
+            <ul class="mt-3 list-disc space-y-2 pl-5">
+              <li><strong class="text-[#141314]">Payment Processing:</strong> Paystack processes subscription and service-order payments. Card and banking credentials are collected directly by Paystack and never touch LeapAtlas servers.</li>
+              <li><strong class="text-[#141314]">Cloud Media &amp; Database Hosting:</strong> Encrypted cloud storage (such as Cloudinary) and managed PostgreSQL databases host your uploaded vault documents and workspace records.</li>
+              <li><strong class="text-[#141314]">AI Inference:</strong> Google Gemini API processes user-initiated prompts to generate grounded drafts and structured match analyses.</li>
+              <li><strong class="text-[#141314]">Transactional Email:</strong> SMTP email providers deliver verification emails, password reset links, and critical account notices.</li>
+            </ul>
+          </section>
+
+          <section id="retention" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">7. Data Retention &amp; Account Deletion</h2>
+            <p class="mt-3">
+              We retain your account, profile, Story Bank, and Document Vault for as long as your account remains active so you can reuse your verified evidence across multiple scholarship cycles. You may delete individual documents, stories, or applications at any time from your workspace.
+            </p>
+            <p class="mt-3">
+              To request full deletion of your account and all associated records, email <a href="mailto:support@leapatlas.org" class="font-semibold text-[#141314] underline underline-offset-4">support@leapatlas.org</a> from your registered email address. We complete verified deletion requests within 30 days, except where minimal billing records must be retained to satisfy legal, tax, or fraud-prevention obligations.
+            </p>
+          </section>
+
+          <section id="your-rights" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">8. Your Privacy Rights</h2>
+            <p class="mt-3">Depending on your jurisdiction (including NDPA, GDPR, UK GDPR, and similar global privacy laws), you have the right to:</p>
+            <ul class="mt-3 list-disc space-y-2 pl-5">
+              <li><strong class="text-[#141314]">Access &amp; Portability:</strong> Request a copy of the personal data we hold about you.</li>
+              <li><strong class="text-[#141314]">Rectification:</strong> Edit or correct inaccurate profile, education, or story details directly inside your workspace.</li>
+              <li><strong class="text-[#141314]">Erasure:</strong> Delete uploaded documents or request full account deletion.</li>
+              <li><strong class="text-[#141314]">Restriction &amp; Objection:</strong> Withdraw consent or object to non-essential processing at any time.</li>
+            </ul>
+          </section>
+
+          <section id="security" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">9. Security Measures &amp; Cookies</h2>
+            <p class="mt-3">
+              We protect your workspace using HTTPS/TLS encryption in transit, strong password hashing, CSRF protection, HMAC-SHA512 webhook verification for payments, and strict server-side authorization checks on every endpoint.
+            </p>
+            <p class="mt-3">
+              LeapAtlas uses essential first-party cookies strictly for authentication sessions, CSRF security tokens, and preserving your workspace state. We do not use invasive cross-site tracking cookies inside your private applicant workspace.
+            </p>
+          </section>
+
+          <section id="contact" class="scroll-mt-8 border-t border-zinc-100 pt-8">
+            <h2 class="text-xl tracking-[-0.02em] text-[#141314] sm:text-2xl">10. Policy Updates &amp; Contact Us</h2>
+            <p class="mt-3">
+              We may update this Privacy Policy periodically as we add new scholarship tools or comply with evolving regulations. Material changes will be reflected by updating the “Last Updated” date above and, where appropriate, notifying you by email or in-app alert.
+            </p>
+            <div class="mt-4 rounded-2xl border border-zinc-200/85 bg-[#fafafa] p-5">
+              <p class="font-semibold text-[#141314]">LeapAtlas Privacy &amp; Support Team</p>
+              <p class="mt-1 text-xs text-zinc-600">
+                Email: <a href="mailto:support@leapatlas.org" class="font-semibold text-sky-700 hover:underline">support@leapatlas.org</a><br>
+                Website: <a href="{% url 'accounts:landing' %}" class="font-semibold text-sky-700 hover:underline">leapatlas.org</a>
+              </p>
+            </div>
+          </section>
+
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-zinc-200/80 bg-white">
+    <div class="mx-auto flex max-w-[1100px] flex-col items-center justify-between gap-4 px-4 py-7 text-xs text-zinc-500 sm:flex-row sm:px-6">
+      <p>&copy; 2026 LeapAtlas. All rights reserved.</p>
+      <div class="flex items-center gap-5 font-medium">
+        <a href="{% url 'accounts:landing' %}" class="hover:text-[#141314]">Home</a>
+        <a href="{% url 'accounts:terms' %}" class="hover:text-[#141314]">Terms of Service</a>
+        <a href="{% url 'accounts:login' %}" class="hover:text-[#141314]">Sign in</a>
+        <a href="{% url 'accounts:register' %}" class="font-semibold text-[#141314] hover:text-sky-700">Create account</a>
+      </div>
+    </div>
+  </footer>
+</div>
+{% endblock %}
+
